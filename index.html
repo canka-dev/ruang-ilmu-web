@@ -34,7 +34,7 @@
       </a>
       <nav class="side-nav">
         <button class="nav-link active" data-page="home"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-home"></use></svg>Home</button>
-        <button class="nav-link" data-page="quran"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg>Al-Qur'an <em>Segera hadir</em></button>
+        <button class="nav-link" data-page="quran"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg>Al-Qur'an</button>
         <button class="nav-link" data-page="hadith"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg>Hadits <em>Segera hadir</em></button>
         <button class="nav-link" data-page="tafsir"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg>Tafsir <em>Segera hadir</em></button>
         <button class="nav-link" data-page="science"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg>Sains <em>Segera hadir</em></button>
@@ -58,13 +58,13 @@
         </div>
         <div class="home-grid">
           <div class="home-primary">
-            <article class="featured card">
+            <article class="featured card" id="featured-verse-card" role="button" tabindex="0" aria-label="Buka ayat pilihan">
               <div class="featured-top"><span class="pill">✧ AYAT PILIHAN</span><button id="random-verse" class="ghost-button" type="button">Acak</button></div>
               <h2 id="verse-ref">QS An-Nisa’ · 4:62</h2><p id="verse-text" class="verse-text">Memuat ayat…</p>
               <small class="source-note">Kementerian Agama RI · QuranEnc v1.0.1-excel.1</small>
             </article>
             <div class="feature-grid">
-              <button class="feature-card unavailable" type="button" disabled aria-label="Al-Qur'an, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg><span><strong>Al-Qur'an</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card" type="button" data-page="quran"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg><span><strong>Al-Qur'an</strong><small>114 surah · ID & EN</small></span><span class="chevron">›</span></button>
               <button class="feature-card unavailable" type="button" disabled aria-label="Hadits, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg><span><strong>Hadits</strong><small>Segera hadir</small></span></button>
               <button class="feature-card unavailable" type="button" disabled aria-label="Tafsir, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg><span><strong>Tafsir</strong><small>Segera hadir</small></span></button>
               <button class="feature-card unavailable" type="button" disabled aria-label="Sains, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg><span><strong>Sains</strong><small>Segera hadir</small></span></button>
@@ -74,10 +74,26 @@
             </div>
           </div>
           <aside class="home-aside">
-            <section class="card quick-card"><h2>Akses Cepat</h2><button data-page="abs"><svg aria-hidden="true" focusable="false"><use href="#ri-moon"></use></svg> <span>Arti Bacaan Sholat</span><b>›</b></button></section>
+            <section class="card quick-card"><h2>Akses Cepat</h2><button data-page="quran"><svg aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg> <span>Al-Qur'an</span><b>›</b></button><button data-page="abs"><svg aria-hidden="true" focusable="false"><use href="#ri-moon"></use></svg> <span>Arti Bacaan Sholat</span><b>›</b></button></section>
             <section class="card flow-card"><h2>Alur Belajar</h2><p>Cari ayat, pahami tafsir, pelajari kajiannya, lalu amalkan dalam kehidupan sehari-hari.</p><div class="learning-flow"><span><svg aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg><small>Ayat</small></span><i>→</i><span><svg aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg><small>Tafsir</small></span><i>→</i><span><svg aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg><small>Sains</small></span><i>→</i><span><svg aria-hidden="true" focusable="false"><use href="#ri-check"></use></svg><small>Amal</small></span></div></section>
             <section class="card utility-card"><button id="backup-button"><svg aria-hidden="true" focusable="false"><use href="#ri-upload"></use></svg> <span>Backup</span></button><button id="restore-button"><svg aria-hidden="true" focusable="false"><use href="#ri-database"></use></svg> <span>Restore</span></button><input id="restore-file" type="file" accept="application/json,.json" hidden></section>
           </aside>
+        </div>
+      </section>
+
+      <section id="quran-page" class="page">
+        <div class="page-heading quran-heading"><div><p class="eyebrow">AL-QUR'AN</p><h1>Al-Qur'an</h1><p class="muted">Terjemahan Indonesia dan Inggris.</p></div></div>
+        <div id="quran-list-view">
+          <div class="quran-search-wrap"><input id="quran-search" type="search" placeholder="Cari surah atau arti…" autocomplete="off" aria-label="Cari surah"><button id="quran-search-clear" type="button" aria-label="Hapus pencarian" hidden>×</button></div>
+          <div class="quran-list-actions"><button id="quran-resume" class="primary-button" type="button">Lanjut baca</button><span id="quran-count" class="muted">114 surah</span></div>
+          <div id="quran-surah-list" class="quran-surah-list"><p class="muted">Memuat daftar surah…</p></div>
+        </div>
+        <div id="quran-reader-view" hidden>
+          <div class="quran-reader-toolbar"><div class="quran-align-controls"><button type="button" data-quran-align="left" class="active">Normal</button><button type="button" data-quran-align="justify">Justify</button></div><div class="quran-size-controls"><button id="quran-font-down" type="button" aria-label="Perkecil teks">A-</button><button id="quran-font-up" type="button" aria-label="Perbesar teks">A+</button></div></div>
+          <div class="quran-reader-title"><button id="quran-back-list" type="button" class="quran-back">← Daftar surah</button><h2 id="quran-surah-title"></h2><p id="quran-surah-subtitle" class="muted"></p></div>
+          <div class="quran-verse-picker"><label for="quran-verse-number">Pilih ayat</label><input id="quran-verse-number" type="number" min="1" inputmode="numeric"><span id="quran-verse-total"></span><button id="quran-open-verse" class="primary-button" type="button">Buka</button></div>
+          <div id="quran-verse-content" class="quran-verse-content" aria-live="polite"><p class="muted">Memuat terjemahan…</p></div>
+          <div class="quran-verse-nav"><button id="quran-prev" type="button">← Sebelumnya</button><span id="quran-verse-position"></span><button id="quran-next" type="button">Berikutnya →</button></div>
         </div>
       </section>
 
@@ -98,12 +114,13 @@
   </div>
   <nav class="bottom-nav" aria-label="Navigasi bawah">
     <button class="bottom-link active" data-page="home"><span><svg aria-hidden="true" focusable="false"><use href="#ri-home"></use></svg></span><small>Home</small></button>
-    <button class="bottom-link unavailable" type="button" disabled aria-label="Al-Qur'an, segera hadir" title="Segera hadir"><span><svg aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg></span><small>Al-Qur'an</small></button>
+    <button class="bottom-link" data-page="quran"><span><svg aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg></span><small>Al-Qur'an</small></button>
     <button class="bottom-link unavailable" type="button" disabled aria-label="Hadits, segera hadir" title="Segera hadir"><span><svg aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg></span><small>Hadits</small></button>
     <button class="bottom-link" data-page="abs"><span><svg aria-hidden="true" focusable="false"><use href="#ri-moon"></use></svg></span><small>ABS</small></button>
     <button class="bottom-link" data-page="more"><span><svg aria-hidden="true" focusable="false"><use href="#ri-more"></use></svg></span><small>Lainnya</small></button>
   </nav>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="./app.js" defer></script>
+  <script src="./quran.js" defer></script>
 </body>
 </html>
