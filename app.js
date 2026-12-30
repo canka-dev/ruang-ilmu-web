@@ -19,7 +19,54 @@
   async function renderAbs(){const box=$('#abs-content');box.innerHTML='<p class="muted">Memuat bacaan…</p>';$$('.abs-tab').forEach(b=>{const active=b.dataset.mode===state.absMode;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});try{if(state.absMode==='latin'){box.innerHTML=blocks(await loadText('latin')).map(markdownBlock).join('')}else if(state.absMode==='all'){box.innerHTML=renderAll(await loadText('both'),await loadText('arab'))}else if(state.absMode==='arab'){box.innerHTML=renderAll(await loadText('both'),await loadText('arab'),true)}else{box.innerHTML=renderHafalan(await loadText('both'))}}catch(err){box.innerHTML='<p>Konten belum dapat dimuat. Periksa koneksi atau muat ulang halaman.</p>';console.error(err)}}
   $$('.abs-tab').forEach(b=>b.addEventListener('click',()=>{state.absMode=b.dataset.mode;state.hafalanOpen.clear();savePrefs();renderAbs()}));
   $('#abs-content').addEventListener('click',e=>{const cover=e.target.closest('[data-cover]');if(cover){state.hafalanCover=cover.dataset.cover;state.hafalanOpen.clear();savePrefs();renderAbs();return}const toggle=e.target.closest('[data-toggle-hafalan]');if(toggle){const id=Number(toggle.dataset.toggleHafalan);state.hafalanOpen.has(id)?state.hafalanOpen.delete(id):state.hafalanOpen.add(id);renderAbs();return}if(e.target.closest('[data-hafalan-all]')){const items=$$('.hafalan-item',$('#abs-content'));if(state.hafalanOpen.size===items.length)state.hafalanOpen.clear();else items.forEach((_,i)=>state.hafalanOpen.add(i));renderAbs()}});
-  async function loadVerses(){try{const r=await fetch('./assets/home-verses.json');const data=await r.json();const verses=data.verses||[];if(!verses.length)return;const draw=()=>{const v=verses[state.verseIndex%verses.length];$('#verse-ref').textContent='QS '+v.surah+' · '+v.ayah;$('#verse-text').textContent=v.text};draw();$('#random-verse').addEventListener('click',()=>{state.verseIndex=(state.verseIndex+1)%verses.length;draw()})}catch(e){$('#verse-text').textContent='Ayat pilihan belum dapat dimuat.'}}
+  async function loadVerses(){
+    try{
+      const r=await fetch('./assets/home-verses.json');
+      const data=await r.json();
+      const verses=data.verses||[];
+      if(!verses.length)return;
+      const indexResponse=await fetch('./assets/quran/index.json');
+      const surahIndex=indexResponse.ok?await indexResponse.json():[];
+      let drawToken=0;
+      const draw=async()=>{
+        const token=++drawToken;
+        const v=verses[state.verseIndex%verses.length];
+        $('#verse-ref').textContent='QS '+v.surah+' · '+v.ayah;
+        const textEl=$('#verse-text'),noteBox=$('#verse-footnote');
+        textEl.textContent=v.text;
+        noteBox.hidden=true;noteBox.textContent='';
+        const meta=surahIndex.find(x=>String(x.name).toLocaleLowerCase('id')===String(v.surah).toLocaleLowerCase('id'));
+        if(!meta)return;
+        try{
+          const sr=await fetch('./assets/quran/surah-'+String(meta.number).padStart(3,'0')+'.json');
+          if(!sr.ok)return;
+          const surahData=await sr.json();
+          if(token!==drawToken)return;
+          const verse=surahData.verses?.find(x=>Number(x.number)===Number(v.ayah));
+          const translation=verse?.translations?.id?.find(x=>Number(x.editionId)===3)||verse?.translations?.id?.[0];
+          const rawNotes=String(translation?.footnotes||'');
+          if(!rawNotes||rawNotes==='[]')return;
+          const notes=new Map();
+          rawNotes.replace(/\[(\d+)\]\s*([\s\S]*?)(?=\n\s*\[\d+\]|$)/g,(_,number,body)=>notes.set(number,body.trim()));
+          const marked=safeText(v.text).replace(/\[(\d+)\]/g,(marker,number)=>notes.has(number)?`<button type="button" class="verse-footnote-trigger" data-verse-footnote="${number}" aria-expanded="false" aria-controls="verse-footnote" title="Tampilkan catatan ${number}">${marker}</button>`:marker);
+          textEl.innerHTML=marked;
+          textEl.querySelectorAll('[data-verse-footnote]').forEach(button=>button.addEventListener('click',event=>{
+            event.stopPropagation();
+            const number=button.dataset.verseFootnote;
+            const isOpen=!noteBox.hidden&&noteBox.dataset.number===number;
+            textEl.querySelectorAll('[data-verse-footnote]').forEach(x=>x.setAttribute('aria-expanded','false'));
+            if(isOpen){noteBox.hidden=true;noteBox.textContent='';delete noteBox.dataset.number;return;}
+            noteBox.textContent=notes.get(number)||'';
+            noteBox.dataset.number=number;
+            noteBox.hidden=false;
+            button.setAttribute('aria-expanded','true');
+          }));
+        }catch(error){console.warn('Catatan kaki ayat pilihan tidak dapat dimuat.',error)}
+      };
+      draw();
+      $('#random-verse').addEventListener('click',()=>{state.verseIndex=(state.verseIndex+1)%verses.length;draw()});
+    }catch(e){$('#verse-text').textContent='Ayat pilihan belum dapat dimuat.';console.error(e)}
+  }
   // IndexedDB v2: existing settings are preserved; bookmarks are added as a separate store.
   const DB_NAME='ruang-ilmu-web',DB_VERSION=3;let dbPromise;
   function db(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});if(!d.objectStoreNames.contains('bookmarks'))d.createObjectStore('bookmarks',{keyPath:'id'});if(!d.objectStoreNames.contains('kisahRead'))d.createObjectStore('kisahRead',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}

@@ -12,7 +12,7 @@ Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/
 - **Ruang Cerita**: daftar Kisah Nabi dari berkas Markdown lokal, pencarian, penanda sudah dibaca, timer baca yang berhenti ketika keluar layar, pengaturan ukuran dan perataan teks, serta bookmark kisah. Atribusi dan informasi lisensi sumber disertakan bersama konten.
 - **Backup/Restore**: penyimpanan lokal melalui IndexedDB; mencakup bookmark, progres baca kisah, dan data pengguna yang didukung. Format backup lama tetap didukung.
 - **Navigasi**: sidebar desktop dan navigasi bawah iPhone maksimal lima item; menu lainnya berada di Lainnya. Fitur yang belum tersedia diberi label/redup.
-- **Identitas visual/logo**: logo resmi Ruang Ilmu diambil dari aset Android `app/src/main/res/drawable/ruang_ilmu_logo.png`, disimpan sebagai `assets/brand/ruang-ilmu-logo.png`, dan digunakan pada header desktop serta iPhone. Ikon PWA menggunakan emblem dari bagian kiri logo resmi.
+- **Identitas visual/logo**: ikon resmi atom-bulan-sabit dari file yang diberikan pemilik proyek disimpan sebagai `assets/brand/ruang-ilmu-logo.png` dan digunakan pada header desktop serta iPhone. Ikon PWA menggunakan artwork yang sama.
 - **Beranda desktop**: ilustrasi masjid panorama berada di sisi kanan area hero. Gambar desktop dan gambar hero mobile dipisah agar tampilan iPhone tetap dipertahankan.
 
 ## Struktur file utama
@@ -67,7 +67,7 @@ Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/
 - Tombol **Lanjut baca Al-Qur'an** mengambil nilai `quranLastRead` dari IndexedDB. Tombol hanya tampil jika posisi baca tersedia. Membuka ayat melalui Bookmark tetap tidak mengubah posisi baca terakhir.
 - Area hero desktop memakai `assets/hero-mosque-desktop.jpg`; area hero iPhone tetap memakai `assets/hero-mosque.jpg`.
 - Ikon resmi atom-bulan-sabit (file dari pemilik proyek) ditampilkan pada sidebar desktop dan header iPhone melalui `assets/brand/ruang-ilmu-logo.png`, disertai wordmark “Ruang Ilmu — Perpustakaan Islam”. Ikon PWA, favicon, dan Apple Touch Icon memakai artwork yang sama.
-- Cache service worker untuk paket ini: `ruang-ilmu-web-1e-v13`.
+- Cache service worker setelah Tahap 1E: `ruang-ilmu-web-1e-v14`.
 
 
 ## Pembaruan logo v13
@@ -75,3 +75,15 @@ Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/
 - Mengganti aset brand, favicon, ikon PWA 192/512, dan Apple Touch Icon dengan artwork tersebut.
 - Sidebar desktop dan header iPhone menampilkan ikon bersama teks “Ruang Ilmu — Perpustakaan Islam”.
 - Cache service worker dinaikkan ke `ruang-ilmu-web-1e-v13`.
+
+
+## Pembaruan Tahap 1E — Perapian Beranda
+
+- **Hero desktop**: tinggi area hero desktop ditambah agar ilustrasi masjid lebih terlihat sebelum kartu di bawahnya; tepi atas dan kanan gambar dilembutkan dengan gradasi. Aturan hero iPhone tetap memakai ukuran, posisi, dan aset mobile sebelumnya.
+- **Kartu Ayat Pilihan**: pseudo-element ornamen bintang terpotong (`.featured:before`) dihapus karena menjadi sumber artefak kecil yang tampak mengintip di dekat tepi atas kartu. Ornamen pola latar lainnya dipertahankan.
+- **Kolom pencarian Beranda**: ikon diganti menjadi SVG kaca pembesar. Kolom tetap nonaktif dengan keterangan “Pencarian segera hadir”.
+- **Kartu Bookmark**: subjudul menjadi “Ayat & kisah tersimpan”.
+- **Lanjut baca Al-Qur'an**: nama surah diambil dari `assets/quran/index.json` berdasarkan nomor surah yang tersimpan di IndexedDB; contoh tampilan “Terakhir: Al-Fatihah, ayat 2”. Lookup memakai data lokal yang juga tersedia offline.
+- **Catatan kaki Ayat Pilihan**: penanda seperti `[50]` dibuat dapat diketuk hanya jika catatan dengan nomor yang sama ditemukan pada data terjemahan Indonesia di JSON surah. Isi catatan ditampilkan apa adanya dari sumber. Penanda yang catatannya tidak tersedia tetap ditampilkan sebagai teks biasa dan tidak diberi catatan buatan.
+- **Offline Ayat Pilihan**: JSON Surah Al-Baqarah, Ali 'Imran, dan An-Nisa' ditambahkan ke daftar cache inti karena seluruh referensi Ayat Pilihan saat ini berasal dari tiga surah tersebut. File JSON sumber tidak diubah.
+- Cache service worker paket ini: `ruang-ilmu-web-1e-v14`.

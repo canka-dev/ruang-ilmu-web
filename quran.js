@@ -66,12 +66,17 @@
     $$('.quran-translation-text').forEach(el => {el.style.fontSize=q.fontSize+'px';el.classList.toggle('justify',q.align==='justify');});
     $$('[data-quran-align]').forEach(b=>b.classList.toggle('active',b.dataset.quranAlign===q.align));
   }
-  function syncHomeResume() {
+  async function syncHomeResume() {
     const button=$('#home-quran-resume');
     const detail=$('#home-quran-resume-detail');
     if(!button||!detail)return;
     button.hidden=!q.lastRead;
-    if(q.lastRead)detail.textContent=`Terakhir: Surah ${q.lastRead.surah}, ayat ${q.lastRead.verse}`;
+    if(!q.lastRead)return;
+    try{
+      const list=await loadIndex();
+      const meta=list.find(item=>Number(item.number)===Number(q.lastRead.surah));
+      detail.textContent=`Terakhir: ${meta?.name||('Surah '+q.lastRead.surah)}, ayat ${q.lastRead.verse}`;
+    }catch(_){detail.textContent=`Terakhir: Surah ${q.lastRead.surah}, ayat ${q.lastRead.verse}`;}
   }
   function setListView() {
     $('#quran-list-view').hidden=false; $('#quran-reader-view').hidden=true;
@@ -183,7 +188,7 @@
     const nav=e.target.closest('[data-page="quran"]');
     const featured=e.target.closest('#featured-verse-card');
     if(nav){e.preventDefault();e.stopImmediatePropagation();openQuran();return;}
-    if(featured && !e.target.closest('#random-verse')) {
+    if(featured && !e.target.closest('#random-verse') && !e.target.closest('.verse-footnote-trigger')) {
       e.preventDefault();e.stopImmediatePropagation();
       const ref=$('#verse-ref').textContent.match(/^QS\s+(.+?)\s*[·:]\s*(\d+)\s*:\s*(\d+)$/);
       if(ref) { q.fromBookmark=false; (async()=>{const list=await loadIndex();const meta=list.find(s=>s.name.toLowerCase()===ref[1].trim().toLowerCase());if(!meta)return;q.previousPage=$$('.page.active')[0]?.id?.replace('-page','')||'home';history.pushState({riQuran:'detail',number:meta.number,verse:Number(ref[3]),previousPage:q.previousPage},'',`#quran/${meta.number}/${ref[3]}`);showDetail(meta.number,Number(ref[3]),false);})(); }
