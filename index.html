@@ -38,7 +38,7 @@
       <section id="home-page" class="page active">
         <div class="hero">
           <div class="hero-copy"><p class="eyebrow">PERPUSTAKAAN ISLAM</p><h1>Assalamu’alaikum</h1><p>Selamat datang di Ruang Ilmu, perpustakaan Islam.</p>
-            <label class="search-box"><span aria-hidden="true">⌕</span><input id="home-search" type="search" placeholder="Cari ayat, hadis, kajian…" aria-label="Cari konten"></label>
+            <label class="search-box search-unavailable"><span aria-hidden="true">⌕</span><input id="home-search" type="search" placeholder="Pencarian segera hadir" aria-label="Pencarian segera hadir" disabled></label>
           </div>
           <div class="arch-art" aria-hidden="true"><svg viewBox="0 0 260 260"><path class="arch-line" d="M28 248V111C28 61 73 37 130 8c57 29 102 53 102 103v137"/><path class="arch-inner" d="M53 248V116c0-37 33-55 77-78 44 23 77 41 77 78v132"/><g class="star" transform="translate(130 139)"><path d="M0-67 13-18 51-51 18-13 67 0 18 13 51 51 13 18 0 67-13 18-51 51-18 13-67 0-18-13-51-51-13-18Z"/><circle r="30"/></g></svg></div>
         </div>
@@ -50,17 +50,17 @@
               <small class="source-note">Kementerian Agama RI · QuranEnc v1.0.1-excel.1</small>
             </article>
             <div class="feature-grid">
-              <button class="feature-card" data-page="quran"><span class="feature-icon">◫</span><span><strong>Al-Qur'an</strong><small>114 surah · ID &amp; EN</small></span><span class="chevron">›</span></button>
-              <button class="feature-card" data-page="hadith"><span class="feature-icon">▤</span><span><strong>Hadits</strong><small>Bukhari &amp; Muslim</small></span><span class="chevron">›</span></button>
-              <button class="feature-card" data-page="tafsir"><span class="feature-icon">☷</span><span><strong>Tafsir</strong><small>Segera hadir</small></span><span class="chevron">›</span></button>
-              <button class="feature-card" data-page="science"><span class="feature-icon">⚗</span><span><strong>Sains</strong><small>Segera hadir</small></span><span class="chevron">›</span></button>
-              <button class="feature-card" data-page="bookmark"><span class="feature-icon">♧</span><span><strong>Bookmark</strong><small>Segera hadir</small></span><span class="chevron">›</span></button>
-              <button class="feature-card" data-page="sbs"><span class="feature-icon">✧</span><span><strong>Sehari Bersama Sunnah</strong><small>Segera hadir</small></span><span class="chevron">›</span></button>
+              <button class="feature-card unavailable" type="button" disabled aria-label="Al-Qur'an, segera hadir"><span class="feature-icon">◫</span><span><strong>Al-Qur'an</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card unavailable" type="button" disabled aria-label="Hadits, segera hadir"><span class="feature-icon">▤</span><span><strong>Hadits</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card unavailable" type="button" disabled aria-label="Tafsir, segera hadir"><span class="feature-icon">☷</span><span><strong>Tafsir</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card unavailable" type="button" disabled aria-label="Sains, segera hadir"><span class="feature-icon">⚗</span><span><strong>Sains</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card unavailable" type="button" disabled aria-label="Bookmark, segera hadir"><span class="feature-icon">♧</span><span><strong>Bookmark</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card unavailable" type="button" disabled aria-label="Sehari Bersama Sunnah, segera hadir"><span class="feature-icon">✧</span><span><strong>Sehari Bersama Sunnah</strong><small>Segera hadir</small></span></button>
               <button class="feature-card wide" data-page="abs"><span class="feature-icon">☾</span><span><strong>Arti Bacaan Sholat</strong><small>Belajar dan menghafal</small></span><span class="chevron">›</span></button>
             </div>
           </div>
           <aside class="home-aside">
-            <section class="card quick-card"><h2>Akses Cepat</h2><button data-page="quran">◫ <span>Al-Qur'an</span><b>›</b></button><button data-page="hadith">▤ <span>Hadits</span><b>›</b></button><button data-page="abs">☾ <span>Arti Bacaan Sholat</span><b>›</b></button></section>
+            <section class="card quick-card"><h2>Akses Cepat</h2><button data-page="abs">☾ <span>Arti Bacaan Sholat</span><b>›</b></button></section>
             <section class="card flow-card"><h2>Alur Belajar</h2><p>Cari ayat, pahami tafsir, pelajari kajiannya, lalu amalkan dalam kehidupan sehari-hari.</p><div class="learning-flow"><span>◫<small>Ayat</small></span><i>→</i><span>☷<small>Tafsir</small></span><i>→</i><span>⚗<small>Sains</small></span><i>→</i><span>✓<small>Amal</small></span></div></section>
             <section class="card utility-card"><button id="backup-button">⇧ <span>Backup</span></button><button id="restore-button">▤ <span>Restore</span></button><input id="restore-file" type="file" accept="application/json,.json" hidden></section>
           </aside>
@@ -84,8 +84,8 @@
   </div>
   <nav class="bottom-nav" aria-label="Navigasi bawah">
     <button class="bottom-link active" data-page="home"><span>⌂</span><small>Home</small></button>
-    <button class="bottom-link" data-page="quran"><span>◫</span><small>Al-Qur'an</small></button>
-    <button class="bottom-link" data-page="hadith"><span>▤</span><small>Hadits</small></button>
+    <button class="bottom-link unavailable" type="button" disabled aria-label="Al-Qur'an, segera hadir" title="Segera hadir"><span>◫</span><small>Al-Qur'an</small></button>
+    <button class="bottom-link unavailable" type="button" disabled aria-label="Hadits, segera hadir" title="Segera hadir"><span>▤</span><small>Hadits</small></button>
     <button class="bottom-link" data-page="abs"><span>☾</span><small>ABS</small></button>
     <button class="bottom-link" data-page="more"><span>⠿</span><small>Lainnya</small></button>
   </nav>
