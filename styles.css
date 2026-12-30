@@ -58,3 +58,25 @@
 #featured-verse-card{cursor:pointer}
 #featured-verse-card:focus-visible{outline:2px solid #72d99a;outline-offset:3px}
 @media(max-width:700px){.quran-reader-title h2{font-size:22px}.quran-translation-text{font-size:16px}.quran-verse-picker .primary-button{margin-left:0}.quran-verse-nav button{padding:8px 9px}}
+
+/* Tahap 1C — Bookmark */
+.bookmark-list{display:grid;gap:10px;max-width:980px}
+.bookmark-empty{padding:34px 22px;text-align:center}
+.bookmark-empty>svg{width:38px;height:38px;color:#79dba0;margin-bottom:8px}
+.bookmark-empty h2{font-size:19px;margin:4px 0 8px}
+.bookmark-empty p{max-width:520px;margin:0 auto}
+.bookmark-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px}
+.bookmark-item-copy{min-width:0;display:grid;gap:5px}
+.bookmark-item-copy strong{font-size:15px;color:#e8f7ed}
+.bookmark-item-copy small{font-size:11px;color:#9ac8aa}
+.bookmark-actions{display:flex;gap:8px;flex:0 0 auto}
+.bookmark-actions button,.quran-bookmark-toggle{border:1px solid #286448;border-radius:11px;background:#0a3827;color:#c9f1d6;padding:9px 13px;font-size:12px;font-weight:700;cursor:pointer}
+.bookmark-actions button.remove{border-color:#315b45;color:#a9cbb5;background:#08271d}
+.quran-bookmark-toggle{width:100%;margin:4px 0 12px;padding:12px 15px;text-align:center;font-size:13px}
+.quran-bookmark-toggle.saved{border-color:#26965b;background:#0b6039;color:#effff3}
+@media(max-width:700px){
+ .bookmark-item{align-items:flex-start;flex-direction:column;padding:14px}
+ .bookmark-actions{width:100%}
+ .bookmark-actions button{flex:1}
+ .bookmark-empty{padding:28px 16px}
+}

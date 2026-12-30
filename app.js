@@ -2,11 +2,11 @@
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const state = { page: 'home', absMode: 'latin', absFiles: {}, hafalanCover: 'arti', hafalanOpen: new Set(), verseIndex: 0 };
-  const pageIds = {home:'home-page', abs:'abs-page', more:'more-page'};
+  const pageIds = {home:'home-page', abs:'abs-page', more:'more-page', bookmark:'bookmark-page'};
   const comingNames = {quran:"Al-Qur'an",hadith:'Hadits',tafsir:'Tafsir',science:'Sains',bookmark:'Bookmark',sbs:'Sehari Bersama Sunnah'};
   let toastTimer;
   function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
-  function navigate(page){state.page=page;$$('.page').forEach(p=>p.classList.remove('active'));const target=pageIds[page]||'coming-page';$('#'+target).classList.add('active');if(target==='coming-page')$('#coming-title').textContent=comingNames[page]||'Segera hadir';$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'instant'});if(page==='abs')renderAbs();}
+  function navigate(page, fromHistory=false){state.page=page;$$('.page').forEach(p=>p.classList.remove('active'));const target=pageIds[page]||'coming-page';$('#'+target).classList.add('active');if(target==='coming-page')$('#coming-title').textContent=comingNames[page]||'Segera hadir';$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(!fromHistory)history.pushState({riPage:page},'',page==='home'?'#home':'#'+page);window.scrollTo({top:0,behavior:'instant'});if(page==='abs')renderAbs();if(page==='bookmark')renderBookmarks();}
   document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){e.preventDefault();navigate(b.dataset.page)}});
   async function loadText(file){if(state.absFiles[file])return state.absFiles[file];const response=await fetch('./assets/abs/'+file+'.md');if(!response.ok)throw new Error('Gagal memuat '+file);const text=await response.text();state.absFiles[file]=text.replace(/^\uFEFF/,'');return state.absFiles[file]}
   function parseArabic(source){const map=new Map();let key=null;source.replace(/\uFEFF/g,'').split(/\r?\n/).forEach(raw=>{const line=raw.trim();if(!line||line.startsWith('#'))return;if(line.startsWith('@'))key=line.slice(1).trim();else if(key)map.set(key,(map.get(key)||'')+(map.has(key)?'\n':'')+line)});return map}
@@ -20,29 +20,37 @@
   $$('.abs-tab').forEach(b=>b.addEventListener('click',()=>{state.absMode=b.dataset.mode;state.hafalanOpen.clear();savePrefs();renderAbs()}));
   $('#abs-content').addEventListener('click',e=>{const cover=e.target.closest('[data-cover]');if(cover){state.hafalanCover=cover.dataset.cover;state.hafalanOpen.clear();savePrefs();renderAbs();return}const toggle=e.target.closest('[data-toggle-hafalan]');if(toggle){const id=Number(toggle.dataset.toggleHafalan);state.hafalanOpen.has(id)?state.hafalanOpen.delete(id):state.hafalanOpen.add(id);renderAbs();return}if(e.target.closest('[data-hafalan-all]')){const items=$$('.hafalan-item',$('#abs-content'));if(state.hafalanOpen.size===items.length)state.hafalanOpen.clear();else items.forEach((_,i)=>state.hafalanOpen.add(i));renderAbs()}});
   async function loadVerses(){try{const r=await fetch('./assets/home-verses.json');const data=await r.json();const verses=data.verses||[];if(!verses.length)return;const draw=()=>{const v=verses[state.verseIndex%verses.length];$('#verse-ref').textContent='QS '+v.surah+' · '+v.ayah;$('#verse-text').textContent=v.text};draw();$('#random-verse').addEventListener('click',()=>{state.verseIndex=(state.verseIndex+1)%verses.length;draw()})}catch(e){$('#verse-text').textContent='Ayat pilihan belum dapat dimuat.'}}
-  // IndexedDB is prepared for user-owned web data. Stage 1A stores local preferences only.
-  const DB_NAME='ruang-ilmu-web',DB_VERSION=1;let dbPromise;
-  function db(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}
+  // IndexedDB v2: existing settings are preserved; bookmarks are added as a separate store.
+  const DB_NAME='ruang-ilmu-web',DB_VERSION=2;let dbPromise;
+  function db(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});if(!d.objectStoreNames.contains('bookmarks'))d.createObjectStore('bookmarks',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}
   async function getSettings(){try{const d=await db();return await new Promise((resolve,reject)=>{const r=d.transaction('settings').objectStore('settings').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}catch(e){return []}}
   async function putSettings(items){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('settings','readwrite');const store=tx.objectStore('settings');items.forEach(x=>store.put(x));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+  async function listBookmarks(){const d=await db();return new Promise((resolve,reject)=>{const r=d.transaction('bookmarks').objectStore('bookmarks').getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
+  async function isBookmarked(kind,ref){const d=await db();return new Promise((resolve,reject)=>{const r=d.transaction('bookmarks').objectStore('bookmarks').get(kind+':'+ref);r.onsuccess=()=>resolve(!!r.result);r.onerror=()=>reject(r.error)})}
+  async function saveBookmark(kind,ref,label){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('bookmarks','readwrite');tx.objectStore('bookmarks').put({id:kind+':'+ref,kind,ref,label,note:'',savedAt:new Date().toISOString()});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+  async function deleteBookmark(kind,ref){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('bookmarks','readwrite');tx.objectStore('bookmarks').delete(kind+':'+ref);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+  window.RIBookmarks={list:listBookmarks,isSaved:isBookmarked,save:saveBookmark,remove:deleteBookmark,render:()=>renderBookmarks(),show:()=>navigate('bookmark',true)};
   function savePrefs(){putSettings([{key:'absMode',value:state.absMode},{key:'hafalanCover',value:state.hafalanCover}]).catch(()=>toast('Preferensi tidak dapat disimpan.'))}
   async function loadPrefs(){const items=await getSettings();for(const item of items){if(item.key==='absMode'&&['latin','all','arab','hafalan'].includes(item.value))state.absMode=item.value;if(item.key==='hafalanCover'&&['arti','latin'].includes(item.value))state.hafalanCover=item.value;}if(state.page==='abs')renderAbs()}
-  async function backup(){const settings=await getSettings();const payload={app:'Ruang Ilmu Web',formatVersion:1,createdAt:new Date().toISOString(),settings};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ruang-ilmu-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup data lokal berhasil dibuat.')}
-  async function restore(file){try{const payload=JSON.parse(await file.text());if(payload.app!=='Ruang Ilmu Web'||payload.formatVersion!==1||!Array.isArray(payload.settings))throw new Error('Format backup tidak dikenali');const safe=payload.settings.filter(x=>x&&['absMode','hafalanCover'].includes(x.key));await putSettings(safe);await loadPrefs();toast('Restore selesai.');}catch(e){toast('File backup tidak valid atau tidak didukung.')}}
+  function safeText(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  async function renderBookmarks(){
+    const box=$('#bookmark-list');if(!box)return;box.innerHTML='<p class="muted">Memuat bookmark…</p>';
+    try{
+      const rows=(await listBookmarks()).filter(x=>x.kind==='quran').sort((a,b)=>String(b.savedAt||'').localeCompare(String(a.savedAt||'')));
+      if(!rows.length){box.innerHTML='<article class="bookmark-empty card"><svg aria-hidden="true"><use href="#ri-bookmark"></use></svg><h2>Belum ada bookmark</h2><p class="muted">Simpan ayat melalui tombol Bookmark pada halaman baca Al-Qur’an. Ayat yang disimpan akan muncul di sini.</p></article>';return;}
+      box.innerHTML=rows.map(x=>`<article class="bookmark-item card"><div class="bookmark-item-copy"><strong>${safeText(x.label)}</strong><small>Ayat Al-Qur'an · ${safeText(x.ref)}</small></div><div class="bookmark-actions"><button type="button" data-bookmark-open="${safeText(x.ref)}">Buka ayat</button><button type="button" class="remove" data-bookmark-remove="${safeText(x.ref)}">Hapus</button></div></article>`).join('');
+    }catch(e){box.innerHTML='<p class="muted">Bookmark belum dapat dimuat. Coba muat ulang halaman.</p>';console.error(e)}
+  }
+  $('#bookmark-list').addEventListener('click',async e=>{
+    const open=e.target.closest('[data-bookmark-open]');const remove=e.target.closest('[data-bookmark-remove]');
+    if(open){if(window.RIQuran)window.RIQuran.openBookmark(open.dataset.bookmarkOpen);return;}
+    if(remove){const parts=remove.dataset.bookmarkRemove.split(':');await deleteBookmark('quran',remove.dataset.bookmarkRemove);await renderBookmarks();toast('Bookmark dihapus.');}
+  });
+  async function backup(){try{const [settings,bookmarks]=await Promise.all([getSettings(),listBookmarks()]);const payload={app:'Ruang Ilmu Web',formatVersion:1,createdAt:new Date().toISOString(),settings,bookmarks};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ruang-ilmu-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup data lokal berhasil dibuat.')}catch(e){toast('Backup tidak dapat dibuat.');console.error(e)}}
+  async function restore(file){try{const payload=JSON.parse(await file.text());if(payload.app!=='Ruang Ilmu Web'||payload.formatVersion!==1||!Array.isArray(payload.settings))throw new Error('Format backup tidak dikenali');const safe=payload.settings.filter(x=>x&&['absMode','hafalanCover','quranLastRead','quranFontSize','quranAlign'].includes(x.key));await putSettings(safe);if(Array.isArray(payload.bookmarks)){const d=await db();await new Promise((resolve,reject)=>{const tx=d.transaction('bookmarks','readwrite'),store=tx.objectStore('bookmarks');payload.bookmarks.filter(x=>x&&typeof x.kind==='string'&&typeof x.ref==='string').forEach(x=>store.put({id:x.id||x.kind+':'+x.ref,kind:x.kind,ref:x.ref,label:String(x.label||''),note:String(x.note||''),savedAt:x.savedAt||new Date().toISOString()}));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}await loadPrefs();if(state.page==='bookmark')await renderBookmarks();toast('Restore selesai.')}catch(e){toast('File backup tidak valid atau tidak didukung.');console.error(e)}}
   $('#backup-button').addEventListener('click',backup);$('#more-backup').addEventListener('click',backup);$('#restore-button').addEventListener('click',()=>$('#restore-file').click());$('#more-restore').addEventListener('click',()=>$('#restore-file').click());$('#restore-file').addEventListener('change',e=>{if(e.target.files[0])restore(e.target.files[0]);e.target.value=''})
+  window.addEventListener('popstate',e=>{if(e.state?.riPage&&!e.state?.riQuran)navigate(e.state.riPage,true)});
   $('#home-search').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())toast('Pencarian akan tersedia setelah fitur konten diaktifkan.')});
   loadVerses();loadPrefs();
-  if('serviceWorker' in navigator && location.protocol!=='file:'){
-    window.addEventListener('load',()=>{
-      let refreshing=false;
-      navigator.serviceWorker.addEventListener('controllerchange',()=>{
-        if(refreshing)return;
-        refreshing=true;
-        window.location.reload();
-      });
-      navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
-        .then(registration=>registration.update())
-        .catch(err=>console.warn('Service worker:',err));
-    });
-  }
+  if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err)))}
 })();

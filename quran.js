@@ -3,7 +3,7 @@
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const q = { index:null, data:null, currentSurah:1, currentVerse:1, query:'', listScroll:0,
-    fontSize:17, align:'left', previousPage:'home', lastRead:null, loading:false };
+    fontSize:17, align:'left', previousPage:'home', lastRead:null, loading:false, fromBookmark:false };
   const page = $('#quran-page');
   if (!page) return;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -16,7 +16,7 @@
   }
   function leaveShell(target='home') {
     page.classList.remove('active');
-    const targetEl = $('#'+({home:'home-page',abs:'abs-page',more:'more-page'}[target] || 'coming-page'));
+    const targetEl = $('#'+({home:'home-page',abs:'abs-page',more:'more-page',bookmark:'bookmark-page'}[target] || 'coming-page'));
     if (targetEl) targetEl.classList.add('active');
     $$('.bottom-link').forEach(b => b.classList.toggle('active', b.dataset.page === target));
     $$('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.page === target));
@@ -31,7 +31,7 @@
   function readSetting(key) {
     return new Promise(resolve => {
       try {
-        const req = indexedDB.open('ruang-ilmu-web', 1);
+        const req = indexedDB.open('ruang-ilmu-web', 2);
         req.onsuccess = () => {
           const db = req.result;
           if (!db.objectStoreNames.contains('settings')) { resolve(null); return; }
@@ -45,7 +45,7 @@
   }
   function writeSetting(key, value) {
     try {
-      const req = indexedDB.open('ruang-ilmu-web', 1);
+      const req = indexedDB.open('ruang-ilmu-web', 2);
       req.onsuccess = () => {
         const db = req.result;
         if (!db.objectStoreNames.contains('settings')) return;
@@ -114,18 +114,32 @@
       $('#quran-prev').disabled=q.currentVerse<=1;
       $('#quran-next').disabled=q.currentVerse>=meta.verseCount;
       applyReaderPrefs();
-      writeSetting('quranLastRead',{surah:q.currentSurah,verse:q.currentVerse});
-      q.lastRead={surah:q.currentSurah,verse:q.currentVerse};
+      if(!q.fromBookmark){
+        writeSetting('quranLastRead',{surah:q.currentSurah,verse:q.currentVerse});
+        q.lastRead={surah:q.currentSurah,verse:q.currentVerse};
+      }
+      await refreshBookmarkButton();
     } catch(err) {
       box.innerHTML='<p class="muted">Terjemahan surah tidak dapat dimuat. Jika sedang offline, pastikan surah ini pernah dibuka saat online.</p>';
       console.error(err);
     }
   }
-  async function showDetail(number, verse=1, push=true) {
-    q.currentSurah=number; q.currentVerse=verse;
+  function toastBookmark(message){const t=$('#toast');if(t){t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}}
+  async function refreshBookmarkButton(){
+    const button=$('#quran-bookmark-toggle');
+    if(!button||!window.RIBookmarks)return;
+    try{
+      const saved=await window.RIBookmarks.isSaved('quran',q.currentSurah+':'+q.currentVerse);
+      button.textContent=saved?'★ Tersimpan di Bookmark':'☆ Simpan ke Bookmark';
+      button.classList.toggle('saved',saved);
+      button.setAttribute('aria-pressed',String(saved));
+    }catch(_){}
+  }
+  async function showDetail(number, verse=1, push=true, fromBookmark=false) {
+    q.currentSurah=number; q.currentVerse=verse; q.fromBookmark=fromBookmark;
     if(push) {
       q.listScroll=window.scrollY;
-      history.pushState({riQuran:'detail',number,verse},'',`#quran/${number}/${verse}`);
+      history.pushState({riQuran:'detail',number,verse,fromBookmark},'',`#quran/${number}/${verse}`);
     }
     showShell();
     $('#quran-list-view').hidden=true; $('#quran-reader-view').hidden=false;
@@ -140,12 +154,21 @@
     window.scrollTo(0,q.listScroll);
   }
   function openQuran() {
+    q.fromBookmark=false;
     q.previousPage=$$('.page.active')[0]?.id?.replace('-page','') || 'home';
     if(q.previousPage==='quran')q.previousPage='home';
     q.listScroll=0;
     history.pushState({riQuran:'list',previousPage:q.previousPage},'','#quran');
     showList(false);
   }
+  function openBookmark(ref){
+    const parts=String(ref).split(':').map(Number);
+    if(parts.length!==2||!Number.isInteger(parts[0])||!Number.isInteger(parts[1]))return;
+    q.previousPage='bookmark';q.fromBookmark=true;
+    history.pushState({riQuran:'detail',number:parts[0],verse:parts[1],fromBookmark:true,previousPage:'bookmark'},'',`#quran/${parts[0]}/${parts[1]}`);
+    showDetail(parts[0],parts[1],false,true);
+  }
+  window.RIQuran={openBookmark};
   // Capture only Quran navigation so the existing ABS and other app routes remain untouched.
   document.addEventListener('click',e=>{
     const nav=e.target.closest('[data-page="quran"]');
@@ -154,7 +177,7 @@
     if(featured && !e.target.closest('#random-verse')) {
       e.preventDefault();e.stopImmediatePropagation();
       const ref=$('#verse-ref').textContent.match(/^QS\s+(.+?)\s*[·:]\s*(\d+)\s*:\s*(\d+)$/);
-      if(ref) { (async()=>{const list=await loadIndex();const meta=list.find(s=>s.name.toLowerCase()===ref[1].trim().toLowerCase());if(!meta)return;q.previousPage=$$('.page.active')[0]?.id?.replace('-page','')||'home';history.pushState({riQuran:'detail',number:meta.number,verse:Number(ref[3]),previousPage:q.previousPage},'',`#quran/${meta.number}/${ref[3]}`);showDetail(meta.number,Number(ref[3]),false);})(); }
+      if(ref) { q.fromBookmark=false; (async()=>{const list=await loadIndex();const meta=list.find(s=>s.name.toLowerCase()===ref[1].trim().toLowerCase());if(!meta)return;q.previousPage=$$('.page.active')[0]?.id?.replace('-page','')||'home';history.pushState({riQuran:'detail',number:meta.number,verse:Number(ref[3]),previousPage:q.previousPage},'',`#quran/${meta.number}/${ref[3]}`);showDetail(meta.number,Number(ref[3]),false);})(); }
       return;
     }
     const surah=e.target.closest('[data-quran-surah]');
@@ -164,6 +187,14 @@
   $('#quran-search-clear').addEventListener('click',()=>{q.query='';$('#quran-search').value='';$('#quran-search-clear').hidden=true;renderList();$('#quran-search').focus();});
   $('#quran-resume').addEventListener('click',()=>{if(q.lastRead)showDetail(q.lastRead.surah,q.lastRead.verse,true);});
   $('#quran-back-list').addEventListener('click',()=>history.back());
+  $('#quran-bookmark-toggle').addEventListener('click',async()=>{
+    const ref=q.currentSurah+':'+q.currentVerse;
+    try{
+      if(await window.RIBookmarks.isSaved('quran',ref)){await window.RIBookmarks.remove('quran',ref);toastBookmark('Bookmark dihapus.');}
+      else{const meta=q.data?.surah;await window.RIBookmarks.save('quran',ref,`Al-Qur'an • ${meta?.number||q.currentSurah}. ${meta?.name||''} • Ayat ${q.currentVerse}`);toastBookmark('Disimpan ke Bookmark.');}
+      await refreshBookmarkButton();
+    }catch(err){console.error(err);toastBookmark('Bookmark tidak dapat disimpan.');}
+  });
   $('#quran-prev').addEventListener('click',()=>{if(q.currentVerse>1){q.currentVerse--;history.replaceState({...history.state,verse:q.currentVerse},'',`#quran/${q.currentSurah}/${q.currentVerse}`);renderVerse();window.scrollTo(0,0);}});
   $('#quran-next').addEventListener('click',()=>{const total=q.data?.surah?.verseCount||1;if(q.currentVerse<total){q.currentVerse++;history.replaceState({...history.state,verse:q.currentVerse},'',`#quran/${q.currentSurah}/${q.currentVerse}`);renderVerse();window.scrollTo(0,0);}});
   $('#quran-open-verse').addEventListener('click',()=>{const n=Number($('#quran-verse-number').value),total=q.data?.surah?.verseCount||1;if(Number.isInteger(n)&&n>=1&&n<=total){q.currentVerse=n;history.replaceState({...history.state,verse:n},'',`#quran/${q.currentSurah}/${n}`);renderVerse();window.scrollTo(0,0);}else $('#quran-verse-number').focus();});
@@ -173,13 +204,15 @@
   $$('[data-quran-align]').forEach(b=>b.addEventListener('click',()=>{q.align=b.dataset.quranAlign;writeSetting('quranAlign',q.align);applyReaderPrefs();}));
   window.addEventListener('popstate',e=>{
     const st=e.state;
-    if(st?.riQuran==='detail'){q.currentSurah=st.number;q.currentVerse=st.verse;showShell();$('#quran-list-view').hidden=true;$('#quran-reader-view').hidden=false;renderVerse();window.scrollTo(0,0);}
-    else if(st?.riQuran==='list'){showList(false);}
-    else if(page.classList.contains('active')){leaveShell(st?.page||q.previousPage||'home');}
+    if(st?.riQuran==='detail'){q.currentSurah=st.number;q.currentVerse=st.verse;q.fromBookmark=!!st.fromBookmark;showShell();$('#quran-list-view').hidden=true;$('#quran-reader-view').hidden=false;renderVerse();window.scrollTo(0,0);}
+    else if(st?.riQuran==='list'){q.fromBookmark=false;showList(false);}
+    else if(st?.riPage){q.fromBookmark=false;leaveShell(st.riPage);if(st.riPage==='bookmark'&&window.RIBookmarks)window.RIBookmarks.render();}
+    else if(page.classList.contains('active')){q.fromBookmark=false;leaveShell(st?.page||q.previousPage||'home');}
   });
   // If the browser restores a Quran hash after reload, restore the same reader location.
   if(/^#quran\/\d+\/\d+$/.test(location.hash)){const m=location.hash.match(/^#quran\/(\d+)\/(\d+)$/);q.previousPage='home';showDetail(Number(m[1]),Number(m[2]),false);}
   else if(location.hash==='#quran'){q.previousPage='home';showList(false);}
+  else if(location.hash==='#bookmark'&&window.RIBookmarks){window.RIBookmarks.show();}
   loadPrefs();
   // Expose a lightweight lookup for the featured-verse card once its data is loaded.
   window.addEventListener('load',async()=>{
