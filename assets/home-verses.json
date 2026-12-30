@@ -1,0 +1,45 @@
+{
+  "edition": {
+    "title": "Terjemahan Indonesia — Kementerian Agama RI",
+    "author": "Kementerian Agama Republik Indonesia",
+    "publisher": "Diterbitkan oleh Kementerian Agama RI; dikembangkan di bawah supervisi Rowwad Translation Center; sumber QuranEnc.com",
+    "license": "Ketentuan penerbitan ulang bersyarat QuranEnc",
+    "license_url": "https://quranenc.com/en/home/about/terms",
+    "attribution": "Penerbit: Kementerian Agama RI; supervisi pengembangan: Rowwad Translation Center; sumber: QuranEnc.com. Pertahankan informasi transcript.",
+    "source_url": "https://quranenc.com/en/browse/indonesian_affairs",
+    "source_version": "1.0.1-excel.1",
+    "transcript_info": "Translation Info:\n#---------------------------\n# Translation of the meanings of the Noble Qur'an\n# Language: Indonesian\n# Translation ID: indonesian_affairs\n# Source: https://quranenc.com\n# URL: https://quranenc.com/en/browse/indonesian_affairs\n# Last update: 2025-06-23 10:58:32 (v1.0.1-excel.1)\n# Check for updates: https://quranenc.com/check/indonesian_affairs/v1.0.1-excel.1\n# PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION!\n#---------------------------"
+  },
+  "verses": [
+    {
+      "surah": "Al-Baqarah",
+      "ayah": 152,
+      "text": "Maka ingatlah kepada-Ku, Aku pun akan ingat kepadamu.[50] Bersyukurlah kepada-Ku, dan janganlah kamu ingkar kepada-Ku."
+    },
+    {
+      "surah": "Al-Baqarah",
+      "ayah": 286,
+      "text": "Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya. Dia mendapat (pahala) dari kebajikan yang dikerjakannya dan dia mendapat (siksa) dari (kejahatan) yang diperbuatnya. (Mereka berdoa), \"Ya Tuhan kami, janganlah Engkau hukum kami jika kami lupa atau kami melakukan kesalahan. Ya Tuhan kami, janganlah Engkau bebani kami dengan beban yang berat sebagaimana Engkau bebankan kepada orang-orang sebelum kami. Ya Tuhan kami, janganlah Engkau pikulkan kepada kami apa yang tidak sanggup kami memikulnya. Maafkanlah kami, ampunilah kami, dan rahmatilah kami. Engkaulah pelindung kami, maka tolonglah kami menghadapi orang-orang kafir.\""
+    },
+    {
+      "surah": "Ali 'Imran",
+      "ayah": 139,
+      "text": "Dan janganlah kamu (merasa) lemah, dan jangan (pula) bersedih hati, sebab kamu paling tinggi (derajatnya), jika kamu orang beriman."
+    },
+    {
+      "surah": "An-Nisa'",
+      "ayah": 36,
+      "text": "Dan sembahlah Allah dan janganlah kamu mempersekutukan-Nya dengan sesuatu apa pun. Dan berbuat baiklah kepada kedua orang tua, karib-kerabat, anak-anak yatim, orang-orang miskin, tetangga dekat dan tetangga jauh,[193] teman sejawat, ibnu sabīl[194] dan hamba sahaya yang kamu miliki. Sungguh, Allah tidak menyukai orang yang sombong dan membanggakan diri,"
+    },
+    {
+      "surah": "An-Nisa'",
+      "ayah": 58,
+      "text": "Sungguh, Allah menyuruhmu menyampaikan amanah kepada yang berhak menerimanya, dan apabila kamu menetapkan hukum di antara manusia hendaknya kamu menetapkannya dengan adil. Sungguh, Allah sebaik-baik yang memberi pengajaran kepadamu. Sungguh, Allah Maha Mendengar, Maha Melihat."
+    },
+    {
+      "surah": "An-Nisa'",
+      "ayah": 62,
+      "text": "Maka bagaimana halnya apabila (kelak) musibah menimpa mereka (orang munafik) di sebabkan perbuatan tangannya sendiri, kemudian mereka datang kepadamu (Muhammad) sambil bersumpah, \"Demi Allah, kami sekali-kali tidak menghendaki selain kebaikan dan kedamaian.\""
+    }
+  ]
+}
