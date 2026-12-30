@@ -104,3 +104,16 @@
 /* Beranda visual refinement: verse feature and mosque artwork */
 @media(max-width:700px){.featured{min-height:0;padding:16px 16px 15px}.featured:after{width:100px;opacity:.2}.featured:before{right:16px;width:58px;height:58px;opacity:.2}.verse-text{max-width:100%;padding-right:0;font-size:14px}.featured h2{font-size:18px}.source-note{font-size:9px}}
 @media(min-width:701px) and (max-width:1050px){.arch-art{right:0;width:58%;opacity:.86}.hero:after{background:linear-gradient(90deg,#06271c 0%,#06271c 35%,transparent 88%)}}
+
+
+/* Logo resmi Ruang Ilmu — diambil dari drawable Android */
+ .brand.brand-image{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:5px 4px 27px;min-height:88px}
+.brand-logo{display:block;flex:0 0 54px;width:54px;height:54px;object-fit:contain;border-radius:14px}
+.brand-copy{display:block;min-width:0}
+.brand-copy strong{display:block;font-family:Georgia,serif;font-size:25px;line-height:1.05;letter-spacing:-.5px;color:var(--text)}
+.brand-copy small{display:block;color:var(--mint2);font-size:13px;margin-top:4px}
+.mobile-topbar .brand.brand-image{min-height:0;padding:0;max-width:240px;gap:9px}
+.mobile-topbar .brand-logo{flex-basis:42px;width:42px;height:42px;border-radius:11px}
+.mobile-topbar .brand-copy strong{font-size:19px}
+.mobile-topbar .brand-copy small{font-size:10px;margin-top:2px}
+

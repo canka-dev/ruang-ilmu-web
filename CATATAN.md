@@ -1,16 +1,19 @@
 # CATATAN — Ruang Ilmu Web
 
-Dokumen ini mencatat keadaan fitur dan aturan pengembangan berdasarkan paket Tahap 1D + pembaruan Beranda.
+Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/logo Android (Tahap 1A–1D dan penyempurnaan Beranda).
 
 ## Fitur yang sudah tersedia
 
-- **Beranda**: tampilan Dark Emerald, ayat pilihan, pintasan menu, serta tombol **Lanjut baca Al-Qur'an** yang muncul setelah ada posisi baca tersimpan.
-- **Al-Qur'an**: daftar 114 surah, pencarian surah, pembaca terjemahan Indonesia dan Inggris, pemilih ayat, ukuran teks, Normal/Justify, bookmark ayat, dan penyimpanan posisi baca. Data surah dimuat per berkas JSON dan surah yang sudah diambil dapat dibaca offline melalui cache.
-- **Arti Bacaan Sholat (ABS)**: tab Latin, All, Arab, dan Mode Hafalan; tersedia offline.
+- **PWA dan tema Dark Emerald**: aplikasi web responsif untuk desktop dan iPhone, dapat dipasang sebagai PWA, mendukung cache/offline, dan tidak memerlukan akun.
+- **Beranda**: ayat pilihan yang diambil dari data lokal, tombol Acak, kartu menu, Akses Cepat, Alur Belajar, dan tombol **Lanjut baca Al-Qur'an** yang muncul setelah posisi baca tersedia.
+- **Al-Qur'an**: daftar 114 surah, pencarian surah, pembaca terjemahan Indonesia dan Inggris (tanpa teks Arab), pemilih ayat, ukuran teks, Normal/Justify, bookmark ayat, dan penyimpanan posisi baca. Data surah dimuat per berkas JSON; surah yang pernah dibuka dapat dibaca offline. Data terjemahan, catatan kaki, penanda, atribusi, dan versi sumber dipertahankan dari sumber konversi. Tampilan web hanya memuat Kemenag RI dan Saheeh International; Rowwad tidak disertakan sebagai pilihan/data terjemahan terpisah.
+- **Arti Bacaan Sholat (ABS)**: empat tab Latin, All, Arab, dan Mode Hafalan; tersedia offline.
 - **Bookmark**: menyimpan dan menghapus bookmark ayat serta kisah; membuka bookmark ayat tidak mengubah posisi Lanjut baca.
-- **Ruang Cerita**: daftar Kisah Nabi dari Markdown lokal, pencarian, penanda baca, timer baca, pengaturan ukuran dan perataan teks, serta bookmark kisah.
-- **Backup/Restore**: penyimpanan lokal melalui IndexedDB; mencakup preferensi, bookmark, dan progres Kisah Nabi. Format backup lama tetap didukung.
-- **PWA**: manifest, service worker, cache offline, dan layout responsif desktop/iPhone.
+- **Ruang Cerita**: daftar Kisah Nabi dari berkas Markdown lokal, pencarian, penanda sudah dibaca, timer baca yang berhenti ketika keluar layar, pengaturan ukuran dan perataan teks, serta bookmark kisah. Atribusi dan informasi lisensi sumber disertakan bersama konten.
+- **Backup/Restore**: penyimpanan lokal melalui IndexedDB; mencakup bookmark, progres baca kisah, dan data pengguna yang didukung. Format backup lama tetap didukung.
+- **Navigasi**: sidebar desktop dan navigasi bawah iPhone maksimal lima item; menu lainnya berada di Lainnya. Fitur yang belum tersedia diberi label/redup.
+- **Identitas visual/logo**: logo resmi Ruang Ilmu diambil dari aset Android `app/src/main/res/drawable/ruang_ilmu_logo.png`, disimpan sebagai `assets/brand/ruang-ilmu-logo.png`, dan digunakan pada header desktop serta iPhone. Ikon PWA menggunakan emblem dari bagian kiri logo resmi.
+- **Beranda desktop**: ilustrasi masjid panorama berada di sisi kanan area hero. Gambar desktop dan gambar hero mobile dipisah agar tampilan iPhone tetap dipertahankan.
 
 ## Struktur file utama
 
@@ -18,7 +21,7 @@ Dokumen ini mencatat keadaan fitur dan aturan pengembangan berdasarkan paket Tah
 /
 ├── index.html                 # Struktur halaman dan komponen UI
 ├── styles.css                 # Tema Dark Emerald dan layout responsif
-├── app.js                     # Navigasi, ABS, IndexedDB, Bookmark, Backup/Restore, Kisah Nabi
+├── app.js                     # Navigasi, ABS, IndexedDB, Bookmark, Backup/Restore, Ruang Cerita
 ├── quran.js                   # Daftar/pembaca Al-Qur'an dan posisi Lanjut baca
 ├── sw.js                      # Cache PWA dan strategi offline
 ├── manifest.webmanifest       # Metadata PWA
@@ -26,10 +29,13 @@ Dokumen ini mencatat keadaan fitur dan aturan pengembangan berdasarkan paket Tah
 ├── README.md                  # Petunjuk proyek
 ├── TEST-CHECKLIST.md          # Checklist pengujian
 └── assets/
+    ├── brand/                 # Logo resmi Ruang Ilmu
+    ├── icons/                 # Ikon PWA dari emblem logo resmi
     ├── abs/                   # Materi ABS
     ├── quran/                 # index.json dan JSON per surah
     ├── kisah_nabi/            # Indeks, Markdown kisah, atribusi/lisensi
-    ├── icons/                 # Ikon PWA
+    ├── hero-mosque.jpg        # Ilustrasi hero untuk layar kecil
+    ├── hero-mosque-desktop.jpg# Ilustrasi hero panorama desktop
     └── home-verses.json       # Data ayat pilihan Beranda
 ```
 
@@ -39,12 +45,14 @@ Dokumen ini mencatat keadaan fitur dan aturan pengembangan berdasarkan paket Tah
 2. Aplikasi tetap tanpa server aplikasi, login, analytics, dan tracking. Data pengguna disimpan lokal di IndexedDB.
 3. Jangan mengubah project Android.
 4. Teks Al-Qur'an, terjemahan, ABS, kisah, dan sumber konten harus diambil persis dari data sumber. Jangan mengetik ulang, mengarang, atau mengubah isi.
-5. Jangan menambahkan aset atau konten yang izinnya belum jelas. Pertahankan atribusi dan lisensi yang menyertai sumber.
+5. Jangan menambahkan aset atau konten yang izinnya belum jelas. Pertahankan atribusi dan lisensi yang menyertai sumber. Logo resmi Ruang Ilmu yang dipakai web mengikuti file ikon atom-bulan-sabit yang diberikan langsung oleh pemilik proyek; jangan menggantinya dengan logo lain dari source Android.
 6. Data besar dimuat bertahap/per bagian; jangan memuat seluruh isi Al-Qur'an sekaligus.
 7. Pertahankan kompatibilitas Backup/Restore lintas tahap. Perubahan skema IndexedDB harus menaikkan versi database dan melakukan migrasi tanpa menghapus data lama.
-8. Setiap perubahan app shell harus menaikkan konstanta `CACHE` di `sw.js`. Service worker harus tetap mengaktifkan versi baru dan membersihkan cache lama secara otomatis.
+8. Setiap perubahan app shell harus menaikkan konstanta `CACHE` di `sw.js`. Service worker harus mengaktifkan versi baru dan membersihkan cache lama secara otomatis.
 9. Jangan mengubah ABS atau JSON Al-Qur'an ketika tugas tidak memerlukannya. Pada setiap paket, nyatakan file/folder yang harus dicentang untuk Commit dan yang harus dibiarkan tidak dicentang.
 10. Setelah setiap tahap, sertakan ZIP, daftar file upload, cara deployment GitHub Pages, dan checklist tes perangkat.
+11. Untuk perubahan tampilan desktop, pertahankan layout iPhone yang sudah disetujui kecuali pengguna meminta perubahan khusus mobile.
+12. Gunakan aset logo resmi untuk identitas Ruang Ilmu; jangan menggantinya dengan ikon generik atau mengetik ulang wordmark.
 
 ## Belum dikerjakan
 
@@ -54,6 +62,16 @@ Dokumen ini mencatat keadaan fitur dan aturan pengembangan berdasarkan paket Tah
 - **SBS (Sehari Bersama Sunnah)** — belum diimplementasikan.
 - **Pencarian global** — kolom pencarian Beranda belum berfungsi; pencarian lintas Al-Qur'an, Hadits, Tafsir, dan kisah belum tersedia.
 
-## Catatan pembaruan Beranda
+## Catatan pembaruan Beranda dan logo
 
-Tombol **Lanjut baca Al-Qur'an** mengambil nilai `quranLastRead` dari IndexedDB. Tombol hanya tampil jika posisi baca tersedia. Membuka ayat melalui Bookmark tetap tidak mengubah posisi baca terakhir.
+- Tombol **Lanjut baca Al-Qur'an** mengambil nilai `quranLastRead` dari IndexedDB. Tombol hanya tampil jika posisi baca tersedia. Membuka ayat melalui Bookmark tetap tidak mengubah posisi baca terakhir.
+- Area hero desktop memakai `assets/hero-mosque-desktop.jpg`; area hero iPhone tetap memakai `assets/hero-mosque.jpg`.
+- Ikon resmi atom-bulan-sabit (file dari pemilik proyek) ditampilkan pada sidebar desktop dan header iPhone melalui `assets/brand/ruang-ilmu-logo.png`, disertai wordmark “Ruang Ilmu — Perpustakaan Islam”. Ikon PWA, favicon, dan Apple Touch Icon memakai artwork yang sama.
+- Cache service worker untuk paket ini: `ruang-ilmu-web-1e-v13`.
+
+
+## Pembaruan logo v13
+- Mengoreksi identitas logo: gunakan ikon hijau dengan simbol atom, bulan sabit, dan bintang putih sesuai file `Ikon-Versi-3-atom-sabit.webp` yang diberikan pemilik proyek.
+- Mengganti aset brand, favicon, ikon PWA 192/512, dan Apple Touch Icon dengan artwork tersebut.
+- Sidebar desktop dan header iPhone menampilkan ikon bersama teks “Ruang Ilmu — Perpustakaan Islam”.
+- Cache service worker dinaikkan ke `ruang-ilmu-web-1e-v13`.

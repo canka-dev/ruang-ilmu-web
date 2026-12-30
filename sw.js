@@ -1,5 +1,5 @@
 // Cache version must be increased whenever the deployed app shell changes.
-const CACHE = 'ruang-ilmu-web-1e-v11';
+const CACHE = 'ruang-ilmu-web-1e-v13';
 const CACHE_PREFIX = 'ruang-ilmu-web-';
 
 const CORE = [
@@ -11,6 +11,7 @@ const CORE = [
   './assets/quran/index.json',
   './manifest.webmanifest',
   './assets/icons/icon.svg',
+  './assets/brand/ruang-ilmu-logo.png',
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
