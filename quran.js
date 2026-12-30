@@ -57,6 +57,7 @@
   async function loadPrefs() {
     const [last, font, align] = await Promise.all([readSetting('quranLastRead'),readSetting('quranFontSize'),readSetting('quranAlign')]);
     q.lastRead = last;
+    syncHomeResume();
     if (Number.isFinite(font)) q.fontSize = Math.min(28,Math.max(14,font));
     if (align === 'justify' || align === 'left') q.align = align;
     applyReaderPrefs();
@@ -64,6 +65,13 @@
   function applyReaderPrefs() {
     $$('.quran-translation-text').forEach(el => {el.style.fontSize=q.fontSize+'px';el.classList.toggle('justify',q.align==='justify');});
     $$('[data-quran-align]').forEach(b=>b.classList.toggle('active',b.dataset.quranAlign===q.align));
+  }
+  function syncHomeResume() {
+    const button=$('#home-quran-resume');
+    const detail=$('#home-quran-resume-detail');
+    if(!button||!detail)return;
+    button.hidden=!q.lastRead;
+    if(q.lastRead)detail.textContent=`Terakhir: Surah ${q.lastRead.surah}, ayat ${q.lastRead.verse}`;
   }
   function setListView() {
     $('#quran-list-view').hidden=false; $('#quran-reader-view').hidden=true;
@@ -117,6 +125,7 @@
       if(!q.fromBookmark){
         writeSetting('quranLastRead',{surah:q.currentSurah,verse:q.currentVerse});
         q.lastRead={surah:q.currentSurah,verse:q.currentVerse};
+        syncHomeResume();
       }
       await refreshBookmarkButton();
     } catch(err) {
@@ -186,6 +195,7 @@
   $('#quran-search').addEventListener('input',e=>{q.query=e.target.value;$('#quran-search-clear').hidden=!q.query;renderList();});
   $('#quran-search-clear').addEventListener('click',()=>{q.query='';$('#quran-search').value='';$('#quran-search-clear').hidden=true;renderList();$('#quran-search').focus();});
   $('#quran-resume').addEventListener('click',()=>{if(q.lastRead)showDetail(q.lastRead.surah,q.lastRead.verse,true);});
+  $('#home-quran-resume').addEventListener('click',()=>{if(q.lastRead)showDetail(q.lastRead.surah,q.lastRead.verse,true);});
   $('#quran-back-list').addEventListener('click',()=>history.back());
   $('#quran-bookmark-toggle').addEventListener('click',async()=>{
     const ref=q.currentSurah+':'+q.currentVerse;

@@ -89,3 +89,14 @@
 .nav-link.unavailable{opacity:.5;cursor:not-allowed}
 .nav-link.unavailable:hover{background:transparent;border-color:transparent;color:#d9f1e1}
 .more-list button.unavailable{opacity:.5;cursor:not-allowed}
+
+/* Beranda — Lanjut baca Al-Qur'an */
+.home-resume-card{width:100%;display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;border:1px solid #24734a;border-radius:16px;background:linear-gradient(135deg,#0b4930,#082b20);color:#effff3;text-align:left;cursor:pointer;box-shadow:0 8px 24px #00180f33}
+.home-resume-card[hidden]{display:none}
+.home-resume-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#087b48;color:#eaffef}
+.home-resume-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2}
+.home-resume-copy{display:grid;gap:3px;min-width:0}
+.home-resume-copy strong{font-size:14px}
+.home-resume-copy small{font-size:11px;color:#a8d8b8}
+.home-resume-card .chevron{margin-left:auto;color:#bcebd0;font-size:25px}
+.home-resume-card:focus-visible{outline:2px solid #72d99a;outline-offset:3px}
