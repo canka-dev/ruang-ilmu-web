@@ -12,6 +12,20 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="ri-home" viewBox="0 0 24 24"><path d="M3 10.8 12 3l9 7.8v9.1a1.1 1.1 0 0 1-1.1 1.1h-5.2v-6.2H9.3V21H4.1A1.1 1.1 0 0 1 3 19.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ri-quran" viewBox="0 0 24 24"><path d="M3.5 5.5c3.3-1.4 6.2-.8 8.5 1.2v13c-2.3-2-5.2-2.6-8.5-1.2zM20.5 5.5c-3.3-1.4-6.2-.8-8.5 1.2v13c2.3-2 5.2-2.6 8.5-1.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.7v13" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="ri-hadith" viewBox="0 0 24 24"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H10l-5.5 3v-3H4A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 9h10M7 12.5h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="ri-list" viewBox="0 0 24 24"><path d="M9 5h11M9 12h11M9 19h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4.5" cy="5" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="19" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="ri-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10.2A1.3 1.3 0 0 0 5.1 21h13.8a1.3 1.3 0 0 0 1.1-1.8L14 9V3M8 14h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ri-bookmark" viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="ri-spark" viewBox="0 0 24 24"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m19 2 .7 2.3L22 5l-2.3.7L19 8l-.7-2.3L16 5l2.3-.7z" fill="currentColor"/></symbol>
+    <symbol id="ri-moon" viewBox="0 0 24 24"><path d="M19.8 15.1A8.4 8.4 0 0 1 8.9 4.2 8.8 8.8 0 1 0 19.8 15.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ri-more" viewBox="0 0 24 24"><circle cx="5" cy="5" r="1.7" fill="currentColor"/><circle cx="12" cy="5" r="1.7" fill="currentColor"/><circle cx="19" cy="5" r="1.7" fill="currentColor"/><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/><circle cx="5" cy="19" r="1.7" fill="currentColor"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/><circle cx="19" cy="19" r="1.7" fill="currentColor"/></symbol>
+    <symbol id="ri-upload" viewBox="0 0 24 24"><path d="M12 15V3m-4.5 4.5L12 3l4.5 4.5M4 14.5v5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ri-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 5v14c0 1.7 16 1.7 16 0V5M4 12c0 1.7 16 1.7 16 0" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="ri-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Navigasi utama">
       <a class="brand" href="#home" data-page="home">
@@ -19,14 +33,14 @@
         <span><strong>Ruang Ilmu</strong><small>Perpustakaan Islam</small></span>
       </a>
       <nav class="side-nav">
-        <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
-        <button class="nav-link" data-page="quran"><span class="nav-icon">◫</span>Al-Qur'an <em>Segera hadir</em></button>
-        <button class="nav-link" data-page="hadith"><span class="nav-icon">▤</span>Hadits <em>Segera hadir</em></button>
-        <button class="nav-link" data-page="tafsir"><span class="nav-icon">☷</span>Tafsir <em>Segera hadir</em></button>
-        <button class="nav-link" data-page="science"><span class="nav-icon">⚗</span>Sains <em>Segera hadir</em></button>
-        <button class="nav-link" data-page="bookmark"><span class="nav-icon">♧</span>Bookmark <em>Segera hadir</em></button>
-        <button class="nav-link" data-page="sbs"><span class="nav-icon">✧</span>Sehari Bersama Sunnah <em>Segera hadir</em></button>
-        <button class="nav-link" data-page="abs"><span class="nav-icon">☾</span>Arti Bacaan Sholat</button>
+        <button class="nav-link active" data-page="home"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-home"></use></svg>Home</button>
+        <button class="nav-link" data-page="quran"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg>Al-Qur'an <em>Segera hadir</em></button>
+        <button class="nav-link" data-page="hadith"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg>Hadits <em>Segera hadir</em></button>
+        <button class="nav-link" data-page="tafsir"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg>Tafsir <em>Segera hadir</em></button>
+        <button class="nav-link" data-page="science"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg>Sains <em>Segera hadir</em></button>
+        <button class="nav-link" data-page="bookmark"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-bookmark"></use></svg>Bookmark <em>Segera hadir</em></button>
+        <button class="nav-link" data-page="sbs"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg>Sehari Bersama Sunnah <em>Segera hadir</em></button>
+        <button class="nav-link" data-page="abs"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-moon"></use></svg>Arti Bacaan Sholat</button>
       </nav>
       <div class="sidebar-foot"><span class="offline-dot"></span> Offline-ready · Tanpa akun</div>
     </aside>
@@ -38,7 +52,7 @@
       <section id="home-page" class="page active">
         <div class="hero">
           <div class="hero-copy"><p class="eyebrow">PERPUSTAKAAN ISLAM</p><h1>Assalamu’alaikum</h1><p>Selamat datang di Ruang Ilmu, perpustakaan Islam.</p>
-            <label class="search-box search-unavailable"><span aria-hidden="true">⌕</span><input id="home-search" type="search" placeholder="Pencarian segera hadir" aria-label="Pencarian segera hadir" disabled></label>
+            <label class="search-box search-unavailable"><span aria-hidden="true" class="search-icon"><svg aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg></span><input id="home-search" type="search" placeholder="Pencarian segera hadir" aria-label="Pencarian segera hadir" disabled></label>
           </div>
           <div class="arch-art" aria-hidden="true"><svg viewBox="0 0 260 260"><path class="arch-line" d="M28 248V111C28 61 73 37 130 8c57 29 102 53 102 103v137"/><path class="arch-inner" d="M53 248V116c0-37 33-55 77-78 44 23 77 41 77 78v132"/><g class="star" transform="translate(130 139)"><path d="M0-67 13-18 51-51 18-13 67 0 18 13 51 51 13 18 0 67-13 18-51 51-18 13-67 0-18-13-51-51-13-18Z"/><circle r="30"/></g></svg></div>
         </div>
@@ -50,19 +64,19 @@
               <small class="source-note">Kementerian Agama RI · QuranEnc v1.0.1-excel.1</small>
             </article>
             <div class="feature-grid">
-              <button class="feature-card unavailable" type="button" disabled aria-label="Al-Qur'an, segera hadir"><span class="feature-icon">◫</span><span><strong>Al-Qur'an</strong><small>Segera hadir</small></span></button>
-              <button class="feature-card unavailable" type="button" disabled aria-label="Hadits, segera hadir"><span class="feature-icon">▤</span><span><strong>Hadits</strong><small>Segera hadir</small></span></button>
-              <button class="feature-card unavailable" type="button" disabled aria-label="Tafsir, segera hadir"><span class="feature-icon">☷</span><span><strong>Tafsir</strong><small>Segera hadir</small></span></button>
-              <button class="feature-card unavailable" type="button" disabled aria-label="Sains, segera hadir"><span class="feature-icon">⚗</span><span><strong>Sains</strong><small>Segera hadir</small></span></button>
-              <button class="feature-card unavailable" type="button" disabled aria-label="Bookmark, segera hadir"><span class="feature-icon">♧</span><span><strong>Bookmark</strong><small>Segera hadir</small></span></button>
-              <button class="feature-card unavailable" type="button" disabled aria-label="Sehari Bersama Sunnah, segera hadir"><span class="feature-icon">✧</span><span><strong>Sehari Bersama Sunnah</strong><small>Segera hadir</small></span></button>
-              <button class="feature-card wide" data-page="abs"><span class="feature-icon">☾</span><span><strong>Arti Bacaan Sholat</strong><small>Belajar dan menghafal</small></span><span class="chevron">›</span></button>
+              <button class="feature-card unavailable" type="button" disabled aria-label="Al-Qur'an, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg><span><strong>Al-Qur'an</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card unavailable" type="button" disabled aria-label="Hadits, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg><span><strong>Hadits</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card unavailable" type="button" disabled aria-label="Tafsir, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg><span><strong>Tafsir</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card unavailable" type="button" disabled aria-label="Sains, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg><span><strong>Sains</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card unavailable" type="button" disabled aria-label="Bookmark, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-bookmark"></use></svg><span><strong>Bookmark</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card unavailable" type="button" disabled aria-label="Sehari Bersama Sunnah, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg><span><strong>Sehari Bersama Sunnah</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card wide" data-page="abs"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-moon"></use></svg><span><strong>Arti Bacaan Sholat</strong><small>Belajar dan menghafal</small></span><span class="chevron">›</span></button>
             </div>
           </div>
           <aside class="home-aside">
-            <section class="card quick-card"><h2>Akses Cepat</h2><button data-page="abs">☾ <span>Arti Bacaan Sholat</span><b>›</b></button></section>
-            <section class="card flow-card"><h2>Alur Belajar</h2><p>Cari ayat, pahami tafsir, pelajari kajiannya, lalu amalkan dalam kehidupan sehari-hari.</p><div class="learning-flow"><span>◫<small>Ayat</small></span><i>→</i><span>☷<small>Tafsir</small></span><i>→</i><span>⚗<small>Sains</small></span><i>→</i><span>✓<small>Amal</small></span></div></section>
-            <section class="card utility-card"><button id="backup-button">⇧ <span>Backup</span></button><button id="restore-button">▤ <span>Restore</span></button><input id="restore-file" type="file" accept="application/json,.json" hidden></section>
+            <section class="card quick-card"><h2>Akses Cepat</h2><button data-page="abs"><svg aria-hidden="true" focusable="false"><use href="#ri-moon"></use></svg> <span>Arti Bacaan Sholat</span><b>›</b></button></section>
+            <section class="card flow-card"><h2>Alur Belajar</h2><p>Cari ayat, pahami tafsir, pelajari kajiannya, lalu amalkan dalam kehidupan sehari-hari.</p><div class="learning-flow"><span><svg aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg><small>Ayat</small></span><i>→</i><span><svg aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg><small>Tafsir</small></span><i>→</i><span><svg aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg><small>Sains</small></span><i>→</i><span><svg aria-hidden="true" focusable="false"><use href="#ri-check"></use></svg><small>Amal</small></span></div></section>
+            <section class="card utility-card"><button id="backup-button"><svg aria-hidden="true" focusable="false"><use href="#ri-upload"></use></svg> <span>Backup</span></button><button id="restore-button"><svg aria-hidden="true" focusable="false"><use href="#ri-database"></use></svg> <span>Restore</span></button><input id="restore-file" type="file" accept="application/json,.json" hidden></section>
           </aside>
         </div>
       </section>
@@ -78,16 +92,16 @@
         <div id="abs-content" class="abs-content card" aria-live="polite"><p class="muted">Memuat bacaan…</p></div>
       </section>
 
-      <section id="coming-page" class="page"><div class="coming-card card"><span class="coming-icon">✧</span><p class="eyebrow">RUANG ILMU</p><h1 id="coming-title">Segera hadir</h1><p>Bagian ini sedang disiapkan untuk versi web Ruang Ilmu.</p><button class="primary-button" data-page="home">Kembali ke Beranda</button></div></section>
+      <section id="coming-page" class="page"><div class="coming-card card"><span class="coming-icon"><svg aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg></span><p class="eyebrow">RUANG ILMU</p><h1 id="coming-title">Segera hadir</h1><p>Bagian ini sedang disiapkan untuk versi web Ruang Ilmu.</p><button class="primary-button" data-page="home">Kembali ke Beranda</button></div></section>
       <section id="more-page" class="page"><div class="page-heading"><div><p class="eyebrow">MENU</p><h1>Lainnya</h1><p class="muted">Fitur dan informasi Ruang Ilmu.</p></div></div><div class="more-list card"><button data-page="tafsir">☷ <span>Tafsir</span><small>Segera hadir</small></button><button data-page="science">⚗ <span>Sains</span><small>Segera hadir</small></button><button data-page="bookmark">♧ <span>Bookmark</span><small>Segera hadir</small></button><button data-page="sbs">✧ <span>Sehari Bersama Sunnah</span><small>Segera hadir</small></button><button id="more-backup">⇧ <span>Backup data lokal</span></button><button id="more-restore">↧ <span>Restore data lokal</span></button></div></section>
     </main>
   </div>
   <nav class="bottom-nav" aria-label="Navigasi bawah">
-    <button class="bottom-link active" data-page="home"><span>⌂</span><small>Home</small></button>
-    <button class="bottom-link unavailable" type="button" disabled aria-label="Al-Qur'an, segera hadir" title="Segera hadir"><span>◫</span><small>Al-Qur'an</small></button>
-    <button class="bottom-link unavailable" type="button" disabled aria-label="Hadits, segera hadir" title="Segera hadir"><span>▤</span><small>Hadits</small></button>
-    <button class="bottom-link" data-page="abs"><span>☾</span><small>ABS</small></button>
-    <button class="bottom-link" data-page="more"><span>⠿</span><small>Lainnya</small></button>
+    <button class="bottom-link active" data-page="home"><span><svg aria-hidden="true" focusable="false"><use href="#ri-home"></use></svg></span><small>Home</small></button>
+    <button class="bottom-link unavailable" type="button" disabled aria-label="Al-Qur'an, segera hadir" title="Segera hadir"><span><svg aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg></span><small>Al-Qur'an</small></button>
+    <button class="bottom-link unavailable" type="button" disabled aria-label="Hadits, segera hadir" title="Segera hadir"><span><svg aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg></span><small>Hadits</small></button>
+    <button class="bottom-link" data-page="abs"><span><svg aria-hidden="true" focusable="false"><use href="#ri-moon"></use></svg></span><small>ABS</small></button>
+    <button class="bottom-link" data-page="more"><span><svg aria-hidden="true" focusable="false"><use href="#ri-more"></use></svg></span><small>Lainnya</small></button>
   </nav>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="./app.js" defer></script>

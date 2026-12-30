@@ -1,5 +1,5 @@
 // Cache version must be increased whenever the deployed app shell changes.
-const CACHE = 'ruang-ilmu-web-1a-v2';
+const CACHE = 'ruang-ilmu-web-1a-v3';
 const CACHE_PREFIX = 'ruang-ilmu-web-';
 
 const CORE = [
