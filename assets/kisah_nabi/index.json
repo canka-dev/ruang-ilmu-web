@@ -1,0 +1,383 @@
+{
+  "version": 4,
+  "categories": [
+    {
+      "id": "para_nabi",
+      "title": "Para Nabi",
+      "order": 1,
+      "folders": [
+        {
+          "id": "nabi_adam",
+          "title": "Nabi Adam",
+          "order": 1,
+          "articles": [
+            {
+              "id": "nabi_adam_kisah",
+              "title": "Nabi Adam",
+              "file": "nabi_adam_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_idris",
+          "title": "Nabi Idris",
+          "order": 2,
+          "articles": [
+            {
+              "id": "nabi_idris_kisah",
+              "title": "Nabi Idris",
+              "file": "nabi_idris_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_nuh",
+          "title": "Nabi Nuh",
+          "order": 3,
+          "articles": [
+            {
+              "id": "nabi_nuh_kisah",
+              "title": "Nabi Nuh",
+              "file": "nabi_nuh_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_hud",
+          "title": "Nabi Hud",
+          "order": 4,
+          "articles": [
+            {
+              "id": "nabi_hud_kisah",
+              "title": "Nabi Hud",
+              "file": "nabi_hud_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_shalih",
+          "title": "Nabi Shalih",
+          "order": 5,
+          "articles": [
+            {
+              "id": "nabi_shalih_kisah",
+              "title": "Nabi Sholeh",
+              "file": "nabi_shalih_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_ibrahim",
+          "title": "Nabi Ibrahim",
+          "order": 6,
+          "articles": [
+            {
+              "id": "nabi_ibrahim_kisah",
+              "title": "Nabi Ibrahim",
+              "file": "nabi_ibrahim_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_luth",
+          "title": "Nabi Luth",
+          "order": 7,
+          "articles": [
+            {
+              "id": "nabi_luth_kisah",
+              "title": "Nabi Luth",
+              "file": "nabi_luth_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_ismail",
+          "title": "Nabi Ismail",
+          "order": 8,
+          "articles": [
+            {
+              "id": "nabi_ismail_kisah",
+              "title": "Nabi Ismail",
+              "file": "nabi_ismail_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_ishaq",
+          "title": "Nabi Ishaq",
+          "order": 9,
+          "articles": [
+            {
+              "id": "nabi_ishaq_kisah",
+              "title": "Nabi Ishaq",
+              "file": "nabi_ishaq_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_yaqub",
+          "title": "Nabi Yaqub",
+          "order": 10,
+          "articles": [
+            {
+              "id": "nabi_yaqub_kisah",
+              "title": "Nabi Yaqub",
+              "file": "nabi_yaqub_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_yusuf",
+          "title": "Nabi Yusuf",
+          "order": 11,
+          "articles": [
+            {
+              "id": "nabi_yusuf_kisah",
+              "title": "Nabi Yusuf",
+              "file": "nabi_yusuf_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_ayyub",
+          "title": "Nabi Ayyub",
+          "order": 12,
+          "articles": [
+            {
+              "id": "nabi_ayyub_kisah",
+              "title": "Nabi Ayyub",
+              "file": "nabi_ayyub_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_syuaib",
+          "title": "Nabi Syuaib",
+          "order": 13,
+          "articles": [
+            {
+              "id": "nabi_syuaib_kisah",
+              "title": "Nabi Syu'aib",
+              "file": "nabi_syuaib_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_musa",
+          "title": "Nabi Musa",
+          "order": 14,
+          "articles": [
+            {
+              "id": "nabi_musa_bagian_1",
+              "title": "Nabi Musa (Bagian 1)",
+              "file": "nabi_musa_bagian_1.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            },
+            {
+              "id": "nabi_musa_bagian_2",
+              "title": "Nabi Musa (Bagian 2)",
+              "file": "nabi_musa_bagian_2.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 2
+            },
+            {
+              "id": "nabi_musa_bagian_3",
+              "title": "Nabi Musa (Bagian 3)",
+              "file": "nabi_musa_bagian_3.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 3
+            },
+            {
+              "id": "nabi_musa_bagian_4",
+              "title": "Nabi Musa (Bagian 4)",
+              "file": "nabi_musa_bagian_4.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "id": "nabi_harun",
+          "title": "Nabi Harun",
+          "order": 15,
+          "articles": [
+            {
+              "id": "nabi_harun_kisah",
+              "title": "Nabi Harun",
+              "file": "nabi_harun_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_dzulkifli",
+          "title": "Nabi Dzulkifli",
+          "order": 16,
+          "articles": [
+            {
+              "id": "nabi_dzulkifli_kisah",
+              "title": "Nabi Dzulkifli",
+              "file": "nabi_dzulkifli_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_daud",
+          "title": "Nabi Daud",
+          "order": 17,
+          "articles": [
+            {
+              "id": "nabi_daud_kisah",
+              "title": "Nabi Daud",
+              "file": "nabi_daud_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_sulaiman",
+          "title": "Nabi Sulaiman",
+          "order": 18,
+          "articles": [
+            {
+              "id": "nabi_sulaiman_kisah",
+              "title": "Nabi Sulaiman",
+              "file": "nabi_sulaiman_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_ilyas",
+          "title": "Nabi Ilyas",
+          "order": 19,
+          "articles": [
+            {
+              "id": "nabi_ilyas_kisah",
+              "title": "Nabi Ilyas",
+              "file": "nabi_ilyas_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_ilyasa",
+          "title": "Nabi Ilyasa",
+          "order": 20,
+          "articles": [
+            {
+              "id": "nabi_ilyasa_kisah",
+              "title": "Nabi Ilyasa'",
+              "file": "nabi_ilyasa_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_yunus",
+          "title": "Nabi Yunus",
+          "order": 21,
+          "articles": [
+            {
+              "id": "nabi_yunus_kisah",
+              "title": "Nabi Yunus",
+              "file": "nabi_yunus_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_zakaria",
+          "title": "Nabi Zakaria",
+          "order": 22,
+          "articles": [
+            {
+              "id": "nabi_zakaria_kisah",
+              "title": "Nabi Zakariya",
+              "file": "nabi_zakaria_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_yahya",
+          "title": "Nabi Yahya",
+          "order": 23,
+          "articles": [
+            {
+              "id": "nabi_yahya_kisah",
+              "title": "Nabi Yahya",
+              "file": "nabi_yahya_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_isa",
+          "title": "Nabi Isa",
+          "order": 24,
+          "articles": [
+            {
+              "id": "nabi_isa_kisah",
+              "title": "Nabi Isa",
+              "file": "nabi_isa_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "nabi_muhammad",
+          "title": "Nabi Muhammad ﷺ",
+          "order": 25,
+          "articles": [
+            {
+              "id": "nabi_muhammad_kisah",
+              "title": "Nabi Muhammad",
+              "file": "nabi_muhammad_kisah.md",
+              "sumber": "Data asal: Alfian Yusuf Abdullah, BiodataNabi (izin penggunaan dan distribusi melalui email); adaptasi/repository: Azhar Rivaldi, Kisah-25-Nabi (Apache License 2.0).",
+              "order": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@
   }
   function leaveShell(target='home') {
     page.classList.remove('active');
-    const targetEl = $('#'+({home:'home-page',abs:'abs-page',more:'more-page',bookmark:'bookmark-page'}[target] || 'coming-page'));
+    const targetEl = $('#'+({home:'home-page',abs:'abs-page',more:'more-page',bookmark:'bookmark-page',science:'kisah-page'}[target] || 'coming-page'));
     if (targetEl) targetEl.classList.add('active');
     $$('.bottom-link').forEach(b => b.classList.toggle('active', b.dataset.page === target));
     $$('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.page === target));
@@ -31,7 +31,7 @@
   function readSetting(key) {
     return new Promise(resolve => {
       try {
-        const req = indexedDB.open('ruang-ilmu-web', 2);
+        const req = indexedDB.open('ruang-ilmu-web', 3);
         req.onsuccess = () => {
           const db = req.result;
           if (!db.objectStoreNames.contains('settings')) { resolve(null); return; }
@@ -45,7 +45,7 @@
   }
   function writeSetting(key, value) {
     try {
-      const req = indexedDB.open('ruang-ilmu-web', 2);
+      const req = indexedDB.open('ruang-ilmu-web', 3);
       req.onsuccess = () => {
         const db = req.result;
         if (!db.objectStoreNames.contains('settings')) return;

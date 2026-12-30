@@ -33,3 +33,7 @@ Jalankan server statis sederhana dari folder ini (misalnya `python -m http.serve
 
 ## Checklist tes
 Lihat `TEST-CHECKLIST.md`.
+
+
+## Tahap 1D — Kisah Nabi
+Menu Sains membuka Kisah Nabi saja. Data berasal dari Markdown lokal Android v202d dan tersedia offline setelah cache terpasang. Bookmark dan status baca Kisah Nabi tersimpan lokal serta ikut Backup/Restore.

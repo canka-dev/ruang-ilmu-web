@@ -1,5 +1,5 @@
 // Cache version must be increased whenever the deployed app shell changes.
-const CACHE = 'ruang-ilmu-web-1c-v6';
+const CACHE = 'ruang-ilmu-web-1d-v7';
 const CACHE_PREFIX = 'ruang-ilmu-web-';
 
 const CORE = [
@@ -18,7 +18,38 @@ const CORE = [
   './assets/abs/latin.md',
   './assets/abs/both.md',
   './assets/abs/arab.md',
-  './assets/abs/indo.md'
+  './assets/abs/indo.md',
+  './assets/kisah_nabi/index.json',
+  './assets/kisah_nabi/nabi_adam_kisah.md',
+  './assets/kisah_nabi/nabi_ayyub_kisah.md',
+  './assets/kisah_nabi/nabi_daud_kisah.md',
+  './assets/kisah_nabi/nabi_dzulkifli_kisah.md',
+  './assets/kisah_nabi/nabi_harun_kisah.md',
+  './assets/kisah_nabi/nabi_hud_kisah.md',
+  './assets/kisah_nabi/nabi_ibrahim_kisah.md',
+  './assets/kisah_nabi/nabi_idris_kisah.md',
+  './assets/kisah_nabi/nabi_ilyas_kisah.md',
+  './assets/kisah_nabi/nabi_ilyasa_kisah.md',
+  './assets/kisah_nabi/nabi_isa_kisah.md',
+  './assets/kisah_nabi/nabi_ishaq_kisah.md',
+  './assets/kisah_nabi/nabi_ismail_kisah.md',
+  './assets/kisah_nabi/nabi_luth_kisah.md',
+  './assets/kisah_nabi/nabi_muhammad_kisah.md',
+  './assets/kisah_nabi/nabi_musa_bagian_1.md',
+  './assets/kisah_nabi/nabi_musa_bagian_2.md',
+  './assets/kisah_nabi/nabi_musa_bagian_3.md',
+  './assets/kisah_nabi/nabi_musa_bagian_4.md',
+  './assets/kisah_nabi/nabi_nuh_kisah.md',
+  './assets/kisah_nabi/nabi_shalih_kisah.md',
+  './assets/kisah_nabi/nabi_sulaiman_kisah.md',
+  './assets/kisah_nabi/nabi_syuaib_kisah.md',
+  './assets/kisah_nabi/nabi_yahya_kisah.md',
+  './assets/kisah_nabi/nabi_yaqub_kisah.md',
+  './assets/kisah_nabi/nabi_yunus_kisah.md',
+  './assets/kisah_nabi/nabi_yusuf_kisah.md',
+  './assets/kisah_nabi/nabi_zakaria_kisah.md',
+  './assets/kisah_nabi/LICENSE-AZHAR-RIVALDI.txt',
+  './assets/kisah_nabi/SOURCES-AND-RIGHTS.md',
 ];
 
 self.addEventListener('install', event => {

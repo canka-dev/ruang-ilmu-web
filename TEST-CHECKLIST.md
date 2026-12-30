@@ -27,3 +27,17 @@
 ## Catatan verifikasi
 - Pengujian visual aktual di iPhone fisik belum dilakukan oleh pembuat paket; mohon jalankan checklist pada perangkat target.
 - Cache offline PWA memerlukan kunjungan HTTPS pertama agar Service Worker terpasang dan mengunduh berkas.
+
+
+## Tahap 1D — Kisah Nabi
+- [ ] Menu Sains membuka daftar Kisah Nabi.
+- [ ] Pencarian menemukan judul kisah dan tombol X menghapus pencarian.
+- [ ] Buka kisah, A-/A+, Normal/Justify berfungsi.
+- [ ] Kembali ke daftar mempertahankan pencarian dan posisi scroll.
+- [ ] Timer berhenti saat keluar layar / tab tersembunyi.
+- [ ] Status sudah dibaca muncul setelah cakupan dan durasi terpenuhi.
+- [ ] Bookmark kisah dapat disimpan, dibuka, dan dihapus.
+- [ ] Backup baru memuat status baca dan bookmark kisah.
+- [ ] Restore backup lama tanpa data Kisah Nabi tetap berhasil.
+- [ ] Kisah dapat dibuka offline setelah cache berhasil terisi.
+- [ ] ABS dan Al-Qur’an tetap berfungsi.
