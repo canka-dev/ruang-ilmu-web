@@ -32,5 +32,17 @@
   $('#backup-button').addEventListener('click',backup);$('#more-backup').addEventListener('click',backup);$('#restore-button').addEventListener('click',()=>$('#restore-file').click());$('#more-restore').addEventListener('click',()=>$('#restore-file').click());$('#restore-file').addEventListener('change',e=>{if(e.target.files[0])restore(e.target.files[0]);e.target.value=''})
   $('#home-search').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())toast('Pencarian akan tersedia setelah fitur konten diaktifkan.')});
   loadVerses();loadPrefs();
-  if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err)))}
+  if('serviceWorker' in navigator && location.protocol!=='file:'){
+    window.addEventListener('load',()=>{
+      let refreshing=false;
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{
+        if(refreshing)return;
+        refreshing=true;
+        window.location.reload();
+      });
+      navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+        .then(registration=>registration.update())
+        .catch(err=>console.warn('Service worker:',err));
+    });
+  }
 })();
