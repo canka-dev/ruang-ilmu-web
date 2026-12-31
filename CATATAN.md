@@ -1,3 +1,13 @@
+# Tahap 1F-a — Pemecahan data Tafsir As-Sa'di Indonesia
+
+- Data sumber: QuranEnc.com, **Tafsir As-Sa'di bahasa Indonesia, versi V1.0.0**. Atribusi ini wajib ditampilkan pada halaman Tafsir saat implementasi pembaca di Tahap 1F-b.
+- Data tafsir dipecah menjadi 114 file JSON berdasarkan nomor surah pada `assets/tafsir/`; setiap entri ayat tetap dipertahankan.
+- Cakupan tetap 114 surah dan 6.236 kunci ayat. Nilai referensi antarayat dipertahankan; `72:11` kini merujuk ke `72:7`.
+- Kelompok `72:7` mencakup `72:7` sampai `72:11`. `ayah_keys` diperbarui sesuai rentang tersebut.
+- Berdasarkan halaman QuranEnc surah 72, ditambahkan terjemahan gabungan ayat 10–11 (berakhiran “Al-Jin: 10-11”) tepat sebelum tafsir (10), serta paragraf tafsir (11) setelah tafsir (10). Paragraf (11) disalin dari teks QuranEnc yang diberikan pengguna dan dicocokkan dengan halaman sumber.
+- Paragraf tafsir (10) dipertahankan tanpa perubahan; teksnya cocok dengan halaman QuranEnc.
+- Tidak ada teks tafsir pada kelompok selain `72:7` yang diubah. Tahap ini hanya menyiapkan data; halaman pembaca akan dikerjakan pada Tahap 1F-b.
+
 # Pembaruan posisi label versi sidebar — v18
 
 - Memindahkan label versi desktop ke kelompok bawah sidebar bersama garis pemisah dan status “Offline-ready · Tanpa akun”.
