@@ -1,3 +1,8 @@
+# Pemeriksaan privasi — v17a
+
+- Isi halaman privasi dicocokkan dengan kode; teks tidak diubah. Versi `1f-v17a`.
+- Catatan terbuka: gender bisa tersirat dari ID tugas pekanan di backup; desktop belum punya tautan ke privasi; kartu privasi di About belum menyebut log IP GitHub.
+
 # Kebijakan privasi — v17
 
 - `privacy.html` (teks disetujui pemilik proyek, berlaku 31 Desember 2026), ditautkan dari About, tersimpan untuk offline.

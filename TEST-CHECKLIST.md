@@ -107,3 +107,8 @@
 - [ ] Halaman privasi terbuka, juga saat mode pesawat.
 - [ ] "Kembali" membawa ke About; "Kembali ke Option" lalu berfungsi.
 - [ ] Di aplikasi Layar Utama iPhone, halaman tidak tertutup notch.
+
+# Checklist v17a
+- [ ] About menampilkan 1f-v17a.
+- [ ] "Apa yang baru" memuat baris v17a.
+- [ ] Halaman privasi tetap terbuka saat mode pesawat.
