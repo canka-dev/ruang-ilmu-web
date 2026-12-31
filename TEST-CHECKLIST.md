@@ -83,8 +83,16 @@
 
 # Checklist Option (v14)
 - [ ] Gear membuka Option; "Kembali ke Home" dan Back berfungsi.
-- [ ] Apa yang baru tampil; About, intro, Skin, dan gembok berkata "Segera hadir".
+- [ ] Apa yang baru tampil; Skin dan gembok berkata "Segera hadir".
 - [ ] Share app membuka menu bagikan iPhone.
 - [ ] Backup di Beranda memberi pilihan Backup dan Restore; keduanya berfungsi.
 - [ ] Nomor versi 1f-v14 di bawah Option.
 - [ ] Desktop: Lainnya, Backup, dan Restore seperti sebelumnya.
+
+# Checklist splash, intro, About (v15)
+- [ ] Versi 1f-v15.
+- [ ] Buka baru: splash ±2 detik, bisa diketuk; pindah halaman tidak memunculkannya lagi.
+- [ ] Pengguna baru: intro setelah splash, tombol Skip muncul setelah 2,5 detik.
+- [ ] Lihat intro lagi memutar ulang lalu kembali ke Option.
+- [ ] About tampil lengkap; tautan terbuka; Back kembali ke Option.
+- [ ] Desktop tidak berubah.

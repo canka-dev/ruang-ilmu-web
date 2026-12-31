@@ -16,6 +16,8 @@ const CORE = [
   './hadits.js',
   './search.js',
   './sbs.js',
+  './intro.js',
+  './assets/brand/splash-icon.webp',
   './assets/sbs/tasks.json',
   './assets/sbs/intro.webp',
   './assets/search/manifest.json',

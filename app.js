@@ -188,7 +188,15 @@
     openDialog('Backup & Restore',['Simpan data ke file, atau pulihkan dari file backup.'],[{label:'Batal'},{label:'Restore',run:askRestoreFile},{label:'Backup',primary:true,run:backup}]);
   });
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
-  const NEWS=['v14 — Halaman Option baru dan tombol bagikan.','v13 — Beranda di HP dibuat seperti aplikasi Android.','v12 — Sehari Bersama Sunnah: checklist, poin, dan backup progres.','v11 — Tombol Traktir Kopi.','v10 — Pencarian dari Beranda.','v8–v9 — Hadits Bukhari dan Muslim.','v7 — Ruang Sains, Kisah Lainnya, dan Renungan.','v6 — Backup dan Restore lebih jelas.'];
+  const NEWS=['v15 — Splash, intro, dan halaman About.','v14 — Halaman Option baru dan tombol bagikan.','v13 — Beranda di HP dibuat seperti aplikasi Android.','v12 — Sehari Bersama Sunnah: checklist, poin, dan backup progres.','v11 — Tombol Traktir Kopi.','v10 — Pencarian dari Beranda.','v8–v9 — Hadits Bukhari dan Muslim.','v7 — Ruang Sains, Kisah Lainnya, dan Renungan.','v6 — Backup dan Restore lebih jelas.'];
+  function showAbout(on){
+    $('#more-page').classList.toggle('about',on);
+    const version=document.querySelector('[data-app-version]').textContent.replace('Versi ','');
+    $('[data-about-version]').textContent=version;window.scrollTo(0,0);
+  }
+  $('#about-back').addEventListener('click',()=>history.back());
+  window.addEventListener('popstate',e=>showAbout(!!e.state?.riAbout));
+  document.addEventListener('click',e=>{if(e.target.closest('[data-page]'))showAbout(false)});
   async function shareApp(){
     const url=location.origin+location.pathname;
     if(navigator.share){try{await navigator.share({title:'Ruang Ilmu',url});return;}catch(e){if(e.name==='AbortError')return;}}
@@ -198,6 +206,8 @@
     const act=b.dataset.option;
     if(act==='news')openDialog('Apa yang baru',[{list:NEWS}],[{label:'Tutup',primary:true}]);
     else if(act==='share')shareApp();
+    else if(act==='intro')window.RIIntro.replay();
+    else if(act==='about'){history.pushState({riPage:'more',riAbout:true},'','#more');showAbout(true);}
     else toast('Segera hadir');
   }));
 $('#more-backup').addEventListener('click',backup);$('#restore-button').addEventListener('click',askRestoreFile);$('#more-restore').addEventListener('click',askRestoreFile);$('#restore-file').addEventListener('change',e=>{if(e.target.files[0])restore(e.target.files[0]);e.target.value=''})

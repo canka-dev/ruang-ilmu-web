@@ -1,9 +1,14 @@
+# Splash, intro, dan About — v15
+
+- Hanya layar HP. `intro.js` meniru `IntroScreen.java`: splash 2 detik (bisa diketuk), sekali per sesi tab; intro 12 detik untuk yang belum pernah melihat (`localStorage ri-intro-seen`), bisa diulang dari Option.
+- About: teks dari `AboutScreen.java`; kartu Kiblat dan font dibuang. Keterangan sumber ada di `index.html`; perbarui bila data berganti.
+- **Belum ada:** keterangan transkrip terjemahan (disyaratkan QuranEnc, APK membacanya dari database).
+
 # Halaman Option layar HP — v14
 
 - Hanya layar ≤700px; desktop tetap memakai daftar Lainnya.
 - Tombol Backup di Beranda HP membuka pilihan Backup atau Restore. Versi ada di bawah Option.
 - Skin dan gembok: "Segera hadir". Share app memakai menu bagikan bawaan, cadangan "Salin link".
-- **Tertunda:** About, splash, dan intro (menunggu `AboutScreen.java`, `IntroScreen.java`, dan gambarnya). Teks dan gambar tidak boleh dikarang.
 - Daftar "Apa yang baru" ada di `app.js` (`NEWS`); tambahkan satu baris tiap versi.
 
 # Beranda layar HP meniru APK — v13
