@@ -1,3 +1,14 @@
+# Perbaikan bug navigasi pembaca Tafsir — 1F-b v2
+
+- Penyebab bug: `openSurah()` menimpa kontainer daftar surah dengan teks "Memuat tafsir surah…". Ketika kembali ke daftar, kode hanya menukar visibilitas panel dan tidak merender ulang daftar. Karena itu input pencarian tetap berisi `72`, tetapi daftar yang telah ditimpa tidak kembali.
+- Penyebab kedua: pemuatan async tidak memiliki identitas permintaan. Respons lama dapat selesai setelah pengguna berpindah halaman atau memilih surah lain dan kemudian menimpa tampilan terbaru.
+- Perbaikan: daftar surah tidak lagi dipakai sebagai indikator loading. Status loading/error ditampilkan pada panel pembaca; daftar dirender ulang memakai nilai pencarian yang masih tersimpan ketika kembali.
+- Tombol "Daftar surah" menggunakan riwayat browser. Tombol Back browser dan tombol kembali halaman mengikuti transisi yang sama.
+- Setiap pemuatan memiliki token permintaan. Navigasi keluar membatalkan permintaan aktif; respons lama diabaikan sehingga tidak dapat menimpa halaman lain.
+- Kegagalan fetch/HTTP/JSON menampilkan pesan gagal dan tombol "Coba lagi". Retry mengulang pemuatan tanpa menambah entri riwayat.
+- Tidak mengubah data tafsir di `assets/tafsir/` maupun posisi Lanjut baca Al-Qur'an.
+- Versi dinaikkan menjadi `1f-v2`; nama CACHE service worker otomatis mengikuti `version.js`.
+
 # Tahap 1F-b — Pembaca Tafsir As-Sa'di
 
 - Mengaktifkan halaman Tafsir dari sidebar, kartu fitur Beranda, dan menu Lainnya.
