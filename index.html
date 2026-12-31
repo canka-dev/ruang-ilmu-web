@@ -11,6 +11,8 @@
   <link rel="icon" href="./assets/icons/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./skin-neo.css">
+  <script>try{if(localStorage.getItem('ri-skin')==='neo'){document.documentElement.dataset.skin='neo';document.querySelector('meta[name=theme-color]').content='#f1f1ef'}}catch(e){}</script>
 </head>
 <body>
   <script src="./intro.js"></script>
@@ -91,7 +93,7 @@
             </div>
           </div>
           <aside class="home-aside">
-            <section class="card quick-card"><h2>Akses Cepat</h2><label class="skin-label" for="skin-select">Skin</label><select id="skin-select"><option value="dark-emerald" selected>Dark Emerald</option></select><p class="skin-note">Skin lain segera hadir</p></section>
+            <section class="card quick-card"><h2>Akses Cepat</h2><label class="skin-label" for="skin-select">Skin</label><select id="skin-select"><option value="dark-emerald" selected>Dark Emerald</option><option value="neo">Neo Brutalism</option></select><p class="skin-note">Pilihan disimpan di perangkat</p></section>
             <section class="card flow-card"><h2>Alur Belajar</h2><p>Cari ayat, pahami tafsir, pelajari kajiannya, lalu amalkan dalam kehidupan sehari-hari.</p><div class="learning-flow"><span><svg aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg><small>Ayat</small></span><i>→</i><span><svg aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg><small>Tafsir</small></span><i>→</i><span><svg aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg><small>Sains</small></span><i>→</i><span><svg aria-hidden="true" focusable="false"><use href="#ri-check"></use></svg><small>Amal</small></span></div></section>
             <section class="card utility-card"><button id="backup-button"><svg aria-hidden="true" focusable="false"><use href="#ri-upload"></use></svg> <span>Backup</span></button><button id="restore-button"><svg aria-hidden="true" focusable="false"><use href="#ri-database"></use></svg> <span>Restore</span></button><button type="button" data-kopi><i aria-hidden="true">☕</i> <span>Traktir Kopi</span></button><input id="restore-file" type="file" accept="application/json,.json" hidden></section>
           </aside>

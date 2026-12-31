@@ -162,7 +162,7 @@
   }
   $$('[data-kopi]').forEach(b=>b.addEventListener('click',openSupport));
   function backupFileName(d){const p=n=>String(n).padStart(2,'0');return `RuangIlmu-Backup-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`}
-  async function backup(){try{const [settings,bookmarks,kisahRead]=await Promise.all([getSettings(),listBookmarks(),listKisahRead()]);const now=new Date();const sbs=window.RISBS.export(await window.RIStore.read('sbs'));const payload={app:'Ruang Ilmu Web',formatVersion:1,createdAt:now.toISOString(),settings:settings.filter(x=>x.key!=='sbs'),bookmarks,kisahRead,sbs};const name=backupFileName(now);const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  async function backup(){try{const [settings,bookmarks,kisahRead]=await Promise.all([getSettings(),listBookmarks(),listKisahRead()]);const now=new Date();const sbs=window.RISBS.export(await window.RIStore.read('sbs'));const payload={app:'Ruang Ilmu Web',formatVersion:1,createdAt:now.toISOString(),settings:[...settings.filter(x=>x.key!=='sbs'&&x.key!=='skin'),{key:'skin',value:currentSkin()}],bookmarks,kisahRead,sbs};const name=backupFileName(now);const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
     openDialog('File backup dibuat',['Nama file:',{file:name},'Biasanya ada di aplikasi File > Unduhan (iPhone) atau folder Downloads (PC).','Cek di sana untuk memastikan filenya sudah tersimpan.'],[{label:'Mengerti',primary:true}]);
   }catch(e){toast('Backup tidak dapat dibuat.');console.error(e)}}
   const pickFile=()=>$('#restore-file').click();
@@ -172,7 +172,7 @@
     const p=JSON.parse(text.replace(/^\uFEFF/,''));
     if(!p||p.app!=='Ruang Ilmu Web'||p.formatVersion!==1||!Array.isArray(p.settings))throw new Error('Format backup tidak dikenali');
     for(const key of ['bookmarks','kisahRead'])if(p[key]!==undefined&&!Array.isArray(p[key]))throw new Error('Isi backup rusak: '+key);
-    const settings=p.settings.filter(x=>x&&['absMode','hafalanCover','quranLastRead','quranFontSize','quranAlign'].includes(x.key));
+    const settings=p.settings.filter(x=>x&&['absMode','hafalanCover','quranLastRead','quranFontSize','quranAlign'].includes(x.key)||(x?.key==='skin'&&Object.hasOwn(SKINS,x.value)));
     const bookmarks=(p.bookmarks||[]).filter(x=>x&&typeof x.kind==='string'&&typeof x.ref==='string').map(x=>({id:String(x.id||x.kind+':'+x.ref),kind:x.kind,ref:x.ref,label:String(x.label||''),note:String(x.note||''),savedAt:x.savedAt||new Date().toISOString()}));
     const kisahRead=(p.kisahRead||[]).filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,read:!!x.read,progress:x.progress||undefined,updatedAt:x.updatedAt||new Date().toISOString()}));
     return {createdAt:p.createdAt,settings,bookmarks,kisahRead,sbs:window.RISBS.parse(p.sbs)};
@@ -184,6 +184,7 @@
       const extra=data.sbs?[{key:'sbs',value:window.RISBS.merge(await window.RIStore.read('sbs'),data.sbs)}]:[];
       await writeBackup({...data,settings:[...data.settings,...extra]})
     }catch(e){console.error(e);openDialog('Restore gagal',['Data tidak bisa disimpan. Data di perangkat ini tidak berubah.'],[{label:'Tutup',primary:true}]);return}
+    const skin=data.settings.find(x=>x.key==='skin');if(skin)applySkin(skin.value);
     await loadPrefs();await window.RIQuran?.reloadPrefs?.();if(state.page==='bookmark')await renderBookmarks();if(state.page==='story')await renderKisahList();await window.RISBS.show();await window.RISBS.homeBar();toast('Restore selesai.');
   }
   async function restore(file){
@@ -211,8 +212,23 @@
     if(!matchMedia('(max-width:700px)').matches){backup();return;}
     openDialog('Backup & Restore',['Simpan data ke file, atau pulihkan dari file backup.'],[{label:'Batal'},{label:'Restore',run:askRestoreFile},{label:'Backup',primary:true,run:backup}]);
   });
+  // Skin: disimpan di localStorage agar bisa diterapkan sebelum halaman tampil.
+  const SKINS={'dark-emerald':'Dark Emerald',neo:'Neo Brutalism'};
+  function currentSkin(){return document.documentElement.dataset.skin==='neo'?'neo':'dark-emerald'}
+  function applySkin(key){
+    if(key==='neo')document.documentElement.dataset.skin='neo';else delete document.documentElement.dataset.skin;
+    $('meta[name=theme-color]').content=key==='neo'?'#f1f1ef':'#06251b';
+    $('#skin-select').value=currentSkin();
+    try{localStorage.setItem('ri-skin',currentSkin())}catch(_){toast('Skin tidak dapat disimpan.')}
+  }
+  $('#skin-select').value=currentSkin();
+  $('#skin-select').addEventListener('change',e=>applySkin(e.target.value));
+  function chooseSkin(){
+    openDialog('Skin',['Skin hanya mengubah latar, gaya kartu, dan warna.'],[{label:'Batal'},...Object.entries(SKINS).map(([key,name])=>({label:(key===currentSkin()?'✓ ':'')+name,primary:key===currentSkin(),run:()=>applySkin(key)}))]);
+    dialog.querySelector('.ri-dialog-actions').style.flexWrap='wrap';
+  }
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
-  const NEWS=['v20 — Persiapan untuk skin baru; tampilan tidak berubah.','v19 — Menu Option di desktop dan kontak privasi lewat GitHub Issues.','v18e — Daftar Ayat Pilihan diperbarui.','v18d — Jelajah Acak dan lebih banyak Ayat Pilihan.','v18c — Tombol Acak tidak mengulang sebelum semua tampil.','v18b — Kartu Kajian Sains Pilihan dirapikan.','v18a — Panel Skin di Beranda desktop.','v18 — Beranda desktop dirapikan, ada Kajian Sains Pilihan.','v17b — Tautan privasi di desktop dan teks privasi diperjelas.','v17a — Pemeriksaan halaman Kebijakan Privasi.','v17 — Halaman Kebijakan Privasi.','v16 — Keterangan transkrip terjemahan di About.','v15 — Splash, intro, dan halaman About.','v14 — Halaman Option baru dan tombol bagikan.','v13 — Beranda di HP dibuat seperti aplikasi Android.','v12 — Sehari Bersama Sunnah: checklist, poin, dan backup progres.','v11 — Tombol Traktir Kopi.','v10 — Pencarian dari Beranda.','v8–v9 — Hadits Bukhari dan Muslim.','v7 — Ruang Sains, Kisah Lainnya, dan Renungan.','v6 — Backup dan Restore lebih jelas.'];
+  const NEWS=['v21 — Skin baru: Neo Brutalism.','v20 — Persiapan untuk skin baru; tampilan tidak berubah.','v19 — Menu Option di desktop dan kontak privasi lewat GitHub Issues.','v18e — Daftar Ayat Pilihan diperbarui.','v18d — Jelajah Acak dan lebih banyak Ayat Pilihan.','v18c — Tombol Acak tidak mengulang sebelum semua tampil.','v18b — Kartu Kajian Sains Pilihan dirapikan.','v18a — Panel Skin di Beranda desktop.','v18 — Beranda desktop dirapikan, ada Kajian Sains Pilihan.','v17b — Tautan privasi di desktop dan teks privasi diperjelas.','v17a — Pemeriksaan halaman Kebijakan Privasi.','v17 — Halaman Kebijakan Privasi.','v16 — Keterangan transkrip terjemahan di About.','v15 — Splash, intro, dan halaman About.','v14 — Halaman Option baru dan tombol bagikan.','v13 — Beranda di HP dibuat seperti aplikasi Android.','v12 — Sehari Bersama Sunnah: checklist, poin, dan backup progres.','v11 — Tombol Traktir Kopi.','v10 — Pencarian dari Beranda.','v8–v9 — Hadits Bukhari dan Muslim.','v7 — Ruang Sains, Kisah Lainnya, dan Renungan.','v6 — Backup dan Restore lebih jelas.'];
   function showAbout(on){
     $('#more-page').classList.toggle('about',on);
     const version=document.querySelector('[data-app-version]').textContent.replace('Versi ','');
@@ -247,6 +263,7 @@
     const act=b.dataset.option;
     if(act==='news')openDialog('Apa yang baru',[{list:NEWS}],[{label:'Tutup',primary:true}]);
     else if(act==='share')shareApp();
+    else if(act==='skin')chooseSkin();
     else if(act==='intro')window.RIIntro.replay();
     else if(act==='privacy')openPrivacy(e);
     else if(act==='about'){history.pushState({riPage:'more',riAbout:true},'','#more');showAbout(true);}

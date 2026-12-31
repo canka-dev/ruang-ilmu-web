@@ -20,7 +20,9 @@
     h1{font-size:1.5rem;line-height:1.25;margin:8px 0 16px}
     h2{font-size:1rem;color:var(--tx-ffe08a);margin:22px 0 6px}
     p{margin:0 0 10px}
+      :root[data-skin=neo]{color-scheme:light}:root[data-skin=neo] body{background:#f1f1ef;color:#111}:root[data-skin=neo] a,:root[data-skin=neo] h2{color:#1257f5}
   </style>
+  <script>try{if(localStorage.getItem('ri-skin')==='neo'){document.documentElement.dataset.skin='neo';document.querySelector('meta[name=theme-color]').content='#f1f1ef'}}catch(e){}</script>
 </head>
 <body>
 <main>

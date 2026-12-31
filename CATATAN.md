@@ -1,3 +1,10 @@
+# Skin Neo Brutalism — v21
+
+- `skin-neo.css`: semua aturan di bawah `:root[data-skin=neo]`. Fitur baru perlu dicek di kedua skin.
+- Pilihan di `localStorage ri-skin` (dibaca skrip di `<head>` sebelum halaman tampil, juga di `privacy.html`); ikut Backup sebagai setting `skin`. Backup lama tidak mengubah skin.
+- Splash, intro, dan gambar kajian tidak ikut skin. Tanpa Kiblat dan lonceng. Ilustrasi masjid Beranda disembunyikan di Neo (tidak ada di APK).
+- `::backdrop` memakai warna langsung (browser lama tidak mewarisi variabel di sana).
+
 # Token tampilan — v20 (skin tahap 1)
 
 - Warna, border, bayangan, dan radius di `styles.css` dan `privacy.html` ada di blok `:root` (`--tx-` teks, `--bg-` latar, `--bd-` garis, `--bc-` warna garis, `--sh-`/`--ts-` bayangan, `--r-` radius). Tampilan Dark Emerald tidak berubah.

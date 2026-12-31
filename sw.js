@@ -10,6 +10,7 @@ const CORE = [
   './privacy.html',
   './version.js',
   './styles.css',
+  './skin-neo.css',
   './app.js',
   './quran.js',
   './tafsir.js',
