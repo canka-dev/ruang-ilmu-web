@@ -69,12 +69,15 @@
   async function syncHomeResume() {
     const button=$('#home-quran-resume');
     const detail=$('#home-quran-resume-detail');
+    const short=name=>{detail.dataset.short=`${name} : ${q.lastRead.verse}`;};
+    if(q.lastRead)short('Surah '+q.lastRead.surah);
     if(!button||!detail)return;
     button.hidden=!q.lastRead;
     if(!q.lastRead)return;
     try{
       const list=await loadIndex();
       const meta=list.find(item=>Number(item.number)===Number(q.lastRead.surah));
+      if(meta?.name)short(meta.name);
       detail.textContent=`Terakhir: ${meta?.name||('Surah '+q.lastRead.surah)}, ayat ${q.lastRead.verse}`;
     }catch(_){detail.textContent=`Terakhir: Surah ${q.lastRead.surah}, ayat ${q.lastRead.verse}`;}
   }

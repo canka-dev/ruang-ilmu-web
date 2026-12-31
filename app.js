@@ -160,7 +160,7 @@
       const extra=data.sbs?[{key:'sbs',value:window.RISBS.merge(await window.RIStore.read('sbs'),data.sbs)}]:[];
       await writeBackup({...data,settings:[...data.settings,...extra]})
     }catch(e){console.error(e);openDialog('Restore gagal',['Data tidak bisa disimpan. Data di perangkat ini tidak berubah.'],[{label:'Tutup',primary:true}]);return}
-    await loadPrefs();await window.RIQuran?.reloadPrefs?.();if(state.page==='bookmark')await renderBookmarks();if(state.page==='story')await renderKisahList();await window.RISBS.show();toast('Restore selesai.');
+    await loadPrefs();await window.RIQuran?.reloadPrefs?.();if(state.page==='bookmark')await renderBookmarks();if(state.page==='story')await renderKisahList();await window.RISBS.show();await window.RISBS.homeBar();toast('Restore selesai.');
   }
   async function restore(file){
     let data;

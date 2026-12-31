@@ -1,3 +1,9 @@
+# Beranda layar HP meniru APK — v13
+
+- Hanya untuk lebar ≤700px (`styles.css`, bagian paling bawah); desktop tidak berubah. `.d-only`/`.m-only` memisahkan teks.
+- Tanpa kompas Kiblat dan lonceng. Gear membuka Lainnya. Kartu SBS punya bar tugas hari ini.
+- Halaman referensi SBS dan reward bulanan bergeser ke versi berikutnya.
+
 # Sehari Bersama Sunnah tahap 1 — v12
 
 - `sbs.js` mengikuti APK versi client (tanpa tambah/edit/hapus tugas). Data `assets/sbs/` dibuat `tools/convert_sbs.py`; teks mengikuti `sbs_seed.json`. **Jangan menyalin seed atau file Android ke repo.**
@@ -153,7 +159,7 @@ Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/
 - **Bookmark**: menyimpan dan menghapus bookmark ayat serta kisah; membuka bookmark ayat tidak mengubah posisi Lanjut baca.
 - **Ruang Cerita**: daftar Kisah Nabi dari berkas Markdown lokal, pencarian, penanda sudah dibaca, timer baca yang berhenti ketika keluar layar, pengaturan ukuran dan perataan teks, serta bookmark kisah. Atribusi dan informasi lisensi sumber disertakan bersama konten.
 - **Backup/Restore**: penyimpanan lokal melalui IndexedDB; mencakup bookmark, progres baca kisah, dan data pengguna yang didukung. Format backup lama tetap didukung.
-- **Navigasi**: sidebar desktop dan navigasi bawah iPhone maksimal lima item; menu lainnya berada di Lainnya. Fitur yang belum tersedia diberi label/redup.
+- **Navigasi**: sidebar desktop maksimal lima item. Navigasi bawah iPhone enam item seperti APK (Home, Al-Qur'an, Hadits, Tafsir, Sains, Bookmark) — keputusan pemilik proyek, v13. Lainnya dibuka lewat ikon gear di Beranda. Fitur yang belum tersedia diberi label/redup.
 - **Identitas visual/logo**: ikon resmi atom-bulan-sabit dari file yang diberikan pemilik proyek disimpan sebagai `assets/brand/ruang-ilmu-logo.png` dan digunakan pada header desktop serta iPhone. Ikon PWA menggunakan artwork yang sama.
 - **Beranda desktop**: ilustrasi masjid panorama berada di sisi kanan area hero. Gambar desktop dan gambar hero mobile dipisah agar tampilan iPhone tetap dipertahankan.
 

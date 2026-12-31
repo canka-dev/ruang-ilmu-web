@@ -155,7 +155,25 @@
   const isDate = k => /^\d{8}$/.test(k);
   const isLevel = l => l === 0 || l === 1 || l === 2;
   const first = (a, b) => [a, b].filter(Boolean).sort()[0] || '';
+  // Bar di kartu Beranda: satu ruas per tugas hari ini.
+  async function homeBar() {
+    const bar = $('#home-sbs-bar');
+    try {
+      if (!data) data = await (await fetch('./assets/sbs/tasks.json')).json();
+      const saved = { ...blank(), ...await window.RIStore.read('sbs') };
+      S = saved;
+      const day = today(), done = new Set(S.days[key(day)]?.c), weekly = Object.values(data.weekly);
+      const list = tasksFor(S.level, day).filter(t => S.gender || !weekly.includes(t.id));
+      bar.innerHTML = list.map(t => done.has(t.id) ? '<i class="on"></i>' : '<i></i>').join('');
+    } catch (e) { console.error(e); bar.innerHTML = ''; }
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) homeBar(); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-page="home"]')) homeBar(); });
+  window.addEventListener('popstate', () => homeBar());
+  window.addEventListener('load', () => homeBar());
+
   window.RISBS = {
+    homeBar,
     show,
     // Isi backup: progres saja, tanpa gender dan tanpa status layar sambutan.
     export: s => s && Object.keys(s.days || {}).length ? { level: s.level, start: s.start, firstReward: s.firstReward, rewarded: s.rewarded, days: s.days } : undefined,

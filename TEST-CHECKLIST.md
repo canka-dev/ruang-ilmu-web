@@ -70,3 +70,13 @@
 - [ ] Reset meminta konfirmasi.
 - [ ] Backup, hapus data situs (atau perangkat lain), Restore: diminta pilih gender, centang dan poin kembali.
 - [ ] Restore backup lama (sebelum v12) tidak mengubah progres SBS.
+
+# Checklist Beranda HP (v13)
+- [ ] Versi 1f-v13; urutan Beranda sesuai APK.
+- [ ] Safari dan aplikasi Layar Utama: tidak ada yang terpotong notch atau toolbar.
+- [ ] Huruf diperbesar: halaman bisa digulir, tidak terpotong.
+- [ ] Gear membuka Lainnya (Restore dan versi ada).
+- [ ] Enam item navigasi bawah membuka halaman yang benar.
+- [ ] Cari, Lanjutkan Baca, Acak, Backup, Traktir Kopi berfungsi.
+- [ ] Centang SBS lalu kembali ke Beranda: bar bertambah.
+- [ ] Desktop tidak berubah.
