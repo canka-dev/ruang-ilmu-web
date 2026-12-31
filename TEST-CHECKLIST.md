@@ -133,3 +133,8 @@
 - [ ] Desktop: motif tampil di kartu kajian; Acak bisa diklik.
 - [ ] Gambar tanpa pita gelap dan tidak terpotong.
 - [ ] HP: Beranda tidak berubah.
+
+# Checklist v18c
+- [ ] Acak Ayat: 6 ayat muncul semua sebelum terulang.
+- [ ] Muat ulang: item terakhir tetap tampil.
+- [ ] HP dan desktop; Back dari kajian menampilkan kajian yang sama.

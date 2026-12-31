@@ -168,9 +168,10 @@
   async function showPick(next) {
     if (!desktop.matches || (pick && !next)) return;
     try { await load(); } catch (_) { return; }
-    const rows = state.data.sains.filter(a => picture(a) && a !== pick && !/teori penulis/i.test(a.category));
+    const rows = state.data.sains.filter(a => picture(a) && !/teori penulis/i.test(a.category));
     if (!rows.length) return;
-    pick = rows[Math.floor(Math.random() * rows.length)];
+    const id = window.RIDeck('kajian', rows.map(a => String(a.id)), next);
+    pick = rows.find(a => String(a.id) === id);
     const img = $('#home-kajian-img');
     img.hidden = false;
     img.src = IMG + picture(pick);

@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-  const state = { page: 'home', absMode: 'latin', absFiles: {}, hafalanCover: 'arti', hafalanOpen: new Set(), verseIndex: 0, kisahIndex:null, kisahSearchText:{}, kisahQuery:'', kisahListScroll:0, kisahFolder:null, kisahOpeningId:null, kisahCurrent:null, kisahFontSize:17, kisahAlign:'left', kisahReadSession:null, kisahTimer:null, kisahLastTick:0, kisahSegmentMs:Array(20).fill(0), kisahReadMask:0, kisahActiveMs:0, kisahQualifiedAt:-1 };
+  const state = { page: 'home', absMode: 'latin', absFiles: {}, hafalanCover: 'arti', hafalanOpen: new Set(), kisahIndex:null, kisahSearchText:{}, kisahQuery:'', kisahListScroll:0, kisahFolder:null, kisahOpeningId:null, kisahCurrent:null, kisahFontSize:17, kisahAlign:'left', kisahReadSession:null, kisahTimer:null, kisahLastTick:0, kisahSegmentMs:Array(20).fill(0), kisahReadMask:0, kisahActiveMs:0, kisahQualifiedAt:-1 };
   const pageIds = {home:'home-page', abs:'abs-page', more:'more-page', bookmark:'bookmark-page', story:'kisah-page', tafsir:'tafsir-page', science:'sains-page', artikel:'artikel-page', hadith:'hadits-page', hadis:'hadis-page', search:'search-page', sbs:'sbs-page'};
   const comingNames = {quran:"Al-Qur'an",bookmark:'Bookmark',sbs:'Sehari Bersama Sunnah'};
   let toastTimer;
@@ -22,6 +22,28 @@
   async function renderAbs(){const box=$('#abs-content');box.innerHTML='<p class="muted">Memuat bacaan…</p>';$$('.abs-tab').forEach(b=>{const active=b.dataset.mode===state.absMode;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});try{if(state.absMode==='latin'){box.innerHTML=blocks(await loadText('latin')).map(markdownBlock).join('')}else if(state.absMode==='all'){box.innerHTML=renderAll(await loadText('both'),await loadText('arab'))}else if(state.absMode==='arab'){box.innerHTML=renderAll(await loadText('both'),await loadText('arab'),true)}else{box.innerHTML=renderHafalan(await loadText('both'))}}catch(err){box.innerHTML='<p>Konten belum dapat dimuat. Periksa koneksi atau muat ulang halaman.</p>';console.error(err)}}
   $$('.abs-tab').forEach(b=>b.addEventListener('click',()=>{state.absMode=b.dataset.mode;state.hafalanOpen.clear();savePrefs();renderAbs()}));
   $('#abs-content').addEventListener('click',e=>{const cover=e.target.closest('[data-cover]');if(cover){state.hafalanCover=cover.dataset.cover;state.hafalanOpen.clear();savePrefs();renderAbs();return}const toggle=e.target.closest('[data-toggle-hafalan]');if(toggle){const id=Number(toggle.dataset.toggleHafalan);state.hafalanOpen.has(id)?state.hafalanOpen.delete(id):state.hafalanOpen.add(id);renderAbs();return}if(e.target.closest('[data-hafalan-all]')){const items=$$('.hafalan-item',$('#abs-content'));if(state.hafalanOpen.size===items.length)state.hafalanOpen.clear();else items.forEach((_,i)=>state.hafalanOpen.add(i));renderAbs()}});
+  // Putaran acak: semua item muncul sekali sebelum ada yang terulang. Posisi disimpan di perangkat.
+  const deckMemory={};
+  function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  function deckPick(key,ids,advance){
+    let saved=deckMemory[key];
+    try{saved=JSON.parse(localStorage.getItem('ri-deck-'+key))||saved}catch(_){}
+    let order=Array.isArray(saved?.order)?saved.order:[],pos=Number.isInteger(saved?.pos)?saved.pos:0;
+    if(order.length!==ids.length||!ids.every(id=>order.includes(id))){
+      // Daftar baru atau berubah: yang sudah muncul tetap dihitung.
+      const seen=order.slice(0,pos+1).filter(id=>ids.includes(id));
+      order=[...seen,...shuffle(ids.filter(id=>!seen.includes(id)))];pos=Math.max(seen.length-1,0);
+    }
+    if(advance&&++pos>=order.length){
+      const last=order[order.length-1];order=shuffle(ids);pos=0;
+      if(order.length>1&&order[0]===last){const j=1+Math.floor(Math.random()*(order.length-1));[order[0],order[j]]=[order[j],order[0]]}
+    }
+    pos=Math.min(Math.max(pos,0),order.length-1);
+    deckMemory[key]={order,pos};
+    try{localStorage.setItem('ri-deck-'+key,JSON.stringify(deckMemory[key]))}catch(_){}
+    return order[pos];
+  }
+  window.RIDeck=deckPick;
   async function loadVerses(){
     try{
       const r=await fetch('./assets/home-verses.json');
@@ -31,9 +53,11 @@
       const indexResponse=await fetch('./assets/quran/index.json');
       const surahIndex=indexResponse.ok?await indexResponse.json():[];
       let drawToken=0;
+      const keys=verses.map(v=>v.surah+':'+v.ayah);
+      let currentKey=deckPick('ayat',keys,false);
       const draw=async()=>{
         const token=++drawToken;
-        const v=verses[state.verseIndex%verses.length];
+        const v=verses[keys.indexOf(currentKey)];
         $('#verse-ref').textContent='QS '+v.surah+' · '+v.ayah;
         const textEl=$('#verse-text'),noteBox=$('#verse-footnote');
         textEl.textContent=v.text;
@@ -77,7 +101,7 @@
         }catch(error){console.warn('Catatan kaki ayat pilihan tidak dapat dimuat.',error)}
       };
       draw();
-      $('#random-verse').addEventListener('click',()=>{state.verseIndex=(state.verseIndex+1)%verses.length;draw()});
+      $('#random-verse').addEventListener('click',()=>{currentKey=deckPick('ayat',keys,true);draw()});
     }catch(e){$('#verse-text').textContent='Ayat pilihan belum dapat dimuat.';console.error(e)}
   }
   // IndexedDB v2: existing settings are preserved; bookmarks are added as a separate store.
@@ -188,7 +212,7 @@
     openDialog('Backup & Restore',['Simpan data ke file, atau pulihkan dari file backup.'],[{label:'Batal'},{label:'Restore',run:askRestoreFile},{label:'Backup',primary:true,run:backup}]);
   });
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
-  const NEWS=['v18b — Kartu Kajian Sains Pilihan dirapikan.','v18a — Panel Skin di Beranda desktop.','v18 — Beranda desktop dirapikan, ada Kajian Sains Pilihan.','v17b — Tautan privasi di desktop dan teks privasi diperjelas.','v17a — Pemeriksaan halaman Kebijakan Privasi.','v17 — Halaman Kebijakan Privasi.','v16 — Keterangan transkrip terjemahan di About.','v15 — Splash, intro, dan halaman About.','v14 — Halaman Option baru dan tombol bagikan.','v13 — Beranda di HP dibuat seperti aplikasi Android.','v12 — Sehari Bersama Sunnah: checklist, poin, dan backup progres.','v11 — Tombol Traktir Kopi.','v10 — Pencarian dari Beranda.','v8–v9 — Hadits Bukhari dan Muslim.','v7 — Ruang Sains, Kisah Lainnya, dan Renungan.','v6 — Backup dan Restore lebih jelas.'];
+  const NEWS=['v18c — Tombol Acak tidak mengulang sebelum semua tampil.','v18b — Kartu Kajian Sains Pilihan dirapikan.','v18a — Panel Skin di Beranda desktop.','v18 — Beranda desktop dirapikan, ada Kajian Sains Pilihan.','v17b — Tautan privasi di desktop dan teks privasi diperjelas.','v17a — Pemeriksaan halaman Kebijakan Privasi.','v17 — Halaman Kebijakan Privasi.','v16 — Keterangan transkrip terjemahan di About.','v15 — Splash, intro, dan halaman About.','v14 — Halaman Option baru dan tombol bagikan.','v13 — Beranda di HP dibuat seperti aplikasi Android.','v12 — Sehari Bersama Sunnah: checklist, poin, dan backup progres.','v11 — Tombol Traktir Kopi.','v10 — Pencarian dari Beranda.','v8–v9 — Hadits Bukhari dan Muslim.','v7 — Ruang Sains, Kisah Lainnya, dan Renungan.','v6 — Backup dan Restore lebih jelas.'];
   function showAbout(on){
     $('#more-page').classList.toggle('about',on);
     const version=document.querySelector('[data-app-version]').textContent.replace('Versi ','');

@@ -1,3 +1,8 @@
+# Putaran acak — v18c
+
+- `RIDeck` (`app.js`) dipakai Ayat Pilihan dan Kajian Sains Pilihan. Posisi di `localStorage` (`ri-deck-ayat`, `ri-deck-kajian`), tidak ikut backup.
+- Menunggu persetujuan: tambahan referensi ayat (teks harus dari data terjemahan).
+
 # Kartu kajian desktop — v18b
 
 - Motif memakai aturan `.featured:after` yang sama. Gambar mengikuti rasionya, maksimal 280×220 px. Versi `1f-v18b`.
