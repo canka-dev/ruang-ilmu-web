@@ -66,7 +66,7 @@
     $('#hadits-more').hidden = state.shown >= state.rows.length;
   }
   // Aturan pencarian sama dengan ContentDatabase.searchSahihHadith di APK.
-  function matcher(q) {
+  function matcher(q, key = state.key) {
     let pub = q.toLowerCase(), internal = pub;
     const cite = q.match(/(\d+)(?:\.(\d{1,2})|([a-z]))?\s*$/i);
     if (cite && (/^\d+(\.\d{1,2})?[a-z]?$/i.test(q) || /\b(sahih|hr|hadis|hadith|no\.?)\b/i.test(q))) {
@@ -82,9 +82,9 @@
     const has = text => { const s = text.toLowerCase(); return terms.length > 0 && terms.every(v => v.some(t => s.includes(t))); };
     const publicOf = r => String(r[1])[0] === 'i' ? '' : String(r[1]);
     // Nomor internal: Muslim = hadith_id dikurangi jumlah Bukhari; Bukhari = nomornya sendiri.
-    const offset = state.key === 'muslim' ? Math.max(...state.index.collections[0].books.map(b => b.ids.at(-1)[1])) : 0;
+    const offset = key === 'muslim' ? Math.max(...state.index.collections[0].books.map(b => b.ids.at(-1)[1])) : 0;
     const internalOf = r => offset ? String(r[0] - offset) : String(r[1]);
-    const anyPublic = collection().books.some(b => b.numbers.some(n => n[0] !== 'i' && n.includes(pub)));
+    const anyPublic = state.index.collections.find(c => c.key === key).books.some(b => b.numbers.some(n => n[0] !== 'i' && n.includes(pub)));
     return (r, book) => publicOf(r).includes(pub) || (!anyPublic && internalOf(r).includes(internal)) || has(r[2]) || has(r[3]) || has(book.title);
   }
   async function search(job) {
@@ -207,7 +207,12 @@
     render(key, id + step);
   };
 
-  window.RIHadits = { list, openRef, number };
+  async function openResult(key, id) {
+    try { await loadIndex(); } catch (_) { return toast('Hadis belum dapat dimuat.'); }
+    open(key, id);
+  }
+  async function matcherFor(q, key) { await loadIndex(); return matcher(q, key); }
+  window.RIHadits = { list, openRef, openResult, matcher: matcherFor, number };
   $('#hadits-list').addEventListener('click', e => {
     const b = e.target.closest('[data-hadis]');
     if (b) { state.scroll = window.scrollY; open(state.key, +b.dataset.hadis); }

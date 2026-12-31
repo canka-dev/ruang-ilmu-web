@@ -41,3 +41,13 @@
 - [ ] Restore backup lama tanpa data Kisah Nabi tetap berhasil.
 - [ ] Kisah dapat dibuka offline setelah cache berhasil terisi.
 - [ ] ABS dan Al-Qur’an tetap berfungsi.
+
+# Checklist Pencarian Beranda (v10)
+- [ ] Versi menampilkan 1f-v10.
+- [ ] `2:152` menampilkan ayat dan tafsirnya; `baqarah` menampilkan nama surah.
+- [ ] Pencarian pertama menampilkan perkiraan unduhan; progres berjalan; Batal menghentikan.
+- [ ] Buka satu hasil dari tiap jenis, lalu Back: kembali ke hasil dan posisi gulir yang sama.
+- [ ] Buka ayat dari hasil, tekan Berikutnya, lalu cek Lanjut baca: tidak berubah.
+- [ ] Mode pesawat setelah unduhan selesai: hasil lengkap.
+- [ ] Mode pesawat sebelum unduhan selesai: ada keterangan hasil belum lengkap.
+- [ ] iPhone: cari kata umum (`nabi`) dengan semua jenis; aplikasi tidak memuat ulang sendiri.

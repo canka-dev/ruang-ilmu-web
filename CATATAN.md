@@ -1,3 +1,18 @@
+# Pencarian Beranda — v10
+
+- `search.js`: Al-Qur'an (terjemahan Indonesia tanpa catatan kaki, nama surah, `2:152`), Tafsir, Hadits (aturan sama dengan halaman Hadits, ID+EN), Sains, Ruang Cerita. Minimal 3 huruf, semua kata harus ada, dijalankan lewat tombol Cari.
+- Data dimuat hanya saat mencari, 3 berkas sekaligus, ada progres dan Batal. Membuka hasil atau meninggalkan halaman menghentikan pencarian.
+- Al-Qur'an dan Tafsir disimpan di cache `ruang-ilmu-data` (tidak terhapus saat versi naik). Hasil dibuka tanpa mengubah Lanjut baca.
+- `assets/search/manifest.json` berisi hash dan ukuran berkas. **Jangan diedit tangan.**
+
+## Langkah update kajian (satu langkah)
+
+1. Seret `ruang_ilmu_science_seed.zip` ke `tools/konversi-sains.bat` (hash ikut diperbarui).
+2. Di GitHub Desktop, centang: **semua perubahan di `assets/sains/`** (termasuk gambar baru dan yang terhapus) dan **`assets/search/manifest.json`**. Tidak perlu menaikkan versi. Jangan centang ZIP seed.
+3. Commit, lalu Push.
+
+Jika yang diubah data tafsir, Al-Qur'an, hadits, atau kisah: jalankan `tools/perbarui-daftar.bat`, lalu centang data yang berubah dan `manifest.json`.
+
 # Hadits tahap 1 (hanya baca) — v8
 
 - Koleksi: Sahih al-Bukhari (7.589) dan Sahih Muslim (7.563), Indonesia dan English, tanpa teks Arab. Sumber: `fawazahmed0/hadith-api@1`. Penerjemah: Muhsin Khan (Bukhari English), Abdul Hamid Siddiqui (Muslim English); Indonesia tidak disebutkan di metadata.
@@ -172,7 +187,6 @@ Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/
 - **Bookmark Tafsir** — belum diimplementasikan (pembaca Tafsir sudah tersedia).
 - **Decipher Quran** — sengaja tidak disalin ke web.
 - **SBS (Sehari Bersama Sunnah)** — belum diimplementasikan.
-- **Pencarian global** — kolom pencarian Beranda belum berfungsi; pencarian lintas Al-Qur'an, Hadits, Tafsir, dan kisah belum tersedia.
 
 ## Catatan pembaruan Beranda dan logo
 

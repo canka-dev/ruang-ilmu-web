@@ -184,7 +184,14 @@
     history.pushState({riQuran:'detail',number:parts[0],verse:parts[1],fromBookmark:true,previousPage:'bookmark'},'',`#quran/${parts[0]}/${parts[1]}`);
     showDetail(parts[0],parts[1],false,true);
   }
-  window.RIQuran={openBookmark,reloadPrefs:loadPrefs};
+  // Dari hasil pencarian: mode intip, Lanjut baca tidak berubah.
+  function openSearch(ref){
+    const [number,verse]=String(ref).split(':').map(Number);
+    q.previousPage='search';q.fromBookmark=true;
+    history.pushState({riQuran:'detail',number,verse,fromBookmark:true,previousPage:'search'},'',`#quran/${number}/${verse}`);
+    showDetail(number,verse,false,true);
+  }
+  window.RIQuran={openBookmark,openSearch,reloadPrefs:loadPrefs};
   // Capture only Quran navigation so the existing ABS and other app routes remain untouched.
   document.addEventListener('click',e=>{
     const nav=e.target.closest('[data-page="quran"]');

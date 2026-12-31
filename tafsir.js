@@ -89,7 +89,8 @@
     $('#tafsir-retry').hidden=true;
     $('#tafsir-list-view').hidden=true; $('#tafsir-reader-view').hidden=false;
   }
-  async function openSurah(number, {pushHistory=true}={}){
+  async function openSurah(number, {pushHistory=true, ayah=0}={}){
+    $('#tafsir-back').textContent=history.state?.riFrom==='search'?'‹ Hasil pencarian':'‹ Daftar surah';
     const surah=state.index?.find(s=>s.number===number); if(!surah) return;
     const requestId=++state.requestId;
     state.active=true;
@@ -108,7 +109,7 @@
       if(requestId!==state.requestId || !state.active || document.querySelector('#tafsir-page')?.classList.contains('active')===false) return;
       const groups=parseGroups(data);
       if(!groups.length) throw new Error('Kelompok tafsir tidak ditemukan.');
-      state.currentSurah=surah; state.groups=groups; state.currentGroup=0;
+      state.currentSurah=surah; state.groups=groups; state.currentGroup=Math.max(0,groups.findIndex(g=>ayah>=g.start&&ayah<=g.end));
       renderGroup();
       window.scrollTo({top:0,behavior:'instant'});
     }catch(error){
@@ -133,6 +134,12 @@
     if(history.state?.riTafsir==='reader'){history.back();return;}
     leave(); showList();
   }
+  window.RITafsir={open:async(number,ayah)=>{
+    try{await loadIndex();}catch(error){console.error(error);return;}
+    history.pushState({riPage:'tafsir',riTafsir:'reader',riSurah:number,riAyah:ayah,riFrom:'search'},'',`#tafsir/${number}`);
+    window.RINavigate('tafsir');
+    openSurah(number,{pushHistory:false,ayah});
+  }};
   window.initTafsirReader=init;
   window.leaveTafsirReader=leave;
   $('#tafsir-search')?.addEventListener('input',e=>renderSurahList(e.target.value));
@@ -147,7 +154,7 @@
   window.addEventListener('popstate',e=>{
     if(e.state?.riTafsir==='reader'){
       const number=Number(e.state.riSurah);
-      if(state.active && number) openSurah(number,{pushHistory:false});
+      if(state.active && number) openSurah(number,{pushHistory:false,ayah:e.state.riAyah});
     } else if(state.active && document.querySelector('#tafsir-page')?.classList.contains('active')){
       leave(); showList();
     }

@@ -14,6 +14,8 @@ const CORE = [
   './tafsir.js',
   './sains.js',
   './hadits.js',
+  './search.js',
+  './assets/search/manifest.json',
   './assets/hadits/index.json',
   './assets/sains/kajian.json',
   './assets/quran/index.json',
@@ -123,6 +125,27 @@ self.addEventListener('fetch', event => {
         return response;
       } catch (_) {
         return new Response('', { status: 503 });
+      }
+    }));
+    return;
+  }
+
+  // Al-Qur'an dan Tafsir disimpan di cache data yang tidak ikut terhapus saat versi naik.
+  // ?v=hash (pencarian): simpanan lebih dulu. Tanpa ?v (pembaca): jaringan lebih dulu.
+  if (/\/assets\/(quran\/surah-\d+|tafsir\/\d+)\.json$/.test(url.pathname)) {
+    event.respondWith(caches.open('ruang-ilmu-data').then(async data => {
+      const versioned = url.searchParams.has('v');
+      const saved = versioned && await data.match(request);
+      if (saved) return saved;
+      try {
+        const response = await fetch(request, { cache: 'no-store' });
+        if (!response.ok) return response;
+        if (versioned) await data.delete(request, { ignoreSearch: true });
+        await data.put(request, response.clone()).catch(() => {});
+        return response;
+      } catch (_) {
+        return await data.match(request) || await data.match(request, { ignoreSearch: true })
+          || await caches.match(request, { ignoreSearch: true }) || new Response('', { status: 503 });
       }
     }));
     return;

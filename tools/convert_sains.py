@@ -7,6 +7,8 @@ Kajian Decipher Quran tidak disalin. assets/sains/ dibuat ulang seluruhnya,
 jadi kajian yang sudah dihapus di APK ikut hilang.
 """
 import hashlib, json, os, re, shutil, sqlite3, sys, tempfile, zipfile
+sys.dont_write_bytecode = True
+import build_manifest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assets', 'sains')
@@ -108,6 +110,7 @@ def main():
         len(data['sains']), len(data['kisahLainnya']), len(data['renungan']), images))
     for item in skipped:
         print('Dilewati:', item)
+    build_manifest.build()
 
 
 if __name__ == '__main__':
