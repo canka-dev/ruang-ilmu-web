@@ -138,3 +138,8 @@
 - [ ] Acak Ayat: 6 ayat muncul semua sebelum terulang.
 - [ ] Muat ulang: item terakhir tetap tampil.
 - [ ] HP dan desktop; Back dari kajian menampilkan kajian yang sama.
+
+# Checklist v18d
+- [ ] Ketuk Ayat Pilihan membuka ayat; Back ke Beranda, ayat sama.
+- [ ] Jelajah Acak online dan offline.
+- [ ] Lanjut baca tidak berubah.

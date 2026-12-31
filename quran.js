@@ -56,7 +56,7 @@
   }
   async function loadPrefs() {
     const [last, font, align] = await Promise.all([readSetting('quranLastRead'),readSetting('quranFontSize'),readSetting('quranAlign')]);
-    q.lastRead = last;
+    q.lastRead = last || q.lastRead;
     syncHomeResume();
     if (Number.isFinite(font)) q.fontSize = Math.min(28,Math.max(14,font));
     if (align === 'justify' || align === 'left') q.align = align;
@@ -194,16 +194,54 @@
     history.pushState({riQuran:'detail',number,verse,fromBookmark:true,previousPage:'search'},'',`#quran/${number}/${verse}`);
     showDetail(number,verse,false,true);
   }
+  // Ayat Pilihan dan Jelajah Acak: mode intip, Lanjut baca tidak berubah.
+  function peekVerse(number,verse,from,random=false,replace=false) {
+    q.previousPage=from;q.fromBookmark=true;
+    history[replace?'replaceState':'pushState']({riQuran:'detail',number,verse,fromBookmark:true,random,previousPage:from},'',`#quran/${number}/${verse}`);
+    return showDetail(number,verse,false,true);
+  }
+  // Setiap ayat dalam daftar surah yang diberikan berpeluang sama.
+  function randomVerse(list) {
+    let n=Math.floor(Math.random()*list.reduce((sum,s)=>sum+s.verseCount,0));
+    for(const s of list){if(n<s.verseCount)return {surah:s.number,verse:n+1};n-=s.verseCount;}
+  }
+  async function savedSurahs(list) {
+    if(!('caches' in window))return [];
+    const found=await Promise.all(list.map(s=>caches.match(base+'surah-'+String(s.number).padStart(3,'0')+'.json',{ignoreSearch:true})));
+    return list.filter((_,i)=>found[i]?.ok);
+  }
+  let exploring=false;
+  async function explore() {
+    if(exploring)return;
+    exploring=true;
+    try {
+      const list=await loadIndex();
+      let pick=navigator.onLine?randomVerse(list):null;
+      if(pick) { try{await loadSurah(pick.surah);}catch(_){pick=null;} }
+      if(!pick) {
+        const saved=await savedSurahs(list);
+        if(!saved.length){toastBookmark('Sedang offline dan belum ada surah tersimpan.');return;}
+        pick=randomVerse(saved);
+        toastBookmark(`Sedang offline: ayat dipilih dari ${saved.length} surah tersimpan.`);
+      }
+      const reading=page.classList.contains('active') && !$('#quran-reader-view').hidden;
+      if(!page.classList.contains('active'))q.previousPage='home';
+      else if(!reading)q.listScroll=window.scrollY;
+      await peekVerse(pick.surah,pick.verse,q.previousPage,true,reading && !!history.state?.random);
+    } catch(err) {console.error(err);toastBookmark('Ayat acak belum dapat dimuat.');}
+    finally {exploring=false;}
+  }
+  $$('.quran-random').forEach(b=>b.addEventListener('click',explore));
   window.RIQuran={openBookmark,openSearch,reloadPrefs:loadPrefs};
   // Capture only Quran navigation so the existing ABS and other app routes remain untouched.
   document.addEventListener('click',e=>{
     const nav=e.target.closest('[data-page="quran"]');
     const featured=e.target.closest('#featured-verse-card');
     if(nav){e.preventDefault();e.stopImmediatePropagation();openQuran();return;}
-    if(featured && !e.target.closest('#random-verse') && !e.target.closest('.verse-footnote-trigger')) {
+    if(featured && !e.target.closest('#random-verse') && !e.target.closest('.verse-footnote-trigger') && !e.target.closest('#verse-footnote')) {
       e.preventDefault();e.stopImmediatePropagation();
-      const ref=$('#verse-ref').textContent.match(/^QS\s+(.+?)\s*[·:]\s*(\d+)\s*:\s*(\d+)$/);
-      if(ref) { q.fromBookmark=false; (async()=>{const list=await loadIndex();const meta=list.find(s=>s.name.toLowerCase()===ref[1].trim().toLowerCase());if(!meta)return;q.previousPage=$$('.page.active')[0]?.id?.replace('-page','')||'home';history.pushState({riQuran:'detail',number:meta.number,verse:Number(ref[3]),previousPage:q.previousPage},'',`#quran/${meta.number}/${ref[3]}`);showDetail(meta.number,Number(ref[3]),false);})(); }
+      const ref=$('#verse-ref').textContent.match(/^QS\s+(.+?)\s*·\s*(\d+)$/);
+      if(ref) (async()=>{const list=await loadIndex();const meta=list.find(s=>s.name.toLowerCase()===ref[1].trim().toLowerCase());if(meta)peekVerse(meta.number,Number(ref[2]),'home');})();
       return;
     }
     const surah=e.target.closest('[data-quran-surah]');
@@ -237,7 +275,7 @@
     else if(page.classList.contains('active')){q.fromBookmark=false;leaveShell(st?.page||q.previousPage||'home');}
   });
   // If the browser restores a Quran hash after reload, restore the same reader location.
-  if(/^#quran\/\d+\/\d+$/.test(location.hash)){const m=location.hash.match(/^#quran\/(\d+)\/(\d+)$/);q.previousPage='home';showDetail(Number(m[1]),Number(m[2]),false);}
+  if(/^#quran\/\d+\/\d+$/.test(location.hash)){const m=location.hash.match(/^#quran\/(\d+)\/(\d+)$/);q.previousPage=history.state?.previousPage||'home';showDetail(Number(m[1]),Number(m[2]),false,!!history.state?.fromBookmark);}
   else if(location.hash==='#quran'){q.previousPage='home';showList(false);}
   else if(location.hash==='#bookmark'&&window.RIBookmarks){window.RIBookmarks.show();}
   loadPrefs();

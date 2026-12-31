@@ -1,3 +1,9 @@
+# Ayat Pilihan dan Jelajah Acak — v18d
+
+- `home-verses.json`: 29 ayat, teks disalin dari `assets/quran/`.
+- Ketuk Ayat Pilihan dan Jelajah Acak memakai mode intip (`fromBookmark`): Lanjut baca tidak berubah, termasuk setelah muat ulang.
+- Jelajah Acak: peluang sama per ayat; saat offline hanya dari surah tersimpan.
+
 # Putaran acak — v18c
 
 - `RIDeck` (`app.js`) dipakai Ayat Pilihan dan Kajian Sains Pilihan. Posisi di `localStorage` (`ri-deck-ayat`, `ri-deck-kajian`), tidak ikut backup.
