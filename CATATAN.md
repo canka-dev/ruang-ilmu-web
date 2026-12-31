@@ -2,6 +2,16 @@
 
 Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/logo Android (Tahap 1A–1D dan penyempurnaan Beranda).
 
+## Pembaruan pembaca Al-Qur'an — navigasi ayat sticky v16
+
+- Tombol **Sebelumnya** dan **Berikutnya** ditampilkan dalam satu baris tetap di bagian bawah saat halaman baca ayat terbuka; tidak ditampilkan pada daftar surah atau halaman lain.
+- Pada iPhone, baris navigasi berada tepat di atas navigasi bawah dan memperhitungkan `env(safe-area-inset-bottom)` untuk Safari maupun mode PWA.
+- Pada desktop, baris navigasi menempel di bawah area konten utama dengan offset sidebar, sehingga tidak menutupi sidebar.
+- Konten pembaca diberi ruang bawah agar terjemahan, catatan kaki, dan tombol bookmark tidak tertutup. Area sentuh kedua tombol minimal 44 px.
+- Perpindahan ayat tetap menggunakan perilaku yang ada: tampilan kembali ke bagian atas halaman baca. Batas ayat pertama dan terakhir tetap dinonaktifkan seperti sebelumnya.
+- Tidak ada perubahan pada data Al-Qur'an atau logika pemilihan ayat.
+- Cache service worker dinaikkan ke `ruang-ilmu-web-1e-v16`.
+
 ## Fitur yang sudah tersedia
 
 - **PWA dan tema Dark Emerald**: aplikasi web responsif untuk desktop dan iPhone, dapat dipasang sebagai PWA, mendukung cache/offline, dan tidak memerlukan akun.
@@ -87,3 +97,12 @@ Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/
 - **Catatan kaki Ayat Pilihan**: penanda seperti `[50]` dibuat dapat diketuk hanya jika catatan dengan nomor yang sama ditemukan pada data terjemahan Indonesia di JSON surah. Isi catatan ditampilkan apa adanya dari sumber. Penanda yang catatannya tidak tersedia tetap ditampilkan sebagai teks biasa dan tidak diberi catatan buatan.
 - **Offline Ayat Pilihan**: JSON Surah Al-Baqarah, Ali 'Imran, dan An-Nisa' ditambahkan ke daftar cache inti karena seluruh referensi Ayat Pilihan saat ini berasal dari tiga surah tersebut. File JSON sumber tidak diubah.
 - Cache service worker paket ini: `ruang-ilmu-web-1e-v14`.
+
+
+## Perbaikan catatan kaki Ayat Pilihan — v15
+
+- Setiap penanda catatan kaki dapat dibuka atau ditutup secara independen; membuka satu catatan tidak menutup catatan lain.
+- Catatan yang terbuka ditampilkan sebagai baris terpisah, masing-masing diawali nomor penanda. Urutannya mengikuti posisi penanda dalam teks ayat, bukan urutan ketukan.
+- Mengetuk penanda yang sama kembali menutup catatan tersebut. Tombol Acak memuat ayat berikutnya dan menutup seluruh catatan yang terbuka.
+- Isi catatan tetap diambil dari field `footnotes` pada JSON surah; tidak ada teks ayat atau catatan sumber yang diedit.
+- Cache service worker dinaikkan ke `ruang-ilmu-web-1e-v15`.
