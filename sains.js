@@ -160,7 +160,7 @@
   const desktop = matchMedia('(min-width:701px)');
   let pick = null, homeScroll = 0;
   const excerpt = body => {
-    const line = String(body).split(/\r?\n/).map(t => t.trim()).find(t => t.length > 40 && !/^(#|!|\||>|-{3})/.test(t)) || '';
+    const line = String(body).split(/\r?\n/).map(t => t.trim()).find(t => t.length > 40 && !/[\u0600-\u06FF]/.test(t) && !/^(#|!|\||>|-{3})/.test(t) && !/^\W*status\b/i.test(t) && (t.match(/[āīūḍṣṭẓḥ]/gi) || []).length < 3) || '';
     const plain = line.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/<[^>]+>|[*_`]/g, '');
     return plain.length > 170 ? plain.slice(0, 170).replace(/\s+\S*$/, '') + '…' : plain;
   };
@@ -168,7 +168,7 @@
   async function showPick(next) {
     if (!desktop.matches || (pick && !next)) return;
     try { await load(); } catch (_) { return; }
-    const rows = state.data.sains.filter(a => picture(a) && a !== pick);
+    const rows = state.data.sains.filter(a => picture(a) && a !== pick && !/teori penulis/i.test(a.category));
     if (!rows.length) return;
     pick = rows[Math.floor(Math.random() * rows.length)];
     const img = $('#home-kajian-img');

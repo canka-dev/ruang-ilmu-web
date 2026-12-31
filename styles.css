@@ -310,7 +310,10 @@ body:has(#more-page.about.active) .main-content{padding-bottom:24px}
 /* v18: Beranda desktop. Tampilan HP tidak berubah. */
 .home-kajian{display:none}
 @media(min-width:701px){
-#home-page .feature-grid,#home-page .quick-card{display:none}
+#home-page .feature-grid,#home-page .flow-card{display:none}
+.skin-label{display:block;margin:10px 0 6px;font-size:.8rem;color:#8fc7a6}
+#skin-select{width:100%;min-height:44px;padding:8px 10px;border:1px solid #24734a;border-radius:12px;background:#082b20;color:#effff3;font:inherit}
+.skin-note{margin:8px 0 0;font-size:.75rem;color:#8fc7a6}
 .home-kajian:not([hidden]){display:block;margin-top:12px;padding:18px 20px;cursor:pointer}
 .home-kajian:focus-visible{outline:2px solid #72d99a;outline-offset:3px}
 .home-kajian-top{display:flex;justify-content:space-between;align-items:center;gap:12px}

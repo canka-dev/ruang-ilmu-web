@@ -123,3 +123,8 @@
 - [ ] Acak, ketuk kajian, Back ke Beranda.
 - [ ] Offline: kartu tetap rapi walau gambar tidak ada.
 - [ ] HP: Beranda tidak berubah.
+
+# Checklist v18a
+- [ ] Desktop: Akses Cepat berisi Skin; Alur Belajar tidak ada.
+- [ ] Acak kajian tidak menampilkan Teori Penulis.
+- [ ] HP: Beranda tidak berubah.

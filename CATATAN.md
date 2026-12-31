@@ -1,3 +1,8 @@
+# Koreksi Beranda desktop — v18a
+
+- Kanan: Akses Cepat (dropdown Skin, baru ada Dark Emerald; belum menyimpan apa pun), lalu Backup/Restore/Traktir Kopi. Alur Belajar disembunyikan di desktop.
+- Kategori "Teori Penulis" tidak ikut diacak di Kajian Sains Pilihan.
+
 # Beranda desktop — v18
 
 - Desktop (≥701px): kartu menu dan Akses Cepat disembunyikan (markup tetap dipakai HP).
