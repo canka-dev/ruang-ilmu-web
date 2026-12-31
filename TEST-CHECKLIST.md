@@ -60,3 +60,13 @@
 - [ ] "Buka Saweria" membuka saweria.co/canka di tab atau browser baru (cek juga aplikasi dari Layar Utama iPhone).
 - [ ] Mode pesawat: muncul keterangan perlu internet dan tidak ada tab baru.
 - [ ] Backup dan Restore tetap berfungsi.
+
+# Checklist SBS (v12)
+- [ ] Versi 1f-v12; SBS terbuka dari Beranda, sidebar, dan Lainnya.
+- [ ] Sambutan, pilih gender, gambar intro, lalu checklist.
+- [ ] Easy 11, Normal 18, Expert 27 tugas harian (Jumat dan hari puasa bertambah).
+- [ ] Centang, tutup aplikasi, buka lagi: centang tetap.
+- [ ] Setelah mencentang, ganti level: terkunci dan poin tidak berubah.
+- [ ] Reset meminta konfirmasi.
+- [ ] Backup, hapus data situs (atau perangkat lain), Restore: diminta pilih gender, centang dan poin kembali.
+- [ ] Restore backup lama (sebelum v12) tidak mengubah progres SBS.

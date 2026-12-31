@@ -1,3 +1,12 @@
+# Sehari Bersama Sunnah tahap 1 — v12
+
+- `sbs.js` mengikuti APK versi client (tanpa tambah/edit/hapus tugas). Data `assets/sbs/` dibuat `tools/convert_sbs.py`; teks mengikuti `sbs_seed.json`. **Jangan menyalin seed atau file Android ke repo.**
+- Poin per tugas: Easy 2, Normal 3, Expert 4. Pekanan = bobot x poin level x 10. Hari berganti pukul 04.00.
+- Berbeda dari APK (disetujui): level dicatat saat centang pertama (dan saat memilih level pada hari yang belum dicentang); hari yang sudah dicentang tidak berubah; hari tanpa catatan memakai level terakhir sebelumnya. Persentase dibulatkan ke bawah.
+- Progres disimpan di `settings` (key `sbs`). Backup menambah bagian opsional `sbs`, `formatVersion` tetap 1, tanpa gender.
+- Gambar buang air kecil diganti gambar milik pemilik proyek. `wake_dua` dilewati.
+- Belum ada: halaman referensi (v13), reward bulanan (v14; grade A≥80, B≥60, C≥40, D≥20, E≥10, persentase dibulatkan ke bawah).
+
 # Traktir Kopi — v11
 
 - Tautan `https://saweria.co/canka` dan teks popup disalin persis dari APK (`MainActivity.java`, `openSupportLink`).
@@ -192,7 +201,7 @@ Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/
 - **Bookmark Hadits** — tahap 2.
 - **Bookmark Tafsir** — belum diimplementasikan (pembaca Tafsir sudah tersedia).
 - **Decipher Quran** — sengaja tidak disalin ke web.
-- **SBS (Sehari Bersama Sunnah)** — belum diimplementasikan.
+- **SBS** — halaman referensi dan reward bulanan.
 
 ## Catatan pembaruan Beranda dan logo
 

@@ -173,3 +173,15 @@
 /* Traktir Kopi: di layar kecil tombol berada di dasar Beranda, seperti APK. */
 .kopi-mobile{display:none}
 @media(max-width:700px){.kopi-mobile{display:block;width:100%;min-height:48px;margin-top:12px;color:#e1f7e8;cursor:pointer}}
+
+/* Sehari Bersama Sunnah */
+.sbs-panel{padding:18px;max-width:640px}.sbs-intro{display:block;width:100%;height:auto;margin-bottom:12px;border-radius:12px}
+.sbs-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.sbs-levels button{min-height:44px;border:1px solid #286448;border-radius:12px;background:#092d20;color:#bce7ca;cursor:pointer}
+.sbs-levels button[aria-pressed=true]{background:#0a8a4c;color:#fff}
+.sbs-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.sbs-summary article{display:grid;gap:4px;padding:12px}.sbs-summary progress{width:100%;accent-color:#35cf7e}
+.sbs-task{display:flex;gap:12px;padding:13px;margin:8px 0;cursor:pointer}
+.sbs-task input{width:24px;height:24px;flex:0 0 auto;accent-color:#0a8a4c}
+.sbs-task span span,.sbs-task small{display:block;margin-top:3px;font-size:13px;color:#a6d0b5}
+.sbs-task.locked{opacity:.45;cursor:default}

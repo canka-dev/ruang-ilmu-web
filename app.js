@@ -2,11 +2,11 @@
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const state = { page: 'home', absMode: 'latin', absFiles: {}, hafalanCover: 'arti', hafalanOpen: new Set(), verseIndex: 0, kisahIndex:null, kisahSearchText:{}, kisahQuery:'', kisahListScroll:0, kisahFolder:null, kisahOpeningId:null, kisahCurrent:null, kisahFontSize:17, kisahAlign:'left', kisahReadSession:null, kisahTimer:null, kisahLastTick:0, kisahSegmentMs:Array(20).fill(0), kisahReadMask:0, kisahActiveMs:0, kisahQualifiedAt:-1 };
-  const pageIds = {home:'home-page', abs:'abs-page', more:'more-page', bookmark:'bookmark-page', story:'kisah-page', tafsir:'tafsir-page', science:'sains-page', artikel:'artikel-page', hadith:'hadits-page', hadis:'hadis-page', search:'search-page'};
+  const pageIds = {home:'home-page', abs:'abs-page', more:'more-page', bookmark:'bookmark-page', story:'kisah-page', tafsir:'tafsir-page', science:'sains-page', artikel:'artikel-page', hadith:'hadits-page', hadis:'hadis-page', search:'search-page', sbs:'sbs-page'};
   const comingNames = {quran:"Al-Qur'an",bookmark:'Bookmark',sbs:'Sehari Bersama Sunnah'};
   let toastTimer;
   function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
-  function navigate(page, fromHistory=false){if(page!=='tafsir')window.leaveTafsirReader?.();if(state.page==='story'&&page!=='story')pauseKisahTimer();state.page=page;$$('.page').forEach(p=>p.classList.remove('active'));const target=pageIds[page]||'coming-page';const comingPage=$('#coming-page');if(comingPage)comingPage.hidden=(page==='tafsir');if(page==='tafsir'&&comingPage)comingPage.classList.remove('active');$('#'+target).classList.add('active');if(target==='coming-page')$('#coming-title').textContent=comingNames[page]||'Segera hadir';$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(!fromHistory)history.pushState({riPage:page},'',page==='home'?'#home':'#'+page);window.scrollTo({top:0,behavior:'instant'});if(page==='abs')renderAbs();if(page==='bookmark')renderBookmarks();if(page==='story'&&!state.kisahOpeningId)renderKisahList();if(page==='tafsir')window.initTafsirReader?.();if(page==='science')window.RISains?.list();if(page==='hadith')window.RIHadits?.list();if(page==='story')window.RISains?.cerita();}
+  function navigate(page, fromHistory=false){if(page!=='tafsir')window.leaveTafsirReader?.();if(state.page==='story'&&page!=='story')pauseKisahTimer();state.page=page;$$('.page').forEach(p=>p.classList.remove('active'));const target=pageIds[page]||'coming-page';const comingPage=$('#coming-page');if(comingPage)comingPage.hidden=(page==='tafsir');if(page==='tafsir'&&comingPage)comingPage.classList.remove('active');$('#'+target).classList.add('active');if(target==='coming-page')$('#coming-title').textContent=comingNames[page]||'Segera hadir';$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(!fromHistory)history.pushState({riPage:page},'',page==='home'?'#home':'#'+page);window.scrollTo({top:0,behavior:'instant'});if(page==='abs')renderAbs();if(page==='bookmark')renderBookmarks();if(page==='story'&&!state.kisahOpeningId)renderKisahList();if(page==='tafsir')window.initTafsirReader?.();if(page==='sbs')window.RISBS?.show();if(page==='science')window.RISains?.list();if(page==='hadith')window.RIHadits?.list();if(page==='story')window.RISains?.cerita();}
   window.RINavigate=page=>navigate(page,true);
   // Dibuka dari hasil pencarian: Back kembali ke hasil, bukan ke daftar kisah.
   window.RIKisah={open:id=>{state.kisahOpeningId=id;state.kisahFolder=null;navigate('story',true);openKisahArticle(id).finally(()=>{state.kisahOpeningId=null});}};
@@ -90,6 +90,11 @@
   async function saveBookmark(kind,ref,label){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('bookmarks','readwrite');tx.objectStore('bookmarks').put({id:kind+':'+ref,kind,ref,label,note:'',savedAt:new Date().toISOString()});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
   async function deleteBookmark(kind,ref){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('bookmarks','readwrite');tx.objectStore('bookmarks').delete(kind+':'+ref);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
   window.RIBookmarks={list:listBookmarks,isSaved:isBookmarked,save:saveBookmark,remove:deleteBookmark,render:()=>renderBookmarks(),show:()=>navigate('bookmark',true)};
+  // Baca/tulis satu nilai di penyimpanan settings. Gagal baca dilempar, supaya tidak menimpa data.
+  window.RIStore={
+    read:async k=>{const d=await db();return new Promise((resolve,reject)=>{const r=d.transaction('settings').objectStore('settings').get(k);r.onsuccess=()=>resolve(r.result?.value);r.onerror=()=>reject(r.error)})},
+    write:(k,value)=>putSettings([{key:k,value}])
+  };
   function savePrefs(){putSettings([{key:'absMode',value:state.absMode},{key:'hafalanCover',value:state.hafalanCover}]).catch(()=>toast('Preferensi tidak dapat disimpan.'))}
   async function loadPrefs(){const items=await getSettings();for(const item of items){if(item.key==='absMode'&&['latin','all','arab','hafalan'].includes(item.value))state.absMode=item.value;if(item.key==='hafalanCover'&&['arti','latin'].includes(item.value))state.hafalanCover=item.value;}if(state.page==='abs')renderAbs()}
   function safeText(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -133,7 +138,7 @@
   }
   $$('[data-kopi]').forEach(b=>b.addEventListener('click',openSupport));
   function backupFileName(d){const p=n=>String(n).padStart(2,'0');return `RuangIlmu-Backup-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`}
-  async function backup(){try{const [settings,bookmarks,kisahRead]=await Promise.all([getSettings(),listBookmarks(),listKisahRead()]);const now=new Date();const payload={app:'Ruang Ilmu Web',formatVersion:1,createdAt:now.toISOString(),settings,bookmarks,kisahRead};const name=backupFileName(now);const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  async function backup(){try{const [settings,bookmarks,kisahRead]=await Promise.all([getSettings(),listBookmarks(),listKisahRead()]);const now=new Date();const sbs=window.RISBS.export(await window.RIStore.read('sbs'));const payload={app:'Ruang Ilmu Web',formatVersion:1,createdAt:now.toISOString(),settings:settings.filter(x=>x.key!=='sbs'),bookmarks,kisahRead,sbs};const name=backupFileName(now);const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
     openDialog('File backup dibuat',['Nama file:',{file:name},'Biasanya ada di aplikasi File > Unduhan (iPhone) atau folder Downloads (PC).','Cek di sana untuk memastikan filenya sudah tersimpan.'],[{label:'Mengerti',primary:true}]);
   }catch(e){toast('Backup tidak dapat dibuat.');console.error(e)}}
   const pickFile=()=>$('#restore-file').click();
@@ -146,13 +151,16 @@
     const settings=p.settings.filter(x=>x&&['absMode','hafalanCover','quranLastRead','quranFontSize','quranAlign'].includes(x.key));
     const bookmarks=(p.bookmarks||[]).filter(x=>x&&typeof x.kind==='string'&&typeof x.ref==='string').map(x=>({id:String(x.id||x.kind+':'+x.ref),kind:x.kind,ref:x.ref,label:String(x.label||''),note:String(x.note||''),savedAt:x.savedAt||new Date().toISOString()}));
     const kisahRead=(p.kisahRead||[]).filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,read:!!x.read,progress:x.progress||undefined,updatedAt:x.updatedAt||new Date().toISOString()}));
-    return {createdAt:p.createdAt,settings,bookmarks,kisahRead};
+    return {createdAt:p.createdAt,settings,bookmarks,kisahRead,sbs:window.RISBS.parse(p.sbs)};
   }
   // Satu transaksi: semua tersimpan, atau tidak ada yang berubah.
   async function writeBackup(data){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction(['settings','bookmarks','kisahRead'],'readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||new Error('Restore dibatalkan'));try{for(const name of ['settings','bookmarks','kisahRead']){const store=tx.objectStore(name);data[name].forEach(x=>store.put(x))}}catch(e){tx.abort();reject(e)}})}
   async function applyRestore(data){
-    try{await writeBackup(data)}catch(e){console.error(e);openDialog('Restore gagal',['Data tidak bisa disimpan. Data di perangkat ini tidak berubah.'],[{label:'Tutup',primary:true}]);return}
-    await loadPrefs();await window.RIQuran?.reloadPrefs?.();if(state.page==='bookmark')await renderBookmarks();if(state.page==='story')await renderKisahList();toast('Restore selesai.');
+    try{
+      const extra=data.sbs?[{key:'sbs',value:window.RISBS.merge(await window.RIStore.read('sbs'),data.sbs)}]:[];
+      await writeBackup({...data,settings:[...data.settings,...extra]})
+    }catch(e){console.error(e);openDialog('Restore gagal',['Data tidak bisa disimpan. Data di perangkat ini tidak berubah.'],[{label:'Tutup',primary:true}]);return}
+    await loadPrefs();await window.RIQuran?.reloadPrefs?.();if(state.page==='bookmark')await renderBookmarks();if(state.page==='story')await renderKisahList();await window.RISBS.show();toast('Restore selesai.');
   }
   async function restore(file){
     let data;
@@ -166,10 +174,11 @@
       ['Bookmark kajian & cerita',marks('sains')],
       ['Kisah sudah dibaca',data.kisahRead.filter(x=>x.read&&!x.id.startsWith('progress:')).length],
       ['Posisi baca Al-Qur’an',data.settings.some(x=>x.key==='quranLastRead')?'Ada':'Tidak ada'],
+      ['Hari SBS tercatat',data.sbs?Object.values(data.sbs.days).filter(x=>x.c.length).length:'Tidak ada di file'],
       ['Pengaturan tampilan',data.settings.filter(x=>x.key!=='quranLastRead').length]
     ]},'Jika kamu melanjutkan:',{list:[
       'Data di perangkat ini yang tidak ada di file tetap disimpan.',
-      'Data yang sama (bookmark, posisi baca, pengaturan, status dan progres baca kisah) diganti dengan isi file. Kisah yang sudah dibaca bisa kembali menjadi belum dibaca.',
+      'Data yang sama (bookmark, posisi baca, pengaturan, status dan progres baca kisah, progres SBS per tanggal) diganti dengan isi file. Kisah yang sudah dibaca bisa kembali menjadi belum dibaca.',
       'Bookmark yang pernah kamu hapus, tetapi ada di file, akan muncul lagi.'
     ]}],[{label:'Batal'},{label:'Restore',primary:true,run:()=>applyRestore(data)}]);
   }
