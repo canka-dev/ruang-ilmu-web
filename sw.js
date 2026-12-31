@@ -15,6 +15,7 @@ const CORE = [
   './quran.js',
   './tafsir.js',
   './sains.js',
+  './reader.js',
   './hadits.js',
   './search.js',
   './sbs.js',

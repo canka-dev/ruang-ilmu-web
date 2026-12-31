@@ -108,7 +108,7 @@
           <div id="quran-surah-list" class="quran-surah-list"><p class="muted">Memuat daftar surah…</p></div>
         </div>
         <div id="quran-reader-view" hidden>
-          <div class="quran-reader-toolbar"><div class="quran-align-controls"><button type="button" data-quran-align="left" class="active">Normal</button><button type="button" data-quran-align="justify">Justify</button></div><div class="quran-size-controls"><button id="quran-font-down" type="button" aria-label="Perkecil teks">A-</button><button id="quran-font-up" type="button" aria-label="Perbesar teks">A+</button></div></div>
+          <div class="quran-reader-toolbar"><div class="reader-tools" data-reader-tools></div></div>
           <div class="quran-reader-title"><button id="quran-back-list" type="button" class="quran-back">← Daftar surah</button><button class="ghost-button quran-random" type="button">Jelajah Acak</button><h2 id="quran-surah-title"></h2><p id="quran-surah-subtitle" class="muted"></p></div>
           <div class="quran-verse-picker"><label for="quran-verse-number">Pilih ayat</label><input id="quran-verse-number" type="number" min="1" inputmode="numeric"><span id="quran-verse-total"></span><button id="quran-open-verse" class="primary-button" type="button">Buka</button></div>
           <div id="quran-verse-content" class="quran-verse-content" aria-live="polite"><p class="muted">Memuat terjemahan…</p></div>
@@ -121,14 +121,16 @@
       <section id="kisah-page" class="page">
         <div class="page-heading"><div><p class="eyebrow">RUANG CERITA</p><h1>Ruang Cerita</h1><p class="muted">Kisah para nabi, kisah lainnya, dan renungan.</p></div></div>
         <div id="kisah-list-view">
-          <div class="kisah-search-wrap"><input id="kisah-search" type="search" placeholder="Cari kisah nabi..." autocomplete="off" aria-label="Cari kisah nabi"><button id="kisah-search-clear" type="button" aria-label="Hapus pencarian" hidden>×</button></div>
-          <div id="cerita-lain"></div>
+          <div class="kisah-search-wrap"><input id="kisah-search" type="search" placeholder="Cari kisah..." autocomplete="off" aria-label="Cari kisah"><button id="kisah-search-clear" type="button" aria-label="Hapus pencarian" hidden>×</button></div>
+          <button id="cerita-back" type="button" class="quran-back" hidden>← Ruang Cerita</button>
+          <div id="cerita-folders" class="kisah-list" hidden></div>
           <h2 class="cerita-nabi-title">Kisah 25 Nabi</h2>
           <div class="kisah-list-meta"><span id="kisah-count" class="muted">Memuat kisah…</span><span id="kisah-read-count" class="muted"></span></div>
           <div id="kisah-list" class="kisah-list"><p class="muted">Memuat kisah…</p></div>
+          <div id="cerita-lain"></div>
         </div>
         <div id="kisah-reader-view" hidden>
-          <div class="kisah-reader-toolbar"><div class="quran-align-controls"><button type="button" data-kisah-align="left" class="active">Normal</button><button type="button" data-kisah-align="justify">Justify</button></div><div class="quran-size-controls"><button id="kisah-font-down" type="button" aria-label="Perkecil teks">A-</button><button id="kisah-font-up" type="button" aria-label="Perbesar teks">A+</button></div></div>
+          <div class="kisah-reader-toolbar"><div class="reader-tools" data-reader-tools></div></div>
           <div class="kisah-reader-title"><button id="kisah-back-list" type="button" class="quran-back">← Daftar kisah</button><h2 id="kisah-title"></h2><p id="kisah-source" class="muted"></p></div>
           <button id="kisah-bookmark-toggle" class="quran-bookmark-toggle" type="button">☆ Simpan ke Bookmark</button>
           <article id="kisah-article" class="kisah-article card"></article>
@@ -159,7 +161,7 @@
           <div id="tafsir-surah-list" class="tafsir-surah-list" aria-live="polite"><p class="muted">Memuat daftar surah…</p></div>
         </div>
         <div id="tafsir-reader-view" hidden>
-          <div class="tafsir-reader-toolbar"><button id="tafsir-back" class="reader-back" type="button">‹ Daftar surah</button><div class="tafsir-font-controls"><button id="tafsir-font-down" type="button" aria-label="Perkecil teks">A−</button><button id="tafsir-font-up" type="button" aria-label="Perbesar teks">A+</button></div></div>
+          <div class="tafsir-reader-toolbar"><button id="tafsir-back" class="reader-back" type="button">‹ Daftar surah</button><div class="reader-tools" data-reader-tools></div></div>
           <div class="tafsir-reader-title"><h2 id="tafsir-title"></h2><p id="tafsir-range" class="muted"></p></div>
           <div id="tafsir-ayah-picker" class="tafsir-ayah-picker" aria-label="Pilih kelompok ayat"></div>
           <article id="tafsir-content" class="tafsir-content card" lang="id"></article>
@@ -174,7 +176,7 @@
         <div id="sains-list" class="sains-list" aria-live="polite"><p class="muted">Memuat kajian…</p></div>
       </section>
       <section id="artikel-page" class="page">
-        <div class="tafsir-reader-toolbar"><button id="artikel-back" class="reader-back" type="button">‹ Kembali</button><div class="tafsir-font-controls"><button id="artikel-down" type="button" aria-label="Perkecil teks">A−</button><button id="artikel-up" type="button" aria-label="Perbesar teks">A+</button></div></div>
+        <div class="tafsir-reader-toolbar"><button id="artikel-back" class="reader-back" type="button">‹ Kembali</button><div class="reader-tools" data-reader-tools></div></div>
         <div class="tafsir-reader-title"><h2 id="artikel-title"></h2><p id="artikel-meta" class="muted"></p></div>
         <button id="artikel-bookmark" class="quran-bookmark-toggle" type="button">☆ Simpan ke Bookmark</button>
         <article id="artikel-content" class="tafsir-content sains-content card"></article>
@@ -191,7 +193,7 @@
         <button id="hadits-more" type="button" class="primary-button" hidden>Muat 30 hadis berikutnya</button>
       </section>
       <section id="hadis-page" class="page">
-        <div class="tafsir-reader-toolbar"><button id="hadis-back" class="reader-back" type="button">‹ Kembali</button><div class="tafsir-font-controls"><button id="hadis-justify" type="button">Justify</button><button id="hadis-down" type="button" aria-label="Perkecil teks">A−</button><button id="hadis-up" type="button" aria-label="Perbesar teks">A+</button></div></div>
+        <div class="tafsir-reader-toolbar"><button id="hadis-back" class="reader-back" type="button">‹ Kembali</button><div class="reader-tools" data-reader-tools></div></div>
         <div class="tafsir-reader-title"><h2 id="hadis-title"></h2><p id="hadis-meta" class="muted"></p></div>
         <div id="hadis-content" class="sains-list"></div>
         <div class="hadits-nav"><button id="hadis-prev" type="button" class="quran-back">‹ Sebelumnya</button><button id="hadis-copy" type="button" class="quran-back">Salin</button><button id="hadis-next" type="button" class="quran-back">Berikutnya ›</button></div>
@@ -222,6 +224,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="./version.js" defer></script>
   <script src="./app.js" defer></script>
+  <script src="./reader.js" defer></script>
   <script src="./quran.js" defer></script>
   <script src="./tafsir.js" defer></script>
   <script src="./hadits.js" defer></script>

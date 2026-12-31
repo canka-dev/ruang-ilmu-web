@@ -2,7 +2,7 @@
   'use strict';
   const $ = (selector, root=document) => root.querySelector(selector);
   const state = {
-    index:null, currentSurah:null, groups:[], currentGroup:0, fontSize:18,
+    index:null, currentSurah:null, groups:[], currentGroup:0,
     loaded:new Map(), initialized:false, requestId:0, active:false
   };
   const BASE = './assets/tafsir/';
@@ -82,7 +82,6 @@
     $('#tafsir-title').textContent=state.currentSurah.name;
     $('#tafsir-range').textContent=`Kelompok tafsir · ${groupLabel(group)}`;
     $('#tafsir-content').innerHTML=safeTafsirHTML(group.text);
-    $('#tafsir-content').style.fontSize=state.fontSize+'px';
     $('#tafsir-ayah-picker').innerHTML=state.groups.map((g,i)=>`<button type="button" data-tafsir-group="${i}" class="${i===state.currentGroup?'active':''}" aria-pressed="${i===state.currentGroup}">${groupLabel(g)}</button>`).join('');
     $('#tafsir-prev').disabled=state.currentGroup===0;
     $('#tafsir-next').disabled=state.currentGroup===state.groups.length-1;
@@ -149,8 +148,6 @@
   $('#tafsir-next')?.addEventListener('click',()=>{if(state.currentGroup<state.groups.length-1){state.currentGroup++;renderGroup();window.scrollTo({top:0,behavior:'smooth'});}});
   $('#tafsir-back')?.addEventListener('click',returnToList);
   $('#tafsir-retry')?.addEventListener('click',()=>{if(state.currentSurah) openSurah(state.currentSurah.number,{pushHistory:false});});
-  $('#tafsir-font-down')?.addEventListener('click',()=>{state.fontSize=Math.max(14,state.fontSize-1);$('#tafsir-content').style.fontSize=state.fontSize+'px';});
-  $('#tafsir-font-up')?.addEventListener('click',()=>{state.fontSize=Math.min(30,state.fontSize+1);$('#tafsir-content').style.fontSize=state.fontSize+'px';});
   window.addEventListener('popstate',e=>{
     if(e.state?.riTafsir==='reader'){
       const number=Number(e.state.riSurah);

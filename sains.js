@@ -4,7 +4,7 @@
   const $ = s => document.querySelector(s);
   const DATA_URL = './assets/sains/kajian.json', IMG = './assets/sains/img/', MEDIA = 'ruang-ilmu-sains-media';
   const LABEL = { sains: 'Sains', kisahLainnya: 'Kisah Lainnya', renungan: 'Renungan' };
-  const state = { data: null, surahs: [], open: new Set(), current: null, fontSize: 16, listScroll: {}, token: 0 };
+  const state = { data: null, surahs: [], open: new Set(), current: null, listScroll: {}, token: 0 };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const all = () => !state.data ? [] : Object.keys(LABEL).flatMap(g => (state.data[g] || []).map(a => ({...a, group: g})));
   const find = id => all().find(a => String(a.id) === String(id));
@@ -51,10 +51,12 @@
     const box = $('#cerita-lain');
     if (!state.data) return;
     const term = $('#kisah-search').value.trim().toLocaleLowerCase('id');
-    box.innerHTML = ['kisahLainnya', 'renungan'].map(g => {
-      const rows = (state.data[g] || []).filter(a => !term || a.title.toLocaleLowerCase('id').includes(term));
+    const folder = history.state?.riCerita;
+    box.innerHTML = ['kisahLainnya', 'renungan'].filter(g => term || folder === g).map(g => {
+      const rows = (state.data[g] || []).filter(a => !term || (a.title + ' ' + a.body).toLocaleLowerCase('id').includes(term));
       return rows.length ? `<h2>${LABEL[g]}</h2><div class="tafsir-surah-list">${rows.map(a => item(a, a.status)).join('')}</div>` : '';
     }).join('');
+    document.querySelectorAll('[data-cerita-count]').forEach(el => { el.textContent = (state.data[el.dataset.ceritaCount] || []).length + ' tulisan'; });
   }
   async function showList(render, box) {
     render();
@@ -126,7 +128,6 @@
     $('#artikel-bookmark').hidden = !a;
     const box = $('#artikel-content');
     if (!a) { box.innerHTML = ''; box.sourceHtml = ''; return; }
-    box.style.fontSize = state.fontSize + 'px';
     const html = markdown(a.body)
       + (a.bodyEn ? '<h3>Penjelasan English</h3>' + markdown(a.bodyEn) : '')
       + (a.refs ? `<p class="sains-refs">Referensi: ${inline(a.refs)}</p>` : '')
@@ -205,8 +206,6 @@
   $('#sains-list').addEventListener('click', fromList);
   $('#cerita-lain').addEventListener('click', fromList);
   $('#sains-search').addEventListener('input', renderSains);
-  $('#kisah-search').addEventListener('input', renderCerita);
-  $('#kisah-search-clear').addEventListener('click', renderCerita);
   $('#artikel-back').addEventListener('click', () => history.back());
   $('#artikel-content').addEventListener('click', e => {
     const hadith = e.target.closest('[data-nomor]');
@@ -225,9 +224,6 @@
       await refreshBookmark();
     } catch (e) { console.error(e); toast('Bookmark tidak dapat disimpan.'); }
   });
-  const size = step => { state.fontSize = Math.min(30, Math.max(14, state.fontSize + step)); $('#artikel-content').style.fontSize = state.fontSize + 'px'; };
-  $('#artikel-down').addEventListener('click', () => size(-1));
-  $('#artikel-up').addEventListener('click', () => size(1));
   window.addEventListener('popstate', e => {
     if (e.state?.riQuran) return;
     if (e.state?.riPage === 'artikel') render(e.state.riId, e.state.riScroll || 0);

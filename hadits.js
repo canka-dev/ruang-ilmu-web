@@ -3,7 +3,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const DIR = './assets/hadits/', CACHE = 'ruang-ilmu-hadits', PAGE = 30;
-  const state = { index: null, key: 'bukhari', book: '', files: new Map(), rows: [], shown: 0, job: null, scroll: 0, size: 16, justify: false, current: null, token: 0 };
+  const state = { index: null, key: 'bukhari', book: '', files: new Map(), rows: [], shown: 0, job: null, scroll: 0, current: null, token: 0 };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2400); };
   // Format nomor sama dengan APK: 279.04 -> 279d.
@@ -167,7 +167,7 @@
         const who = e.translator && e.translator !== 'Unknown' ? e.translator : 'tidak disebutkan di metadata';
         return `<section class="tafsir-content card"><h3>${indo ? 'Teks hadis • Bahasa Indonesia' : 'Hadith text • English'}</h3><small class="muted">${indo ? 'Penerjemah' : 'Translator'}: ${esc(who)}</small>${indo && row[4] ? '<p class="hadits-note">Teks sumber terpotong. Ditampilkan apa adanya.</p>' : ''}<div class="hadits-text${text ? '' : ' muted'}">${text ? esc(text) : 'Terjemahan tidak tersedia pada edisi dataset ini.'}</div></section>`;
       }).join('') + `<p class="tafsir-attribution">Dataset dan teks terjemahan: fawazahmed0/hadith-api (API versi 1). Sumber: ${c.editions.map(e => `<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.url.split('/').pop())}</a>`).join(' · ')}</p>`;
-      style();
+
       $('#hadis-prev').disabled = id <= first;
       $('#hadis-next').disabled = id >= last;
       $('#hadis-copy').disabled = false;
@@ -178,10 +178,6 @@
       $('#hadis-title').textContent = 'Hadis belum dapat dimuat';
       $('#hadis-meta').textContent = 'Buka sekali saat online, lalu coba lagi.';
     }
-  }
-  function style() {
-    document.querySelectorAll('.hadits-text').forEach(el => { el.style.fontSize = state.size + 'px'; el.style.textAlign = state.justify ? 'justify' : 'left'; });
-    $('#hadis-justify').classList.toggle('active', state.justify);
   }
   function open(key, id) {
     history.pushState({ riPage: 'hadis', riKey: key, riId: id }, '', `#hadits/${key}/${id}`);
@@ -234,9 +230,6 @@
   $('#hadis-back').addEventListener('click', () => history.back());
   $('#hadis-prev').addEventListener('click', () => move(-1));
   $('#hadis-next').addEventListener('click', () => move(1));
-  $('#hadis-down').addEventListener('click', () => { state.size = Math.max(14, state.size - 1); style(); });
-  $('#hadis-up').addEventListener('click', () => { state.size = Math.min(30, state.size + 1); style(); });
-  $('#hadis-justify').addEventListener('click', () => { state.justify = !state.justify; style(); });
   $('#hadis-copy').addEventListener('click', async () => {
     const { title, book, row } = state.current;
     const text = [title.replace(' •', ''), book && 'Kitab: ' + book, row[2] && '\nTerjemahan Indonesia:\n' + row[2].trim(), row[3] && '\nEnglish translation:\n' + row[3].trim(), '\n— Ruang Ilmu'].filter(Boolean).join('\n');

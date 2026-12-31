@@ -3,7 +3,7 @@
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const q = { index:null, data:null, currentSurah:1, currentVerse:1, query:'', listScroll:0,
-    fontSize:17, align:'left', previousPage:'home', lastRead:null, loading:false, fromBookmark:false };
+    previousPage:'home', lastRead:null, loading:false, fromBookmark:false };
   const page = $('#quran-page');
   if (!page) return;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -55,16 +55,9 @@
     } catch (_) {}
   }
   async function loadPrefs() {
-    const [last, font, align] = await Promise.all([readSetting('quranLastRead'),readSetting('quranFontSize'),readSetting('quranAlign')]);
+    const last = await readSetting('quranLastRead');
     q.lastRead = last || q.lastRead;
     syncHomeResume();
-    if (Number.isFinite(font)) q.fontSize = Math.min(28,Math.max(14,font));
-    if (align === 'justify' || align === 'left') q.align = align;
-    applyReaderPrefs();
-  }
-  function applyReaderPrefs() {
-    $$('.quran-translation-text').forEach(el => {el.style.fontSize=q.fontSize+'px';el.classList.toggle('justify',q.align==='justify');});
-    $$('[data-quran-align]').forEach(b=>b.classList.toggle('active',b.dataset.quranAlign===q.align));
   }
   async function syncHomeResume() {
     const button=$('#home-quran-resume');
@@ -108,7 +101,7 @@
       ? `<div class="quran-footnotes">Catatan penerjemah:\n${esc(translation.footnotes)}</div>` : '';
     const attribution=[edition.author,edition.publisher,edition.attribution].filter(Boolean).join(' · ');
     const source=`${edition.title} · Versi ${edition.version} · ${attribution} · ${edition.source_url}`;
-    return `<article class="quran-verse-panel"><h3>${esc(edition.title)}</h3><div class="quran-translation-text ${q.align==='justify'?'justify':''}" style="font-size:${q.fontSize}px">${esc(translation.text)}</div>${foot}<div class="quran-source">${esc(source)}<br>Lisensi: ${esc(edition.license)} · <a href="${esc(edition.license_url)}" target="_blank" rel="noopener">Ketentuan sumber</a></div></article>`;
+    return `<article class="quran-verse-panel"><h3>${esc(edition.title)}</h3><div class="quran-translation-text">${esc(translation.text)}</div>${foot}<div class="quran-source">${esc(source)}<br>Lisensi: ${esc(edition.license)} · <a href="${esc(edition.license_url)}" target="_blank" rel="noopener">Ketentuan sumber</a></div></article>`;
   }
   async function renderVerse() {
     const box=$('#quran-verse-content');
@@ -131,7 +124,6 @@
       box.innerHTML=`<div class="quran-verse-number-label">QS ${meta.name} · ${meta.number}:${q.currentVerse} · Indeks ${verse.globalNumber}</div>${panels}`;
       $('#quran-prev').disabled=q.currentVerse<=1;
       $('#quran-next').disabled=q.currentVerse>=meta.verseCount;
-      applyReaderPrefs();
       if(!peek){
         writeSetting('quranLastRead',{surah:q.currentSurah,verse:q.currentVerse});
         q.lastRead={surah:q.currentSurah,verse:q.currentVerse};
@@ -264,9 +256,6 @@
   $('#quran-next').addEventListener('click',()=>{const total=q.data?.surah?.verseCount||1;if(q.currentVerse<total){q.currentVerse++;history.replaceState({...history.state,verse:q.currentVerse},'',`#quran/${q.currentSurah}/${q.currentVerse}`);renderVerse();window.scrollTo(0,0);}});
   $('#quran-open-verse').addEventListener('click',()=>{const n=Number($('#quran-verse-number').value),total=q.data?.surah?.verseCount||1;if(Number.isInteger(n)&&n>=1&&n<=total){q.currentVerse=n;history.replaceState({...history.state,verse:n},'',`#quran/${q.currentSurah}/${n}`);renderVerse();window.scrollTo(0,0);}else $('#quran-verse-number').focus();});
   $('#quran-verse-number').addEventListener('keydown',e=>{if(e.key==='Enter')$('#quran-open-verse').click();});
-  $('#quran-font-down').addEventListener('click',()=>{q.fontSize=Math.max(14,q.fontSize-1);writeSetting('quranFontSize',q.fontSize);applyReaderPrefs();});
-  $('#quran-font-up').addEventListener('click',()=>{q.fontSize=Math.min(28,q.fontSize+1);writeSetting('quranFontSize',q.fontSize);applyReaderPrefs();});
-  $$('[data-quran-align]').forEach(b=>b.addEventListener('click',()=>{q.align=b.dataset.quranAlign;writeSetting('quranAlign',q.align);applyReaderPrefs();}));
   window.addEventListener('popstate',e=>{
     const st=e.state;
     if(st?.riQuran==='detail'){q.currentSurah=st.number;q.currentVerse=st.verse;q.fromBookmark=!!st.fromBookmark;showShell();$('#quran-list-view').hidden=true;$('#quran-reader-view').hidden=false;renderVerse();window.scrollTo(0,0);}

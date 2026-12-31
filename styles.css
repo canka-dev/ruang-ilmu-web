@@ -524,6 +524,20 @@ body:has(#more-page.about.active) .main-content{padding-bottom:24px}
 }
 @media(min-width:701px) and (max-width:1050px){#home-page .utility-card{align-self:stretch}}
 
+/* v22: kontrol baca bersama. */
+.kisah-reader-toolbar{display:flex}.reader-tools{position:relative;z-index:30;margin-left:auto}
+.quran-size-controls .rt-align{display:grid;place-items:center}.reader-tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.reader-menu{position:absolute;right:0;top:calc(100% + 6px);width:190px;padding:6px;background:var(--bg-0a3023);border:var(--bd-x9);border-radius:var(--r-14);box-shadow:var(--shadow)}.reader-menu[hidden]{display:none}
+.reader-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:var(--r-10);background:none;color:var(--tx-eaf8ee);text-align:left;cursor:pointer}
+.reader-menu button span{flex:1}.reader-menu b{visibility:hidden}.reader-menu [aria-checked=true]{background:var(--bg-087b45);color:var(--tx-fff)}.reader-menu [aria-checked=true] b{visibility:visible}
+.quran-translation-text,.hadits-text,#tafsir-content,#artikel-content,#kisah-article{font-size:var(--read-size,17px)!important;text-align:var(--read-align,left)!important}
+:is(#tafsir-content,#artikel-content,#kisah-article) :is(p,li,blockquote){text-align:inherit!important}
+:is(#tafsir-content,#artikel-content,#kisah-article) :is(h1,h2,h3,h4){text-align:left!important}
+#artikel-content h1,#kisah-article h1{font-size:24px}#artikel-content h2,#kisah-article h2{font-size:21px}#artikel-content h3,#kisah-article h3{font-size:19px}#artikel-content h4{font-size:17px}
+#artikel-content :is(.sains-refs,.sains-verses){font-size:14px;text-align:left!important}
+:is(#tafsir-content,#artikel-content,#kisah-article) [dir=rtl]{direction:rtl;text-align:right!important}
+#cerita-back{margin:0 0 10px}#cerita-back[hidden],#cerita-folders[hidden],#kisah-list[hidden],.kisah-list-meta[hidden],.cerita-nabi-title[hidden]{display:none}
+
 /* v19: Option, About, splash, dan intro di desktop. Tampilan HP tidak berubah. */
 @media(min-width:701px){
 #more-page>.d-only{display:none}

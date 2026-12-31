@@ -1,3 +1,10 @@
+# Kontrol baca dan folder Ruang Cerita — v22
+
+- `reader.js`: satu komponen (perataan, A-, A+) di `[data-reader-tools]`; nilai `readSize`/`readAlign` (bawaan 17, kiri) berlaku di Al-Qur'an, Hadits, Tafsir, Kisah, dan kajian/tulisan Sains; ikut Backup. Pilihan lama `quranFontSize`/`quranAlign` dipakai bila belum ada. **Halaman baca baru wajib memakai komponen ini.**
+- Paragraf yang sebagian besar Arab diberi `dir=rtl`. Judul, tombol, keterangan sumber, dan catatan kaki tidak ikut perataan.
+- Ruang Cerita: folder Kisah 25 Nabi, Kisah Lainnya, Renungan; folder tercatat di `history.state.riCerita`.
+- Arti Bacaan Sholat belum memakai komponen ini (menunggu keputusan pemilik).
+
 # Skin Neo Brutalism — v21
 
 - `skin-neo.css`: semua aturan di bawah `:root[data-skin=neo]`. Fitur baru perlu dicek di kedua skin.
