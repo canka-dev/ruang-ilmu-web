@@ -1,3 +1,11 @@
+# Pembaruan posisi label versi sidebar — v18
+
+- Memindahkan label versi desktop ke kelompok bawah sidebar bersama garis pemisah dan status “Offline-ready · Tanpa akun”.
+- Kelompok bawah menggunakan `margin-top: auto`, sehingga tetap berada di dasar sidebar pada berbagai tinggi layar dan tidak menjadi bagian dari alur menu.
+- Tampilan versi di menu Lainnya pada iPhone tidak diubah.
+- Sumber versi dinaikkan menjadi `1e-v18` melalui `version.js`; service worker menggunakan sumber yang sama untuk nama cache.
+- Tidak ada perubahan pada data Al-Qur'an maupun fitur lainnya.
+
 # Pembaruan label versi aplikasi — v17
 
 - Menampilkan nomor versi kecil dan redup pada bagian bawah sidebar desktop, tepat sebelum garis pemisah teks status offline.
