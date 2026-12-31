@@ -16,7 +16,7 @@
   }
   function leaveShell(target='home') {
     page.classList.remove('active');
-    const targetEl = $('#'+({home:'home-page',abs:'abs-page',more:'more-page',bookmark:'bookmark-page',science:'kisah-page'}[target] || 'coming-page'));
+    const targetEl = $('#'+({home:'home-page',abs:'abs-page',more:'more-page',bookmark:'bookmark-page',science:'kisah-page',story:'kisah-page',kisah:'kisah-page',tafsir:'tafsir-page'}[target] || 'coming-page'));
     if (targetEl) targetEl.classList.add('active');
     $$('.bottom-link').forEach(b => b.classList.toggle('active', b.dataset.page === target));
     $$('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.page === target));
@@ -221,7 +221,7 @@
     const st=e.state;
     if(st?.riQuran==='detail'){q.currentSurah=st.number;q.currentVerse=st.verse;q.fromBookmark=!!st.fromBookmark;showShell();$('#quran-list-view').hidden=true;$('#quran-reader-view').hidden=false;renderVerse();window.scrollTo(0,0);}
     else if(st?.riQuran==='list'){q.fromBookmark=false;showList(false);}
-    else if(st?.riPage){q.fromBookmark=false;leaveShell(st.riPage);if(st.riPage==='bookmark'&&window.RIBookmarks)window.RIBookmarks.render();}
+    else if(st?.riPage){q.fromBookmark=false;} // halaman riPage dipulihkan oleh app.js
     else if(page.classList.contains('active')){q.fromBookmark=false;leaveShell(st?.page||q.previousPage||'home');}
   });
   // If the browser restores a Quran hash after reload, restore the same reader location.

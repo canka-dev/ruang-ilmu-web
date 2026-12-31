@@ -1,3 +1,10 @@
+# Perbaikan Back pada Tafsir — 1F-b v5
+
+- Penyebab: handler `popstate` di `quran.js` ikut mengatur halaman untuk state `riPage`. Peta halamannya tidak memuat Tafsir dan Ruang Cerita, sehingga `#coming-page` diberi kelas `active` setelah Back atau tombol “Daftar surah”. CSS `.page.active` mengalahkan atribut `hidden`, sehingga perbaikan v4 tidak cukup.
+- Perbaikan: state `riPage` kini hanya dipulihkan oleh `app.js`; peta `leaveShell()` dilengkapi.
+- Membuka menu Tafsir saat surah masih dimuat kini membatalkan pemuatan tersebut.
+- Versi `1f-v5`. Data tafsir tidak diubah.
+
 # Perbaikan panel Segera hadir pada Tafsir — 1F-b v4
 
 - Penyebab: `comingNames` di `app.js` masih memuat `tafsir:'Tafsir'`, sehingga Tafsir belum sepenuhnya dikeluarkan dari daftar halaman placeholder. Panel generik `#coming-page` juga tidak diberi perlindungan eksplisit ketika halaman Tafsir diaktifkan.
@@ -134,7 +141,7 @@ Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/
 ## Belum dikerjakan
 
 - **Hadits** — belum diimplementasikan.
-- **Tafsir** — belum diimplementasikan.
+- **Bookmark Tafsir** — belum diimplementasikan (pembaca Tafsir sudah tersedia).
 - **Sains** — masih berstatus Segera hadir.
 - **SBS (Sehari Bersama Sunnah)** — belum diimplementasikan.
 - **Pencarian global** — kolom pencarian Beranda belum berfungsi; pencarian lintas Al-Qur'an, Hadits, Tafsir, dan kisah belum tersedia.

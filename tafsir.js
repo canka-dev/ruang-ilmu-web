@@ -118,6 +118,7 @@
     }
   }
   async function init(){
+    state.requestId++; // batalkan pemuatan surah yang masih berjalan
     state.active=true;
     $('#tafsir-list-view').hidden=false; $('#tafsir-reader-view').hidden=true;
     try{await loadIndex(); if(!state.active)return; renderSurahList($('#tafsir-search')?.value||''); state.initialized=true;}
