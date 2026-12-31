@@ -182,7 +182,7 @@
     history.pushState({riQuran:'detail',number:parts[0],verse:parts[1],fromBookmark:true,previousPage:'bookmark'},'',`#quran/${parts[0]}/${parts[1]}`);
     showDetail(parts[0],parts[1],false,true);
   }
-  window.RIQuran={openBookmark};
+  window.RIQuran={openBookmark,reloadPrefs:loadPrefs};
   // Capture only Quran navigation so the existing ABS and other app routes remain untouched.
   document.addEventListener('click',e=>{
     const nav=e.target.closest('[data-page="quran"]');

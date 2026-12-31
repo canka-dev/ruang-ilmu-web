@@ -1,3 +1,11 @@
+# Backup/Restore lebih jelas — v6
+
+- Nama file backup: `RuangIlmu-Backup-YYYY-MM-DD-HHmm.json` (waktu lokal). Isi format tidak berubah (`formatVersion: 1`); nama dan backup lama tetap diterima.
+- Popup setelah Backup, sebelum memilih file, dan konfirmasi (tanggal, jumlah isi, dampak) sebelum Restore.
+- Restore tetap menggabungkan: tidak menghapus data, data dengan kunci sama diganti isi file.
+- File diperiksa dulu dan ditulis dalam satu transaksi IndexedDB; jika gagal, data lama tidak berubah.
+- Posisi Lanjut baca diperbarui tanpa muat ulang. Skema database tidak berubah. Versi `1f-v6`.
+
 # Perbaikan Back pada Tafsir — 1F-b v5
 
 - Penyebab: handler `popstate` di `quran.js` ikut mengatur halaman untuk state `riPage`. Peta halamannya tidak memuat Tafsir dan Ruang Cerita, sehingga `#coming-page` diberi kelas `active` setelah Back atau tombol “Daftar surah”. CSS `.page.active` mengalahkan atribut `hidden`, sehingga perbaikan v4 tidak cukup.
