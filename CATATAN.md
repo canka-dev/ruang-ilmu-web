@@ -1,3 +1,12 @@
+# Pembaruan label versi aplikasi — v17
+
+- Menampilkan nomor versi kecil dan redup pada bagian bawah sidebar desktop, tepat sebelum garis pemisah teks status offline.
+- Menampilkan nomor versi yang sama di bawah daftar menu Lainnya pada iPhone.
+- Label mengambil nilai dari `version.js`, yaitu `1e-v17`; halaman menampilkan `Versi 1e-v17`.
+- Service worker memuat file `version.js` yang sama melalui `importScripts()` dan membentuk nama cache dari nilai tersebut. Dengan demikian label versi dan cache tidak dikelola terpisah.
+- `version.js` dimasukkan ke cache inti. Perubahan `sw.js` dan `version.js` membuat pembaruan service worker terdeteksi saat browser memeriksa versi baru.
+- Tidak ada perubahan pada data Al-Qur'an maupun konten aplikasi lainnya.
+
 # CATATAN — Ruang Ilmu Web
 
 Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/logo Android (Tahap 1A–1D dan penyempurnaan Beranda).

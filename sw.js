@@ -1,10 +1,12 @@
-// Cache version must be increased whenever the deployed app shell changes.
-const CACHE = 'ruang-ilmu-web-1e-v16';
+// The same version source is used by the page label and the service worker cache.
+importScripts('./version.js');
+const CACHE = `ruang-ilmu-web-${RI_VERSION}`;
 const CACHE_PREFIX = 'ruang-ilmu-web-';
 
 const CORE = [
   './',
   './index.html',
+  './version.js',
   './styles.css',
   './app.js',
   './quran.js',
