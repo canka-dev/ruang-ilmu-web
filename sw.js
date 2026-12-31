@@ -10,6 +10,7 @@ const CORE = [
   './styles.css',
   './app.js',
   './quran.js',
+  './tafsir.js',
   './assets/quran/index.json',
   './assets/quran/surah-002.json',
   './assets/quran/surah-003.json',

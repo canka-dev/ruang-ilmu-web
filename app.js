@@ -2,11 +2,11 @@
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const state = { page: 'home', absMode: 'latin', absFiles: {}, hafalanCover: 'arti', hafalanOpen: new Set(), verseIndex: 0, kisahIndex:null, kisahSearchText:{}, kisahQuery:'', kisahListScroll:0, kisahFolder:null, kisahOpeningId:null, kisahCurrent:null, kisahFontSize:17, kisahAlign:'left', kisahReadSession:null, kisahTimer:null, kisahLastTick:0, kisahSegmentMs:Array(20).fill(0), kisahReadMask:0, kisahActiveMs:0, kisahQualifiedAt:-1 };
-  const pageIds = {home:'home-page', abs:'abs-page', more:'more-page', bookmark:'bookmark-page', story:'kisah-page'};
+  const pageIds = {home:'home-page', abs:'abs-page', more:'more-page', bookmark:'bookmark-page', story:'kisah-page', tafsir:'tafsir-page'};
   const comingNames = {quran:"Al-Qur'an",hadith:'Hadits',tafsir:'Tafsir',science:'Sains',bookmark:'Bookmark',sbs:'Sehari Bersama Sunnah'};
   let toastTimer;
   function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
-  function navigate(page, fromHistory=false){if(state.page==='story'&&page!=='story')pauseKisahTimer();state.page=page;$$('.page').forEach(p=>p.classList.remove('active'));const target=pageIds[page]||'coming-page';$('#'+target).classList.add('active');if(target==='coming-page')$('#coming-title').textContent=comingNames[page]||'Segera hadir';$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(!fromHistory)history.pushState({riPage:page},'',page==='home'?'#home':'#'+page);window.scrollTo({top:0,behavior:'instant'});if(page==='abs')renderAbs();if(page==='bookmark')renderBookmarks();if(page==='story'&&!state.kisahOpeningId)renderKisahList();}
+  function navigate(page, fromHistory=false){if(state.page==='story'&&page!=='story')pauseKisahTimer();state.page=page;$$('.page').forEach(p=>p.classList.remove('active'));const target=pageIds[page]||'coming-page';$('#'+target).classList.add('active');if(target==='coming-page')$('#coming-title').textContent=comingNames[page]||'Segera hadir';$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(!fromHistory)history.pushState({riPage:page},'',page==='home'?'#home':'#'+page);window.scrollTo({top:0,behavior:'instant'});if(page==='abs')renderAbs();if(page==='bookmark')renderBookmarks();if(page==='story'&&!state.kisahOpeningId)renderKisahList();if(page==='tafsir')window.initTafsirReader?.();}
   document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){e.preventDefault();navigate(b.dataset.page)}});
   async function loadText(file){if(state.absFiles[file])return state.absFiles[file];const response=await fetch('./assets/abs/'+file+'.md');if(!response.ok)throw new Error('Gagal memuat '+file);const text=await response.text();state.absFiles[file]=text.replace(/^\uFEFF/,'');return state.absFiles[file]}
   function parseArabic(source){const map=new Map();let key=null;source.replace(/\uFEFF/g,'').split(/\r?\n/).forEach(raw=>{const line=raw.trim();if(!line||line.startsWith('#'))return;if(line.startsWith('@'))key=line.slice(1).trim();else if(key)map.set(key,(map.get(key)||'')+(map.has(key)?'\n':'')+line)});return map}
@@ -34,7 +34,8 @@
         $('#verse-ref').textContent='QS '+v.surah+' · '+v.ayah;
         const textEl=$('#verse-text'),noteBox=$('#verse-footnote');
         textEl.textContent=v.text;
-        noteBox.hidden=true;noteBox.textContent='';
+        noteBox.hidden=true;noteBox.replaceChildren();
+        const openFootnotes=new Set();
         const meta=surahIndex.find(x=>String(x.name).toLocaleLowerCase('id')===String(v.surah).toLocaleLowerCase('id'));
         if(!meta)return;
         try{
@@ -48,18 +49,27 @@
           if(!rawNotes||rawNotes==='[]')return;
           const notes=new Map();
           rawNotes.replace(/\[(\d+)\]\s*([\s\S]*?)(?=\n\s*\[\d+\]|$)/g,(_,number,body)=>notes.set(number,body.trim()));
+          const markerOrder=[...new Set([...String(v.text).matchAll(/\[(\d+)\]/g)].map(match=>match[1]).filter(number=>notes.has(number)))];
+          const renderOpenNotes=()=>{
+            textEl.querySelectorAll('[data-verse-footnote]').forEach(button=>button.setAttribute('aria-expanded',String(openFootnotes.has(button.dataset.verseFootnote))));
+            noteBox.replaceChildren();
+            markerOrder.filter(number=>openFootnotes.has(number)).forEach(number=>{
+              const row=document.createElement('div');
+              row.className='home-verse-footnote-row';
+              const label=document.createElement('strong');
+              label.textContent='['+number+'] ';
+              row.append(label,document.createTextNode(notes.get(number)||''));
+              noteBox.append(row);
+            });
+            noteBox.hidden=openFootnotes.size===0;
+          };
           const marked=safeText(v.text).replace(/\[(\d+)\]/g,(marker,number)=>notes.has(number)?`<button type="button" class="verse-footnote-trigger" data-verse-footnote="${number}" aria-expanded="false" aria-controls="verse-footnote" title="Tampilkan catatan ${number}">${marker}</button>`:marker);
           textEl.innerHTML=marked;
           textEl.querySelectorAll('[data-verse-footnote]').forEach(button=>button.addEventListener('click',event=>{
             event.stopPropagation();
             const number=button.dataset.verseFootnote;
-            const isOpen=!noteBox.hidden&&noteBox.dataset.number===number;
-            textEl.querySelectorAll('[data-verse-footnote]').forEach(x=>x.setAttribute('aria-expanded','false'));
-            if(isOpen){noteBox.hidden=true;noteBox.textContent='';delete noteBox.dataset.number;return;}
-            noteBox.textContent=notes.get(number)||'';
-            noteBox.dataset.number=number;
-            noteBox.hidden=false;
-            button.setAttribute('aria-expanded','true');
+            if(openFootnotes.has(number))openFootnotes.delete(number);else openFootnotes.add(number);
+            renderOpenNotes();
           }));
         }catch(error){console.warn('Catatan kaki ayat pilihan tidak dapat dimuat.',error)}
       };

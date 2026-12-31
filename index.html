@@ -37,7 +37,7 @@
         <button class="nav-link active" data-page="home"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-home"></use></svg>Home</button>
         <button class="nav-link" data-page="quran"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg>Al-Qur'an</button>
         <button class="nav-link" data-page="hadith"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg>Hadits <em>Segera hadir</em></button>
-        <button class="nav-link" data-page="tafsir"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg>Tafsir <em>Segera hadir</em></button>
+        <button class="nav-link" data-page="tafsir"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg>Tafsir</button>
         <button class="nav-link" data-page="story"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg>Ruang Cerita</button>
         <button class="nav-link unavailable" data-page="science"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg>Sains <em>Segera hadir</em></button>
         <button class="nav-link" data-page="bookmark"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-bookmark"></use></svg>Bookmark</button>
@@ -76,7 +76,7 @@
             <div class="feature-grid">
               <button class="feature-card" type="button" data-page="quran"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg><span><strong>Al-Qur'an</strong><small>114 surah · ID & EN</small></span><span class="chevron">›</span></button>
               <button class="feature-card unavailable" type="button" disabled aria-label="Hadits, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg><span><strong>Hadits</strong><small>Segera hadir</small></span></button>
-              <button class="feature-card unavailable" type="button" disabled aria-label="Tafsir, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg><span><strong>Tafsir</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card" type="button" data-page="tafsir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg><span><strong>Tafsir</strong><small>Tafsir As-Sa'di</small></span><span class="chevron">›</span></button>
               <button class="feature-card" type="button" data-page="story"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg><span><strong>Ruang Cerita</strong><small>Kisah Nabi</small></span><span class="chevron">›</span></button>
               <button class="feature-card unavailable" type="button" data-page="science" aria-label="Sains, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg><span><strong>Sains</strong><small>Segera hadir</small></span></button>
               <button class="feature-card" type="button" data-page="bookmark"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-bookmark"></use></svg><span><strong>Bookmark</strong><small>Ayat &amp; kisah tersimpan</small></span><span class="chevron">›</span></button>
@@ -142,8 +142,23 @@
         <div id="abs-content" class="abs-content card" aria-live="polite"><p class="muted">Memuat bacaan…</p></div>
       </section>
 
+      <section id="tafsir-page" class="page">
+        <div class="page-heading"><div><p class="eyebrow">MEMAHAMI AL-QUR'AN</p><h1>Tafsir</h1><p class="muted">Tafsir As-Sa'di · Bahasa Indonesia</p></div></div>
+        <div id="tafsir-list-view">
+          <label class="tafsir-search-wrap"><span aria-hidden="true">⌕</span><input id="tafsir-search" type="search" placeholder="Cari nama surah…" autocomplete="off"></label>
+          <div id="tafsir-surah-list" class="tafsir-surah-list" aria-live="polite"><p class="muted">Memuat daftar surah…</p></div>
+        </div>
+        <div id="tafsir-reader-view" hidden>
+          <div class="tafsir-reader-toolbar"><button id="tafsir-back" class="reader-back" type="button">‹ Daftar surah</button><div class="tafsir-font-controls"><button id="tafsir-font-down" type="button" aria-label="Perkecil teks">A−</button><button id="tafsir-font-up" type="button" aria-label="Perbesar teks">A+</button></div></div>
+          <div class="tafsir-reader-title"><h2 id="tafsir-title"></h2><p id="tafsir-range" class="muted"></p></div>
+          <div id="tafsir-ayah-picker" class="tafsir-ayah-picker" aria-label="Pilih kelompok ayat"></div>
+          <article id="tafsir-content" class="tafsir-content card" lang="id"></article>
+          <p class="tafsir-attribution">Sumber: <a href="https://quranenc.com/id/browse/indonesian_saadi" target="_blank" rel="noopener noreferrer">QuranEnc.com</a> · Tafsir As-Sa'di bahasa Indonesia · V1.0.0</p>
+          <nav class="tafsir-sticky-nav" aria-label="Navigasi kelompok tafsir"><button id="tafsir-prev" type="button">‹ Sebelumnya</button><button id="tafsir-next" type="button">Berikutnya ›</button></nav>
+        </div>
+      </section>
       <section id="coming-page" class="page"><div class="coming-card card"><span class="coming-icon"><svg aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg></span><p class="eyebrow">RUANG ILMU</p><h1 id="coming-title">Segera hadir</h1><p>Bagian ini sedang disiapkan untuk versi web Ruang Ilmu.</p><button class="primary-button" data-page="home">Kembali ke Beranda</button></div></section>
-      <section id="more-page" class="page"><div class="page-heading"><div><p class="eyebrow">MENU</p><h1>Lainnya</h1><p class="muted">Fitur dan informasi Ruang Ilmu.</p></div></div><div class="more-list card"><button data-page="tafsir">☷ <span>Tafsir</span><small>Segera hadir</small></button><button data-page="story"><svg class="nav-icon" aria-hidden="true"><use href="#ri-spark"></use></svg> <span>Ruang Cerita</span><small>Kisah Nabi</small></button><button class="unavailable" data-page="science"><svg class="nav-icon" aria-hidden="true"><use href="#ri-flask"></use></svg> <span>Sains</span><small>Segera hadir</small></button><button data-page="bookmark"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-bookmark"></use></svg> <span>Bookmark</span></button><button data-page="sbs">✧ <span>Sehari Bersama Sunnah</span><small>Segera hadir</small></button><button id="more-backup">⇧ <span>Backup data lokal</span></button><button id="more-restore">↧ <span>Restore data lokal</span></button></div><p class="more-version" data-app-version></p></section>
+      <section id="more-page" class="page"><div class="page-heading"><div><p class="eyebrow">MENU</p><h1>Lainnya</h1><p class="muted">Fitur dan informasi Ruang Ilmu.</p></div></div><div class="more-list card"><button data-page="tafsir">☷ <span>Tafsir</span><small>As-Sa'di</small></button><button data-page="story"><svg class="nav-icon" aria-hidden="true"><use href="#ri-spark"></use></svg> <span>Ruang Cerita</span><small>Kisah Nabi</small></button><button class="unavailable" data-page="science"><svg class="nav-icon" aria-hidden="true"><use href="#ri-flask"></use></svg> <span>Sains</span><small>Segera hadir</small></button><button data-page="bookmark"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-bookmark"></use></svg> <span>Bookmark</span></button><button data-page="sbs">✧ <span>Sehari Bersama Sunnah</span><small>Segera hadir</small></button><button id="more-backup">⇧ <span>Backup data lokal</span></button><button id="more-restore">↧ <span>Restore data lokal</span></button></div><p class="more-version" data-app-version></p></section>
     </main>
   </div>
   <nav class="bottom-nav" aria-label="Navigasi bawah">
@@ -157,5 +172,6 @@
   <script src="./version.js" defer></script>
   <script src="./app.js" defer></script>
   <script src="./quran.js" defer></script>
+  <script src="./tafsir.js" defer></script>
 </body>
 </html>

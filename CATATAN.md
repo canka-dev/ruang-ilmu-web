@@ -1,3 +1,14 @@
+# Tahap 1F-b — Pembaca Tafsir As-Sa'di
+
+- Mengaktifkan halaman Tafsir dari sidebar, kartu fitur Beranda, dan menu Lainnya.
+- Menambahkan daftar 114 surah dengan pencarian nama/nomor surah. File `assets/tafsir/{nomor}.json` dimuat hanya ketika surah dipilih; data surah yang telah dimuat dipertahankan selama sesi.
+- Pembaca menampilkan kelompok tafsir berdasarkan struktur data sumber, termasuk rentang ayat multi-ayat, pemilih kelompok, kontrol ukuran teks A−/A+, serta navigasi Sebelumnya/Berikutnya yang berpindah per kelompok.
+- HTML tafsir disanitasi sebelum ditampilkan: elemen yang diizinkan dipertahankan, atribut dibatasi pada `class`, `lang`, dan `dir`; skrip, event handler, dan atribut aktif lainnya tidak dieksekusi. Isi teks sumber tidak diedit.
+- Atribusi ditampilkan: **QuranEnc.com · Tafsir As-Sa'di bahasa Indonesia · V1.0.0**.
+- Service worker menggunakan cache versi baru `ruang-ilmu-web-1f-v1`. Permintaan file tafsir per surah disimpan ke cache setelah berhasil diunduh, sehingga surah yang pernah dibuka dapat dibaca offline.
+- Tidak mengubah file data `assets/tafsir/` maupun logika penyimpanan posisi Lanjut baca Al-Qur'an. Bookmark tafsir belum termasuk tahap ini.
+- File versi aplikasi dinaikkan menjadi `1f-v1`; `sw.js` memuat `tafsir.js` dalam cache inti dan nama cache mengikuti `version.js`.
+
 # Tahap 1F-a — Pemecahan data Tafsir As-Sa'di Indonesia
 
 - Data sumber: QuranEnc.com, **Tafsir As-Sa'di bahasa Indonesia, versi V1.0.0**. Atribusi ini wajib ditampilkan pada halaman Tafsir saat implementasi pembaca di Tahap 1F-b.
