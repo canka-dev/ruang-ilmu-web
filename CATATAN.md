@@ -1,3 +1,11 @@
+# Perbaikan panel Segera hadir pada Tafsir — 1F-b v4
+
+- Penyebab: `comingNames` di `app.js` masih memuat `tafsir:'Tafsir'`, sehingga Tafsir belum sepenuhnya dikeluarkan dari daftar halaman placeholder. Panel generik `#coming-page` juga tidak diberi perlindungan eksplisit ketika halaman Tafsir diaktifkan.
+- Perbaikan: menghapus Tafsir dari `comingNames`; halaman Tafsir tetap diarahkan ke `pageIds.tafsir` (`#tafsir-page`). `#coming-page` disembunyikan secara eksplisit ketika navigasi menuju Tafsir dan dilepas dari kelas `active`.
+- `#coming-page` diberi atribut `hidden` pada HTML awal. Navigasi ke halaman placeholder lain membuka kembali panel itu, sehingga Hadits, Sains, dan SBS tetap menampilkan "Segera hadir".
+- Tidak mengubah data tafsir maupun fitur lain.
+- Versi dinaikkan menjadi `1f-v4`; service worker mengambil nama cache dari `version.js`.
+
 # Perbaikan selector dan cache Tafsir — 1F-b v3
 
 - Penyebab error Console: `tafsir.js` memanggil `$('#tafsir-retry').hidden` pada `showLoading()`, tetapi `index.html` tidak memiliki elemen dengan ID `tafsir-retry`. Selector menghasilkan `null`, sehingga muncul `Cannot set properties of null (setting 'hidden')`.
