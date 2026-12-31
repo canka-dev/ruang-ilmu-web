@@ -130,7 +130,7 @@
     const html = markdown(a.body)
       + (a.bodyEn ? '<h3>Penjelasan English</h3>' + markdown(a.bodyEn) : '')
       + (a.refs ? `<p class="sains-refs">Referensi: ${inline(a.refs)}</p>` : '')
-      + (a.hadiths.length ? '<h3>Hadis terkait</h3><ul>' + a.hadiths.map(h => `<li>${esc([h.collection + (h.number ? ' no. ' + h.number : ''), h.title.trim()].filter(Boolean).join(' · '))}</li>`).join('') + '</ul>' : '')
+      + (a.hadiths.length ? '<h3>Hadis terkait</h3><div class="sains-verses">' + a.hadiths.map(h => `<button type="button" data-koleksi-ref="${esc(h.collection)}" data-nomor="${esc(h.number)}">${esc([h.collection + (h.number ? ' no. ' + window.RIHadits.number(h.number) : ''), h.title.trim()].filter(Boolean).join(' · '))} ›</button>`).join('') + '</div>' : '')
       + (a.images.length ? '<h3>Gambar / ilustrasi</h3>' + a.images.map(n => img(n)).join('') : '')
       + (a.verses.length ? '<h3>Referensi ayat</h3><div class="sains-verses">' + a.verses.map(v => `<button type="button" data-ayat="${v[0]}:${v[1]}">${esc(verseLabel(v))} ›</button>`).join('') + '</div>' : '');
     // Saat kembali dari ayat, isi yang sama tidak digambar ulang agar posisi baca tetap.
@@ -169,6 +169,8 @@
   $('#kisah-search-clear').addEventListener('click', renderCerita);
   $('#artikel-back').addEventListener('click', () => history.back());
   $('#artikel-content').addEventListener('click', e => {
+    const hadith = e.target.closest('[data-nomor]');
+    if (hadith) { window.RIHadits.openRef(hadith.dataset.koleksiRef, hadith.dataset.nomor); return; }
     const verse = e.target.closest('[data-ayat]');
     if (!verse) return;
     // Simpan posisi artikel; ayat dibuka tanpa mengubah Lanjut baca.

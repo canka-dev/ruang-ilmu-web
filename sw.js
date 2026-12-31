@@ -13,6 +13,8 @@ const CORE = [
   './quran.js',
   './tafsir.js',
   './sains.js',
+  './hadits.js',
+  './assets/hadits/index.json',
   './assets/sains/kajian.json',
   './assets/quran/index.json',
   './assets/quran/surah-002.json',
@@ -102,6 +104,22 @@ self.addEventListener('fetch', event => {
       try {
         const response = await fetch(request);
         if (response.ok) await media.put(request, response.clone());
+        return response;
+      } catch (_) {
+        return new Response('', { status: 503 });
+      }
+    }));
+    return;
+  }
+
+  // Data hadits per kitab: nama file mengikuti isinya, jadi aman diambil dari simpanan.
+  if (url.pathname.includes('/assets/hadits/') && !url.pathname.endsWith('/index.json')) {
+    event.respondWith(caches.open('ruang-ilmu-hadits').then(async data => {
+      const saved = await data.match(request);
+      if (saved) return saved;
+      try {
+        const response = await fetch(request);
+        if (response.ok) await data.put(request, response.clone()).catch(() => {});
         return response;
       } catch (_) {
         return new Response('', { status: 503 });

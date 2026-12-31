@@ -16,7 +16,7 @@
   }
   function leaveShell(target='home') {
     page.classList.remove('active');
-    const targetEl = $('#'+({home:'home-page',abs:'abs-page',more:'more-page',bookmark:'bookmark-page',science:'sains-page',artikel:'artikel-page',story:'kisah-page',kisah:'kisah-page',tafsir:'tafsir-page'}[target] || 'coming-page'));
+    const targetEl = $('#'+({home:'home-page',abs:'abs-page',more:'more-page',bookmark:'bookmark-page',science:'sains-page',artikel:'artikel-page',hadith:'hadits-page',hadis:'hadis-page',story:'kisah-page',kisah:'kisah-page',tafsir:'tafsir-page'}[target] || 'coming-page'));
     if (targetEl) targetEl.classList.add('active');
     $$('.bottom-link').forEach(b => b.classList.toggle('active', b.dataset.page === target));
     $$('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.page === target));
