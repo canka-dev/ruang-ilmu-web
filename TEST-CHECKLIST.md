@@ -112,3 +112,8 @@
 - [ ] About menampilkan 1f-v17a.
 - [ ] "Apa yang baru" memuat baris v17a.
 - [ ] Halaman privasi tetap terbuka saat mode pesawat.
+
+# Checklist v17b
+- [ ] Desktop: tautan privasi di bawah sidebar; Kembali dan Back browser kembali ke halaman asal.
+- [ ] HP: teks baru di About, Backup, dan Server; versi 1f-v17b.
+- [ ] Halaman privasi terbuka saat offline.

@@ -1,3 +1,9 @@
+# Privasi — v17b
+
+- Teks Backup, Server, dan kartu About diperbarui (disetujui pemilik proyek). Versi `1f-v17b`.
+- Desktop: tautan di bawah sidebar membuka `privacy.html` sebagai lapisan (`#privacy-layer`); Kembali/Back menutupnya.
+- Menggantikan catatan terbuka v17a.
+
 # Pemeriksaan privasi — v17a
 
 - Isi halaman privasi dicocokkan dengan kode; teks tidak diubah. Versi `1f-v17a`.

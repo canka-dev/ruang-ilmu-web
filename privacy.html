@@ -24,13 +24,18 @@
   <p>Browser menyimpan posisi baca, bookmark, status dan progres baca kisah, pengaturan tampilan, progres Sehari Bersama Sunnah (termasuk pilihan gender), penanda intro, dan isi yang sudah diunduh untuk dibaca offline. Ruang Ilmu tidak mengirim data ini ke mana pun.</p>
   <p>Anda bisa menghapusnya lewat pengaturan browser (hapus data situs). Browser juga bisa menghapusnya sendiri. Sebaiknya buat Backup secara berkala.</p>
   <h2>Backup</h2>
-  <p>File backup dibuat hanya saat Anda memintanya dan disimpan di tempat pilihan Anda. Isinya data baca, bookmark, pengaturan, dan progres Sunnah. Pilihan gender tidak disertakan.</p>
+  <p>File backup dibuat hanya saat Anda memintanya dan disimpan di tempat pilihan Anda. Isinya data baca, bookmark, pengaturan, dan progres Sunnah. Pilihan gender tidak disertakan, namun bisa tersirat dari tugas Sunnah yang dicentang.</p>
   <h2>Server</h2>
   <p>Aplikasi hanya meminta file dari situsnya sendiri, yang dihosting di GitHub Pages. GitHub mencatat alamat IP pengunjung untuk keperluan keamanan.</p>
+  <p>Saat pertama kali mencari, aplikasi mengunduh data dari situsnya sendiri (sekitar 9 MB jika semua jenis dipilih) dan menyimpannya di perangkat. Kata yang Anda cari diproses di perangkat dan tidak dikirim ke mana pun.</p>
   <h2>Tautan keluar</h2>
   <p>Situs lain hanya dibuka jika Anda mengetuk tautannya: Saweria (Traktir Kopi), QuranEnc, sumber kajian (jurnal, situs web, YouTube), data hadits di jsDelivr, dan GitHub. Di sana berlaku kebijakan privasi masing-masing.</p>
   <p>Tombol bagikan memakai menu bagikan perangkat atau menyalin tautan.</p>
   <p><strong>Kontak:</strong> <a href="mailto:canka.hikaru@gmail.com">canka.hikaru@gmail.com</a><br><strong>Berlaku sejak:</strong> 31 Desember 2026</p>
 </main>
+<script>
+  // Dibuka sebagai lapisan dari sidebar desktop: Kembali menutup lapisan.
+  if (window.parent !== window) document.querySelector('.back').addEventListener('click', e => { e.preventDefault(); window.parent.history.back(); });
+</script>
 </body>
 </html>
