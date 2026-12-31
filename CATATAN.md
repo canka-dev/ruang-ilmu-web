@@ -1,3 +1,10 @@
+# Token tampilan — v20 (skin tahap 1)
+
+- Warna, border, bayangan, dan radius di `styles.css` dan `privacy.html` ada di blok `:root` (`--tx-` teks, `--bg-` latar, `--bd-` garis, `--bc-` warna garis, `--sh-`/`--ts-` bayangan, `--r-` radius). Tampilan Dark Emerald tidak berubah.
+- **Aturan baru: nilai warna/border/bayangan/radius ditulis sebagai variabel, bukan langsung di aturan.**
+- Dikecualikan: splash dan intro (`.sp-*`, `intro.js`), gambar, `theme-color`, dan warna manifest.
+- Tahap 2 (Neo Brutalism) menunggu persetujuan tahap 1.
+
 # Option desktop dan kontak privasi — v19
 
 - Email pribadi dihapus dari `privacy.html` (satu-satunya tempat); kontak diganti GitHub Issues `canka-dev/ruang-ilmu-web`. **Jangan menulis email pribadi di source.**

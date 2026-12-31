@@ -6,12 +6,19 @@
   <meta name="theme-color" content="#06251b">
   <title>Kebijakan Privasi — Ruang Ilmu Web</title>
   <style>
-    body{margin:0;padding:calc(12px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));background:#06251b;color:#eafff1;font:1rem/1.6 system-ui,-apple-system,sans-serif}
+/* v20: token warna, border, bayangan, dan radius (Dark Emerald). Skin lain menimpa nilai ini. */
+:root{
+--bg-06251b:#06251b;
+--tx-6ff0ae:#6ff0ae;
+--tx-eafff1:#eafff1;
+--tx-ffe08a:#ffe08a;
+}
+    body{margin:0;padding:calc(12px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));background:var(--bg-06251b);color:var(--tx-eafff1);font:1rem/1.6 system-ui,-apple-system,sans-serif}
     main{max-width:640px;margin:0 auto;overflow-wrap:anywhere}
-    a{color:#6ff0ae}
+    a{color:var(--tx-6ff0ae)}
     .back{display:inline-block;padding:10px 0;font-weight:700;text-decoration:none}
     h1{font-size:1.5rem;line-height:1.25;margin:8px 0 16px}
-    h2{font-size:1rem;color:#ffe08a;margin:22px 0 6px}
+    h2{font-size:1rem;color:var(--tx-ffe08a);margin:22px 0 6px}
     p{margin:0 0 10px}
   </style>
 </head>
