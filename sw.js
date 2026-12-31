@@ -1,5 +1,6 @@
 // The same version source is used by the page label and the service worker cache.
 importScripts('./version.js');
+// Each release gets an isolated app-shell cache; activation removes previous releases.
 const CACHE = `ruang-ilmu-web-${RI_VERSION}`;
 const CACHE_PREFIX = 'ruang-ilmu-web-';
 

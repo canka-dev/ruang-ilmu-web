@@ -72,7 +72,8 @@
   function showLoadError(surah, message){
     $('#tafsir-title').textContent=surah.name;
     $('#tafsir-range').textContent='Data belum tersedia';
-    $('#tafsir-content').innerHTML=`<p class="muted" role="alert">${escapeText(message)}</p><button type="button" class="tafsir-retry" id="tafsir-retry">Coba lagi</button>`;
+    $('#tafsir-content').innerHTML=`<p class="muted" role="alert">${escapeText(message)}</p>`;
+    $('#tafsir-retry').hidden=false;
     $('#tafsir-prev').disabled=true;
     $('#tafsir-next').disabled=true;
   }
@@ -139,7 +140,7 @@
   $('#tafsir-prev')?.addEventListener('click',()=>{if(state.currentGroup>0){state.currentGroup--;renderGroup();window.scrollTo({top:0,behavior:'smooth'});}});
   $('#tafsir-next')?.addEventListener('click',()=>{if(state.currentGroup<state.groups.length-1){state.currentGroup++;renderGroup();window.scrollTo({top:0,behavior:'smooth'});}});
   $('#tafsir-back')?.addEventListener('click',returnToList);
-  document.addEventListener('click',e=>{if(e.target.closest('#tafsir-retry') && state.currentSurah) openSurah(state.currentSurah.number,{pushHistory:false});});
+  $('#tafsir-retry')?.addEventListener('click',()=>{if(state.currentSurah) openSurah(state.currentSurah.number,{pushHistory:false});});
   $('#tafsir-font-down')?.addEventListener('click',()=>{state.fontSize=Math.max(14,state.fontSize-1);$('#tafsir-content').style.fontSize=state.fontSize+'px';});
   $('#tafsir-font-up')?.addEventListener('click',()=>{state.fontSize=Math.min(30,state.fontSize+1);$('#tafsir-content').style.fontSize=state.fontSize+'px';});
   window.addEventListener('popstate',e=>{

@@ -1,3 +1,13 @@
+# Perbaikan selector dan cache Tafsir — 1F-b v3
+
+- Penyebab error Console: `tafsir.js` memanggil `$('#tafsir-retry').hidden` pada `showLoading()`, tetapi `index.html` tidak memiliki elemen dengan ID `tafsir-retry`. Selector menghasilkan `null`, sehingga muncul `Cannot set properties of null (setting 'hidden')`.
+- Audit seluruh selector ID statis pada `tafsir.js` terhadap `index.html`: semua ID sekarang tersedia. Tombol `tafsir-retry` ditambahkan sebagai elemen tetap; pesan gagal tidak lagi menyisipkan tombol duplikat ke dalam konten.
+- Tombol retry disembunyikan saat loading dan ditampilkan saat fetch gagal.
+- `index.html` dimasukkan ke paket agar markup dan JavaScript reader diperbarui bersama, bukan mengandalkan markup lama.
+- Cache versi dinaikkan ke `1f-v3`. Service worker memakai cache baru yang terisolasi berdasarkan `RI_VERSION`; aktivasi menghapus cache rilis sebelumnya. CORE mencakup `index.html`, `app.js`, `tafsir.js`, dan `version.js`, sehingga app shell baru terpasang sebagai satu set.
+- Tidak mengubah data tafsir.
+- Panel generik "Segera hadir" tetap hanya untuk halaman fitur yang belum tersedia; halaman Tafsir memiliki panel pembacanya sendiri.
+
 # Perbaikan bug navigasi pembaca Tafsir — 1F-b v2
 
 - Penyebab bug: `openSurah()` menimpa kontainer daftar surah dengan teks "Memuat tafsir surah…". Ketika kembali ke daftar, kode hanya menukar visibilitas panel dan tidak merender ulang daftar. Karena itu input pencarian tetap berisi `72`, tetapi daftar yang telah ditimpa tidak kembali.
