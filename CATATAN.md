@@ -1,3 +1,10 @@
+# Option desktop dan kontak privasi — v19
+
+- Email pribadi dihapus dari `privacy.html` (satu-satunya tempat); kontak diganti GitHub Issues `canka-dev/ruang-ilmu-web`. **Jangan menulis email pribadi di source.**
+- Desktop: menu Option di sidebar memakai halaman Option dan About yang sama dengan HP (lebar maksimal 640px), menggantikan daftar Lainnya lama. Baris Kebijakan Privasi hanya di desktop (di HP ada dalam About).
+- Desktop: splash dan intro hanya lewat "Lihat intro lagi". HP tidak berubah.
+- Ayat Pilihan tidak diubah: 13:28 sudah keluar, 3:139 dan 16:128 sudah ada. Total 29.
+
 # Daftar Ayat Pilihan — v18e
 
 - 13:28 dikeluarkan, 16:128 ditambahkan (teks dari data terjemahan). Total 29. Versi `1f-v18e`.

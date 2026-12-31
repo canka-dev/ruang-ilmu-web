@@ -1,11 +1,12 @@
-// Splash "Malam Lentera" dan intro, meniru IntroScreen.java. Hanya layar HP.
+// Splash "Malam Lentera" dan intro, meniru IntroScreen.java.
+// Otomatis hanya di layar HP; di desktop hanya lewat "Lihat intro lagi".
 (() => {
   'use strict';
   const LINES = ["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ", "Ruang Ilmu", "Perpustakaan Islam untuk memahami, bukan sekadar membaca.", "Gratis · Tanpa iklan · Tanpa login<br>Bisa dibaca offline setelah pernah dibuka", "Arti Al-Qur'an, hadits, dan tafsir, ditambah kajian sains, sunnah harian, dan arti bacaan sholat.", "Aplikasi ini bukan untuk murotal atau tilawah, dan bukan pengganti guru atau ulama."];
   const DELAYS = [300, 1800, 3300, 4800, 6300, 8000], TOTAL = 12000;
   const store = (s, k, v) => { try { return v === undefined ? s().getItem(k) : s().setItem(k, v); } catch (_) { return null; } };
   const local = () => localStorage, session = () => sessionStorage;
-  let layer, timer, manual = false;
+  let layer, timer, wait, manual = false;
 
   const STARS = [[40,60,2,1,0],[90,130,3,.8,.3],[300,90,2,.9,.6],[340,170,3,.7,.1],[160,50,2,.6,.8],[250,40,3,1.1,.4],[60,230,2,.8,.7],[330,260,2,1,.2],[210,150,2,.7,.5]];
   const SKY = 'M0 150V108H28V96Q28 84 38 78Q48 84 48 96V108H70V60L76 48L82 60V108H110V92Q110 52 170 40Q230 52 230 92V108H262V58L268 44L274 58V108H300V98Q300 84 312 78Q324 84 324 98V108H350V92Q350 80 362 74Q374 80 374 92V108H390V150Z';
@@ -26,6 +27,7 @@
   }
   function close() {
     clearInterval(timer);
+    clearTimeout(wait);
     layer?.remove();
     layer = null;
     document.documentElement.classList.remove('sp-open');
@@ -50,16 +52,24 @@
       if (elapsed >= TOTAL) (manual ? history.back() : finish());
     }, 50);
   }
+  // Splash singkat (ketuk untuk melewati), lalu langkah berikutnya.
+  function splash(next) {
+    open(scene());
+    wait = setTimeout(next, 2000);
+    layer.addEventListener('click', e => { e.stopPropagation(); clearTimeout(wait); next(); }, { once: true });
+  }
+  const phone = () => matchMedia('(max-width:700px)').matches;
   window.RIIntro = {
-    replay() { history.pushState({ riPage: 'more', riIntro: true }, '', '#more'); intro(true); }
+    replay() {
+      history.pushState({ riPage: 'more', riIntro: true }, '', '#more');
+      if (phone()) intro(true);
+      else { manual = true; splash(() => intro(true)); }
+    }
   };
   window.addEventListener('popstate', () => { if (layer) finish(); });
 
-  // Sekali per sesi tab: splash singkat (ketuk untuk melewati), lalu intro bagi pengguna baru.
-  if (!matchMedia('(max-width:700px)').matches || store(session, 'ri-splash')) return;
+  // Otomatis sekali per sesi tab: splash, lalu intro bagi pengguna baru.
+  if (!phone() || store(session, 'ri-splash')) return;
   store(session, 'ri-splash', '1');
-  open(scene());
-  const next = () => (store(local, 'ri-intro-seen') ? close() : intro(false));
-  const wait = setTimeout(next, 2000);
-  layer.addEventListener('click', e => { e.stopPropagation(); clearTimeout(wait); next(); }, { once: true });
+  splash(() => (store(local, 'ri-intro-seen') ? close() : intro(false)));
 })();

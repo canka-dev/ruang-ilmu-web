@@ -328,3 +328,31 @@ body:has(#more-page.about.active) .main-content{padding-bottom:24px}
 .home-kajian-meta b{color:#ffe08a}
 }
 @media(min-width:701px) and (max-width:1050px){#home-page .utility-card{align-self:stretch}}
+
+/* v19: Option, About, splash, dan intro di desktop. Tampilan HP tidak berubah. */
+@media(min-width:701px){
+#more-page>.d-only{display:none}
+#more-page .option-view{display:block}
+#more-page.about .option-view{display:none}
+#more-page.about #about-view{display:block}
+#more-page .option-view,#about-view{max-width:640px;margin:0 auto}
+.option-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.option-head h1{margin:0;font-size:1.9rem}.option-head span{color:#a6d0b5;font-size:.85rem}
+.option-back{border:0;background:none;color:#e1f7e8;font-weight:700;min-height:44px;padding:0;margin:6px 0;cursor:pointer}
+.option-row{display:flex;align-items:center;gap:13px;width:100%;margin:0 0 8px;padding:9px 18px 9px 16px;text-align:left;border:1px solid #4d7d66;border-radius:30px;background:#ffffff12;color:#eafff1;cursor:pointer}
+.option-row:hover{background:#ffffff1f}
+.option-row i{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:50%;background:#35cf7e26;color:#6ff0ae}
+.option-row svg{width:22px;height:22px}.option-row span{flex:1;min-width:0}.option-row strong,.option-row small{display:block}.option-row small{color:#a6d0b5;font-size:.8rem}
+.option-lock{display:block;margin:4px 0 0 auto;width:44px;height:44px;border:0;background:none;color:#5f8a74;cursor:pointer}.option-lock svg{width:18px;height:18px}
+#about-view article{padding:18px 22px 20px;margin-bottom:12px;line-height:1.6;font-size:.92rem;overflow-wrap:anywhere;user-select:text}
+#about-view h2{margin:0;font-size:.75rem;color:#ffe08a}#about-view p{margin:9px 0 0}#about-view a{color:#6ff0ae}
+.sidebar{overflow-y:auto}
+.sp-moon{right:calc(50% - 280px)}
+.sp-lantern{left:calc(50% - 280px)}
+.sp-mosque{left:calc(50% - 300px);width:600px}
+.sp-card{left:calc(50% - 200px);right:calc(50% - 200px)}
+.sp-text{padding-left:calc(50% - 320px);padding-right:calc(50% - 320px)}
+.sp-bar{left:calc(50% - 210px);width:420px}
+}
+/* Sidebar dirapatkan di layar pendek agar semua menu muat. */
+@media(min-width:701px) and (max-height:820px){.sidebar{padding-top:16px;padding-bottom:10px}.side-nav{gap:2px}.nav-link{padding-top:7px;padding-bottom:7px}}
+

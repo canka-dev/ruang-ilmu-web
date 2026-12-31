@@ -212,7 +212,7 @@
     openDialog('Backup & Restore',['Simpan data ke file, atau pulihkan dari file backup.'],[{label:'Batal'},{label:'Restore',run:askRestoreFile},{label:'Backup',primary:true,run:backup}]);
   });
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
-  const NEWS=['v18e — Daftar Ayat Pilihan diperbarui.','v18d — Jelajah Acak dan lebih banyak Ayat Pilihan.','v18c — Tombol Acak tidak mengulang sebelum semua tampil.','v18b — Kartu Kajian Sains Pilihan dirapikan.','v18a — Panel Skin di Beranda desktop.','v18 — Beranda desktop dirapikan, ada Kajian Sains Pilihan.','v17b — Tautan privasi di desktop dan teks privasi diperjelas.','v17a — Pemeriksaan halaman Kebijakan Privasi.','v17 — Halaman Kebijakan Privasi.','v16 — Keterangan transkrip terjemahan di About.','v15 — Splash, intro, dan halaman About.','v14 — Halaman Option baru dan tombol bagikan.','v13 — Beranda di HP dibuat seperti aplikasi Android.','v12 — Sehari Bersama Sunnah: checklist, poin, dan backup progres.','v11 — Tombol Traktir Kopi.','v10 — Pencarian dari Beranda.','v8–v9 — Hadits Bukhari dan Muslim.','v7 — Ruang Sains, Kisah Lainnya, dan Renungan.','v6 — Backup dan Restore lebih jelas.'];
+  const NEWS=['v19 — Menu Option di desktop dan kontak privasi lewat GitHub Issues.','v18e — Daftar Ayat Pilihan diperbarui.','v18d — Jelajah Acak dan lebih banyak Ayat Pilihan.','v18c — Tombol Acak tidak mengulang sebelum semua tampil.','v18b — Kartu Kajian Sains Pilihan dirapikan.','v18a — Panel Skin di Beranda desktop.','v18 — Beranda desktop dirapikan, ada Kajian Sains Pilihan.','v17b — Tautan privasi di desktop dan teks privasi diperjelas.','v17a — Pemeriksaan halaman Kebijakan Privasi.','v17 — Halaman Kebijakan Privasi.','v16 — Keterangan transkrip terjemahan di About.','v15 — Splash, intro, dan halaman About.','v14 — Halaman Option baru dan tombol bagikan.','v13 — Beranda di HP dibuat seperti aplikasi Android.','v12 — Sehari Bersama Sunnah: checklist, poin, dan backup progres.','v11 — Tombol Traktir Kopi.','v10 — Pencarian dari Beranda.','v8–v9 — Hadits Bukhari dan Muslim.','v7 — Ruang Sains, Kisah Lainnya, dan Renungan.','v6 — Backup dan Restore lebih jelas.'];
   function showAbout(on){
     $('#more-page').classList.toggle('about',on);
     const version=document.querySelector('[data-app-version]').textContent.replace('Versi ','');
@@ -223,16 +223,19 @@
   document.addEventListener('click',e=>{if(e.target.closest('[data-page]'))showAbout(false)});
   // Kembali dari halaman privasi: buka About lagi, dengan Option sebagai halaman sebelumnya.
   window.addEventListener('load',()=>{
-    if(!matchMedia('(max-width:700px)').matches||(location.hash!=='#about'&&!history.state?.riAbout))return;
+    if((location.hash!=='#about'&&!history.state?.riAbout))return;
     if(!history.state?.riAbout){history.replaceState({riPage:'more'},'','#more');history.pushState({riPage:'more',riAbout:true},'','#more');}
     navigate('more',true);showAbout(true);
   });
   // Privasi di desktop: lapisan di atas halaman yang sedang dibuka, sehingga Kembali tepat ke tempat asal.
-  $('.sidebar-privacy').addEventListener('click',e=>{
+  function openPrivacy(e){
     e.preventDefault();if($('#privacy-layer'))return;
     const layer=document.createElement('iframe');layer.id='privacy-layer';layer.title='Kebijakan Privasi';layer.src='./privacy.html';
     document.body.append(layer);history.pushState({...history.state,riPrivacy:true},'');
-  });
+  }
+  $('.sidebar-privacy').addEventListener('click',openPrivacy);
+  // Di desktop, tautan privasi dalam About juga dibuka sebagai lapisan.
+  $('#about-view a[href="./privacy.html"]').addEventListener('click',e=>{if(!matchMedia('(max-width:700px)').matches)openPrivacy(e)});
   // Capture: menutup lapisan tanpa memicu navigasi halaman di bawahnya.
   window.addEventListener('popstate',e=>{const layer=$('#privacy-layer');if(layer){layer.remove();e.stopImmediatePropagation();}},true);
   async function shareApp(){
@@ -240,11 +243,12 @@
     if(navigator.share){try{await navigator.share({title:'Ruang Ilmu',url});return;}catch(e){if(e.name==='AbortError')return;}}
     openDialog('Salin link',[url],[{label:'Tutup'},{label:'Salin link',primary:true,run:()=>{(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link disalin.'),()=>toast('Link tidak dapat disalin.'))}}]);
   }
-  $$('[data-option]').forEach(b=>b.addEventListener('click',()=>{
+  $$('[data-option]').forEach(b=>b.addEventListener('click',e=>{
     const act=b.dataset.option;
     if(act==='news')openDialog('Apa yang baru',[{list:NEWS}],[{label:'Tutup',primary:true}]);
     else if(act==='share')shareApp();
     else if(act==='intro')window.RIIntro.replay();
+    else if(act==='privacy')openPrivacy(e);
     else if(act==='about'){history.pushState({riPage:'more',riAbout:true},'','#more');showAbout(true);}
     else toast('Segera hadir');
   }));
