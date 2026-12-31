@@ -188,7 +188,7 @@
     openDialog('Backup & Restore',['Simpan data ke file, atau pulihkan dari file backup.'],[{label:'Batal'},{label:'Restore',run:askRestoreFile},{label:'Backup',primary:true,run:backup}]);
   });
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
-  const NEWS=['v16 — Keterangan transkrip terjemahan di About.','v15 — Splash, intro, dan halaman About.','v14 — Halaman Option baru dan tombol bagikan.','v13 — Beranda di HP dibuat seperti aplikasi Android.','v12 — Sehari Bersama Sunnah: checklist, poin, dan backup progres.','v11 — Tombol Traktir Kopi.','v10 — Pencarian dari Beranda.','v8–v9 — Hadits Bukhari dan Muslim.','v7 — Ruang Sains, Kisah Lainnya, dan Renungan.','v6 — Backup dan Restore lebih jelas.'];
+  const NEWS=['v17 — Halaman Kebijakan Privasi.','v16 — Keterangan transkrip terjemahan di About.','v15 — Splash, intro, dan halaman About.','v14 — Halaman Option baru dan tombol bagikan.','v13 — Beranda di HP dibuat seperti aplikasi Android.','v12 — Sehari Bersama Sunnah: checklist, poin, dan backup progres.','v11 — Tombol Traktir Kopi.','v10 — Pencarian dari Beranda.','v8–v9 — Hadits Bukhari dan Muslim.','v7 — Ruang Sains, Kisah Lainnya, dan Renungan.','v6 — Backup dan Restore lebih jelas.'];
   function showAbout(on){
     $('#more-page').classList.toggle('about',on);
     const version=document.querySelector('[data-app-version]').textContent.replace('Versi ','');
@@ -197,6 +197,12 @@
   $('#about-back').addEventListener('click',()=>history.back());
   window.addEventListener('popstate',e=>showAbout(!!e.state?.riAbout));
   document.addEventListener('click',e=>{if(e.target.closest('[data-page]'))showAbout(false)});
+  // Kembali dari halaman privasi: buka About lagi, dengan Option sebagai halaman sebelumnya.
+  window.addEventListener('load',()=>{
+    if(!matchMedia('(max-width:700px)').matches||(location.hash!=='#about'&&!history.state?.riAbout))return;
+    if(!history.state?.riAbout){history.replaceState({riPage:'more'},'','#more');history.pushState({riPage:'more',riAbout:true},'','#more');}
+    navigate('more',true);showAbout(true);
+  });
   async function shareApp(){
     const url=location.origin+location.pathname;
     if(navigator.share){try{await navigator.share({title:'Ruang Ilmu',url});return;}catch(e){if(e.name==='AbortError')return;}}

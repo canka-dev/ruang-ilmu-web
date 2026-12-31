@@ -7,6 +7,7 @@ const CACHE_PREFIX = 'ruang-ilmu-web-';
 const CORE = [
   './',
   './index.html',
+  './privacy.html',
   './version.js',
   './styles.css',
   './app.js',

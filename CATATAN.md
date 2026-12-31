@@ -1,8 +1,13 @@
+# Kebijakan privasi — v17
+
+- `privacy.html` (teks disetujui pemilik proyek, berlaku 31 Desember 2026), ditautkan dari About, tersimpan untuk offline.
+- **Perbarui halaman ini bila kode mulai mengirim atau menyimpan data baru, atau memakai layanan luar.**
+
 # v16
 
 - Baris intro "Offline" diganti "Bisa dibaca offline setelah pernah dibuka" (keputusan pemilik proyek).
 - Nomor versi tidak lagi tampil di halaman Option; tetap ada di About.
-- Halaman privasi khusus web: menunggu persetujuan draf.
+- Halaman privasi: lihat v17.
 
 # Splash, intro, dan About — v15
 

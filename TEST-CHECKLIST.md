@@ -101,3 +101,9 @@
 - [ ] About: "Baca keterangan transkrip" membuka dan menutup untuk dua terjemahan.
 - [ ] Intro menampilkan kalimat offline yang baru, tidak terpotong.
 - [ ] Option tanpa nomor versi; About menampilkan 1f-v16.
+
+# Checklist privasi (v17)
+- [ ] About menampilkan 1f-v17 dan tautan Kebijakan Privasi.
+- [ ] Halaman privasi terbuka, juga saat mode pesawat.
+- [ ] "Kembali" membawa ke About; "Kembali ke Option" lalu berfungsi.
+- [ ] Di aplikasi Layar Utama iPhone, halaman tidak tertutup notch.
