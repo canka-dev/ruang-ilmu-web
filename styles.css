@@ -306,3 +306,21 @@ body:has(#more-page.about.active) .main-content{padding-bottom:24px}
 .transcript summary{cursor:pointer;list-style:none;font-weight:700;color:#6ff0ae;padding:8px 0;min-height:36px}.transcript summary::-webkit-details-marker{display:none}
 .transcript .t-close,.transcript[open] .t-open{display:none}.transcript[open] .t-close{display:inline}
 .transcript div{white-space:pre-wrap;font-size:.75rem;line-height:1.5}
+
+/* v18: Beranda desktop. Tampilan HP tidak berubah. */
+.home-kajian{display:none}
+@media(min-width:701px){
+#home-page .feature-grid,#home-page .quick-card{display:none}
+.home-kajian:not([hidden]){display:block;margin-top:12px;padding:18px 20px;cursor:pointer}
+.home-kajian:focus-visible{outline:2px solid #72d99a;outline-offset:3px}
+.home-kajian-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.home-kajian-body{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px;margin-top:14px}
+.home-kajian-body>img{flex:1 1 200px;max-width:260px;min-width:0;height:180px;object-fit:contain;border-radius:12px;background:#04200f}
+.home-kajian-body>img[hidden]{display:none}
+.home-kajian-body>div{flex:2 1 240px;min-width:0;overflow-wrap:anywhere}
+.home-kajian h2{margin:0 0 6px;font-size:1.15rem}
+.home-kajian p{margin:0 0 8px;line-height:1.55}
+.home-kajian-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.75rem;color:#8fc7a6}
+.home-kajian-meta b{color:#ffe08a}
+}
+@media(min-width:701px) and (max-width:1050px){#home-page .utility-card{align-self:stretch}}

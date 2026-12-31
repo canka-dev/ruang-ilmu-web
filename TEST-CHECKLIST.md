@@ -117,3 +117,9 @@
 - [ ] Desktop: tautan privasi di bawah sidebar; Kembali dan Back browser kembali ke halaman asal.
 - [ ] HP: teks baru di About, Backup, dan Server; versi 1f-v17b.
 - [ ] Halaman privasi terbuka saat offline.
+
+# Checklist v18
+- [ ] Desktop: urutan Ayat, Lanjut baca, Kajian; tanpa kartu menu dan Akses Cepat.
+- [ ] Acak, ketuk kajian, Back ke Beranda.
+- [ ] Offline: kartu tetap rapi walau gambar tidak ada.
+- [ ] HP: Beranda tidak berubah.

@@ -156,6 +156,45 @@
     open(button.dataset.artikel);
   }
 
+  // Kartu Kajian Sains Pilihan di Beranda desktop.
+  const desktop = matchMedia('(min-width:701px)');
+  let pick = null, homeScroll = 0;
+  const excerpt = body => {
+    const line = String(body).split(/\r?\n/).map(t => t.trim()).find(t => t.length > 40 && !/^(#|!|\||>|-{3})/.test(t)) || '';
+    const plain = line.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/<[^>]+>|[*_`]/g, '');
+    return plain.length > 170 ? plain.slice(0, 170).replace(/\s+\S*$/, '') + '…' : plain;
+  };
+  const picture = a => a.images[0] || String(a.body).match(/\(([0-9a-f]{16}\.jpg)\)/)?.[1];
+  async function showPick(next) {
+    if (!desktop.matches || (pick && !next)) return;
+    try { await load(); } catch (_) { return; }
+    const rows = state.data.sains.filter(a => picture(a) && a !== pick);
+    if (!rows.length) return;
+    pick = rows[Math.floor(Math.random() * rows.length)];
+    const img = $('#home-kajian-img');
+    img.hidden = false;
+    img.src = IMG + picture(pick);
+    $('#home-kajian-title').textContent = pick.title;
+    $('#home-kajian-category').textContent = pick.category || '';
+    $('#home-kajian-status').textContent = pick.status || '';
+    $('#home-kajian-status').hidden = !pick.status;
+    $('#home-kajian-text').textContent = excerpt(pick.body);
+    $('#home-kajian').hidden = false;
+  }
+  function openPick() {
+    if (!pick) return;
+    homeScroll = window.scrollY;
+    history.replaceState({ riPage: 'home' }, '', location.pathname + location.search);
+    open(pick.id);
+  }
+  $('#home-kajian-img').addEventListener('error', e => { e.target.hidden = true; });
+  $('#home-kajian').addEventListener('click', openPick);
+  $('#home-kajian').addEventListener('keydown', e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPick(); } });
+  $('#random-kajian').addEventListener('click', e => { e.stopPropagation(); showPick(true); });
+  window.addEventListener('popstate', e => { if (e.state?.riPage === 'home') requestAnimationFrame(() => window.scrollTo({ top: homeScroll, behavior: 'instant' })); });
+  desktop.addEventListener('change', () => showPick());
+  showPick();
+
   window.RISains = {
     open,
     title: id => find(id)?.title,

@@ -1,3 +1,8 @@
+# Beranda desktop — v18
+
+- Desktop (≥701px): kartu menu dan Akses Cepat disembunyikan (markup tetap dipakai HP).
+- Kajian Sains Pilihan (`sains.js`): acak dari kajian sains bergambar; gambar `contain`, disembunyikan bila gagal dimuat. Back kembali ke Beranda.
+
 # Privasi — v17b
 
 - Teks Backup, Server, dan kartu About diperbarui (disetujui pemilik proyek). Versi `1f-v17b`.
