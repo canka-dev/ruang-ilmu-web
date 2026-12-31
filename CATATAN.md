@@ -1,3 +1,12 @@
+# Sains, Kisah Lainnya, Renungan (hanya baca) — v7
+
+- Sumber: `ruang_ilmu_science_seed.zip` dari APK, diubah oleh `tools/convert_sains.py` (Windows: `tools/konversi-sains.bat`) menjadi `assets/sains/kajian.json` dan `assets/sains/img/`.
+- Update kajian: jalankan konversi, lalu Commit semua perubahan di `assets/sains/`. Tidak perlu mengubah kode atau versi. **Jangan menyalin ZIP seed ke repo** (berisi Decipher).
+- Konversi membuat ulang `assets/sains/`, jadi jangan menaruh file lain di sana. Teks tidak diubah; hanya alamat gambar.
+- Decipher Quran dilewati. Kisah Lainnya dan Renungan tampil di Ruang Cerita. Status tampil sebagai label; hadits hanya teks.
+- Referensi ayat dibuka tanpa mengubah Lanjut baca. Bookmark memakai `kind: sains` dan ID kajian APK.
+- Gambar disimpan di cache `ruang-ilmu-sains-media` setelah kajian dibuka. Versi `1f-v7`.
+
 # Backup/Restore lebih jelas — v6
 
 - Nama file backup: `RuangIlmu-Backup-YYYY-MM-DD-HHmm.json` (waktu lokal). Isi format tidak berubah (`formatVersion: 1`); nama dan backup lama tetap diterima.
@@ -150,7 +159,7 @@ Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/
 
 - **Hadits** — belum diimplementasikan.
 - **Bookmark Tafsir** — belum diimplementasikan (pembaca Tafsir sudah tersedia).
-- **Sains** — masih berstatus Segera hadir.
+- **Decipher Quran** — sengaja tidak disalin ke web. Teks hadits pada referensi kajian juga belum tersedia.
 - **SBS (Sehari Bersama Sunnah)** — belum diimplementasikan.
 - **Pencarian global** — kolom pencarian Beranda belum berfungsi; pencarian lintas Al-Qur'an, Hadits, Tafsir, dan kisah belum tersedia.
 

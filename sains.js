@@ -1,0 +1,194 @@
+// Sains, Kisah Lainnya, dan Renungan (hanya baca). Isi berasal dari assets/sains/kajian.json.
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const DATA_URL = './assets/sains/kajian.json', IMG = './assets/sains/img/', MEDIA = 'ruang-ilmu-sains-media';
+  const LABEL = { sains: 'Sains', kisahLainnya: 'Kisah Lainnya', renungan: 'Renungan' };
+  const state = { data: null, surahs: [], open: new Set(), current: null, fontSize: 16, listScroll: {}, token: 0 };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const all = () => !state.data ? [] : Object.keys(LABEL).flatMap(g => (state.data[g] || []).map(a => ({...a, group: g})));
+  const find = id => all().find(a => String(a.id) === String(id));
+  const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2400); };
+
+  async function load() {
+    try {
+      const [r, s] = await Promise.all([fetch(DATA_URL), fetch('./assets/quran/index.json')]);
+      if (!r.ok || !s.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      if (data.format !== 'RuangIlmuWebSains') throw new Error('Format kajian tidak dikenal');
+      state.data = data; state.surahs = await s.json();
+      prune();
+    } catch (e) {
+      console.error('Sains:', e);
+      if (!state.data) throw e;
+    }
+  }
+  // Hapus gambar tersimpan yang sudah tidak dipakai kajian mana pun.
+  async function prune() {
+    if (!window.caches) return;
+    const used = new Set(all().flatMap(a => [...a.images, ...[...(a.body + a.bodyEn).matchAll(/\(([0-9a-f]{16}\.jpg)\)/g)].map(m => m[1])]));
+    const cache = await caches.open(MEDIA);
+    for (const req of await cache.keys()) if (!used.has(req.url.split('/').pop())) await cache.delete(req);
+  }
+
+  const item = (a, note) => `<button type="button" class="tafsir-surah-item" data-artikel="${a.id}"><span><strong>${esc(a.title)}</strong>${note ? `<small>${esc(note)}</small>` : ''}</span></button>`;
+  function renderSains() {
+    const box = $('#sains-list');
+    if (!state.data) return;
+    const term = $('#sains-search').value.trim().toLocaleLowerCase('id');
+    const rows = state.data.sains;
+    if (term) {
+      const hits = rows.filter(a => a.title.toLocaleLowerCase('id').includes(term));
+      box.innerHTML = hits.length ? hits.map(a => item(a, a.category)).join('') : '<p class="muted">Judul tidak ditemukan.</p>';
+      return;
+    }
+    const folders = new Map();
+    rows.forEach(a => { const k = a.category || 'Belum dikategorikan'; if (!folders.has(k)) folders.set(k, []); folders.get(k).push(a); });
+    box.innerHTML = [...folders].map(([name, items]) => `<details class="sains-folder" data-folder="${esc(name)}" ${state.open.has(name) ? 'open' : ''}><summary><strong>${esc(name)}</strong><small>${items.length} kajian</small></summary><div>${items.map(a => item(a, a.status)).join('')}</div></details>`).join('');
+    box.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => state.open[d.open ? 'add' : 'delete'](d.dataset.folder)));
+  }
+  function renderCerita() {
+    const box = $('#cerita-lain');
+    if (!state.data) return;
+    const term = $('#kisah-search').value.trim().toLocaleLowerCase('id');
+    box.innerHTML = ['kisahLainnya', 'renungan'].map(g => {
+      const rows = (state.data[g] || []).filter(a => !term || a.title.toLocaleLowerCase('id').includes(term));
+      return rows.length ? `<h2>${LABEL[g]}</h2><div class="tafsir-surah-list">${rows.map(a => item(a, a.status)).join('')}</div>` : '';
+    }).join('');
+  }
+  async function showList(render, box) {
+    render();
+    try { await load(); render(); }
+    catch (_) { box.innerHTML = '<p class="muted" role="alert">Kajian belum dapat dimuat. Buka sekali saat online, lalu coba lagi.</p>'; }
+  }
+
+  // Format teks mengikuti pembaca di APK.
+  function inline(text) {
+    const links = [];
+    const keep = (url, label) => `\u0000${links.push(`<a href="${esc(url.startsWith('www.') ? 'https://' + url : url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`) - 1}\u0000`;
+    let s = String(text)
+      .replace(/\[([^\]]+)\]\(((?:https?:\/\/|www\.)[^\s)]+)\)/g, (_, l, u) => keep(u, l))
+      .replace(/(?:https?:\/\/|www\.)[^\s<>()]*[^\s<>().,;:!?*_"'\]]/g, u => keep(u, u))
+      .replace(/<br\s*\/?>/gi, '\u0001');
+    s = esc(s).replace(/\*{4,}/g, '**').replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/__(.+?)__/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>').replace(/(^|[^\w])_([^_]+)_(?!\w)/g, '$1<em>$2</em>')
+      .replace(/~~(.+?)~~/g, '$1').replace(/`([^`]+)`/g, '$1');
+    return s.replace(/\u0001/g, '<br>').replace(/\u0000(\d+)\u0000/g, (_, i) => links[i]);
+  }
+  const img = (name, alt) => `<img src="${IMG}${esc(name)}" alt="${esc(alt || 'Gambar kajian')}">`;
+  const isRow = l => l.startsWith('|') && l.endsWith('|') && l.length > 2;
+  const cells = l => l.slice(1, -1).split(/(?<!\\)\|/).map(c => c.replace(/\\\|/g, '|').trim());
+  function markdown(md) {
+    const lines = String(md).replace(/\r\n?/g, '\n').split('\n').map(l => l.trim());
+    let out = '';
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i]; let m;
+      if (!line) continue;
+      if ((m = line.match(/^!\[(.*?)\]\((.+)\)$/))) out += img(m[2], m[1]);
+      else if (isRow(line) && isRow(lines[i + 1] || '') && cells(lines[i + 1]).every(c => /^:?-{3,}:?$/.test(c))) {
+        const rows = [cells(line)];
+        for (i += 2; isRow(lines[i] || ''); i++) rows.push(cells(lines[i]));
+        i--;
+        out += '<div class="sains-table"><table>' + rows.map((r, n) => '<tr>' + r.map(c => n ? `<td dir="auto">${inline(c)}</td>` : `<th dir="auto">${inline(c)}</th>`).join('') + '</tr>').join('') + '</table></div>';
+      } else if (line.startsWith('>')) {
+        const quote = [];
+        for (; (lines[i] || '').startsWith('>'); i++) quote.push(lines[i].replace(/^>\s?/, ''));
+        i--;
+        out += '<blockquote dir="auto">' + quote.map(inline).join('<br>') + '</blockquote>';
+      } else if ((m = line.match(/^(#{1,6})\s+(.*)$/))) out += `<h${m[1].length <= 2 ? 3 : 4} dir="auto">${inline(m[2].trim())}</h${m[1].length <= 2 ? 3 : 4}>`;
+      else if (/^([-*_])\1{2,}$/.test(line)) out += '<hr>';
+      else if ((m = line.match(/^(?:[-*+]|[•●▪◦‣⁃])\s+(.*)$/))) out += `<p class="sains-li" dir="auto">•&nbsp; ${inline(m[1])}</p>`;
+      else if ((m = line.match(/^(\d+)[.)]\s+(.*)$/))) out += `<p class="sains-li" dir="auto">${m[1]}.&nbsp; ${inline(m[2])}</p>`;
+      else out += `<p dir="auto">${inline(line)}</p>`;
+    }
+    return out;
+  }
+
+  function verseLabel([surah, start, end]) {
+    const name = state.surahs.find(s => s.number === surah)?.name || 'Surah ' + surah;
+    return `QS ${name} ${surah}:${start}${end > start ? '–' + end : ''}`;
+  }
+  async function refreshBookmark() {
+    const a = state.current, b = $('#artikel-bookmark');
+    const saved = await window.RIBookmarks.isSaved('sains', String(a.id));
+    b.textContent = saved ? '★ Tersimpan di Bookmark' : '☆ Simpan ke Bookmark';
+    b.classList.toggle('saved', saved);
+  }
+  async function render(id, scroll = 0) {
+    const token = ++state.token;
+    if (!state.data) { try { await load(); } catch (_) {} }
+    if (token !== state.token) return;
+    const a = find(id);
+    state.current = a || null;
+    $('#artikel-title').textContent = a ? a.title : 'Kajian ini sudah tidak tersedia';
+    $('#artikel-meta').textContent = a ? [LABEL[a.group], a.category, a.status].filter(Boolean).join(' · ') : '';
+    $('#artikel-bookmark').hidden = !a;
+    const box = $('#artikel-content');
+    if (!a) { box.innerHTML = ''; box.sourceHtml = ''; return; }
+    box.style.fontSize = state.fontSize + 'px';
+    const html = markdown(a.body)
+      + (a.bodyEn ? '<h3>Penjelasan English</h3>' + markdown(a.bodyEn) : '')
+      + (a.refs ? `<p class="sains-refs">Referensi: ${inline(a.refs)}</p>` : '')
+      + (a.hadiths.length ? '<h3>Hadis terkait</h3><ul>' + a.hadiths.map(h => `<li>${esc([h.collection + (h.number ? ' no. ' + h.number : ''), h.title.trim()].filter(Boolean).join(' · '))}</li>`).join('') + '</ul>' : '')
+      + (a.images.length ? '<h3>Gambar / ilustrasi</h3>' + a.images.map(n => img(n)).join('') : '')
+      + (a.verses.length ? '<h3>Referensi ayat</h3><div class="sains-verses">' + a.verses.map(v => `<button type="button" data-ayat="${v[0]}:${v[1]}">${esc(verseLabel(v))} ›</button>`).join('') + '</div>' : '');
+    // Saat kembali dari ayat, isi yang sama tidak digambar ulang agar posisi baca tetap.
+    if (box.sourceHtml !== html) {
+      box.sourceHtml = html; box.innerHTML = html;
+      box.querySelectorAll('img').forEach(el => el.addEventListener('error', () => { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'Gambar belum tersimpan di perangkat. Buka kajian ini saat online.'; el.replaceWith(p); }));
+    }
+    document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.page === (a.group === 'sains' ? 'science' : 'story')));
+    window.scrollTo({ top: scroll, behavior: 'instant' });
+    refreshBookmark().catch(console.error);
+  }
+  async function open(id) {
+    try { await load(); } catch (_) {}
+    if (!find(id)) { toast('Kajian ini sudah tidak tersedia.'); return; }
+    history.pushState({ riPage: 'artikel', riId: String(id) }, '', '#artikel/' + encodeURIComponent(id));
+    window.RINavigate('artikel');
+    render(id);
+  }
+  function fromList(e) {
+    const button = e.target.closest('[data-artikel]');
+    if (!button) return;
+    state.listScroll[e.currentTarget.id] = window.scrollY;
+    open(button.dataset.artikel);
+  }
+
+  window.RISains = {
+    open,
+    title: id => find(id)?.title,
+    async list() { await showList(renderSains, $('#sains-list')); },
+    async cerita() { await showList(renderCerita, $('#cerita-lain')); }
+  };
+  $('#sains-list').addEventListener('click', fromList);
+  $('#cerita-lain').addEventListener('click', fromList);
+  $('#sains-search').addEventListener('input', renderSains);
+  $('#kisah-search').addEventListener('input', renderCerita);
+  $('#kisah-search-clear').addEventListener('click', renderCerita);
+  $('#artikel-back').addEventListener('click', () => history.back());
+  $('#artikel-content').addEventListener('click', e => {
+    const verse = e.target.closest('[data-ayat]');
+    if (!verse) return;
+    // Simpan posisi artikel; ayat dibuka tanpa mengubah Lanjut baca.
+    history.replaceState({ ...history.state, riScroll: window.scrollY }, '');
+    window.RIQuran.openBookmark(verse.dataset.ayat);
+  });
+  $('#artikel-bookmark').addEventListener('click', async () => {
+    const a = state.current; if (!a) return;
+    try {
+      if (await window.RIBookmarks.isSaved('sains', String(a.id))) { await window.RIBookmarks.remove('sains', String(a.id)); toast('Bookmark dihapus.'); }
+      else { await window.RIBookmarks.save('sains', String(a.id), `${LABEL[a.group]} • ${a.title}`); toast('Disimpan ke Bookmark.'); }
+      await refreshBookmark();
+    } catch (e) { console.error(e); toast('Bookmark tidak dapat disimpan.'); }
+  });
+  const size = step => { state.fontSize = Math.min(30, Math.max(14, state.fontSize + step)); $('#artikel-content').style.fontSize = state.fontSize + 'px'; };
+  $('#artikel-down').addEventListener('click', () => size(-1));
+  $('#artikel-up').addEventListener('click', () => size(1));
+  window.addEventListener('popstate', e => {
+    if (e.state?.riQuran) return;
+    if (e.state?.riPage === 'artikel') render(e.state.riId, e.state.riScroll || 0);
+    else if (e.state?.riPage === 'science') requestAnimationFrame(() => window.scrollTo({ top: state.listScroll['sains-list'] || 0, behavior: 'instant' }));
+  });
+})();

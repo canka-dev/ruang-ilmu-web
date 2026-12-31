@@ -39,7 +39,7 @@
         <button class="nav-link" data-page="hadith"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg>Hadits <em>Segera hadir</em></button>
         <button class="nav-link" data-page="tafsir"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg>Tafsir</button>
         <button class="nav-link" data-page="story"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg>Ruang Cerita</button>
-        <button class="nav-link unavailable" data-page="science"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg>Sains <em>Segera hadir</em></button>
+        <button class="nav-link" data-page="science"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg>Sains</button>
         <button class="nav-link" data-page="bookmark"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-bookmark"></use></svg>Bookmark</button>
         <button class="nav-link" data-page="sbs"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg>Sehari Bersama Sunnah <em>Segera hadir</em></button>
         <button class="nav-link" data-page="abs"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-moon"></use></svg>Arti Bacaan Sholat</button>
@@ -78,8 +78,8 @@
               <button class="feature-card unavailable" type="button" disabled aria-label="Hadits, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg><span><strong>Hadits</strong><small>Segera hadir</small></span></button>
               <button class="feature-card" type="button" data-page="tafsir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg><span><strong>Tafsir</strong><small>Tafsir As-Sa'di</small></span><span class="chevron">›</span></button>
               <button class="feature-card" type="button" data-page="story"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg><span><strong>Ruang Cerita</strong><small>Kisah Nabi</small></span><span class="chevron">›</span></button>
-              <button class="feature-card unavailable" type="button" data-page="science" aria-label="Sains, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg><span><strong>Sains</strong><small>Segera hadir</small></span></button>
-              <button class="feature-card" type="button" data-page="bookmark"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-bookmark"></use></svg><span><strong>Bookmark</strong><small>Ayat &amp; kisah tersimpan</small></span><span class="chevron">›</span></button>
+              <button class="feature-card" type="button" data-page="science"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg><span><strong>Sains</strong><small>Kajian Al-Qur'an &amp; sains</small></span><span class="chevron">›</span></button>
+              <button class="feature-card" type="button" data-page="bookmark"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-bookmark"></use></svg><span><strong>Bookmark</strong><small>Ayat, kisah &amp; kajian</small></span><span class="chevron">›</span></button>
               <button class="feature-card unavailable" type="button" disabled aria-label="Sehari Bersama Sunnah, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg><span><strong>Sehari Bersama Sunnah</strong><small>Segera hadir</small></span></button>
               <button class="feature-card wide" data-page="abs"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-moon"></use></svg><span><strong>Arti Bacaan Sholat</strong><small>Belajar dan menghafal</small></span><span class="chevron">›</span></button>
             </div>
@@ -111,9 +111,11 @@
 
 
       <section id="kisah-page" class="page">
-        <div class="page-heading"><div><p class="eyebrow">RUANG CERITA</p><h1>Ruang Cerita</h1><p class="muted">Kisah 25 nabi dari sumber lokal Ruang Ilmu.</p></div></div>
+        <div class="page-heading"><div><p class="eyebrow">RUANG CERITA</p><h1>Ruang Cerita</h1><p class="muted">Kisah para nabi, kisah lainnya, dan renungan.</p></div></div>
         <div id="kisah-list-view">
           <div class="kisah-search-wrap"><input id="kisah-search" type="search" placeholder="Cari kisah nabi..." autocomplete="off" aria-label="Cari kisah nabi"><button id="kisah-search-clear" type="button" aria-label="Hapus pencarian" hidden>×</button></div>
+          <div id="cerita-lain"></div>
+          <h2 class="cerita-nabi-title">Kisah 25 Nabi</h2>
           <div class="kisah-list-meta"><span id="kisah-count" class="muted">Memuat kisah…</span><span id="kisah-read-count" class="muted"></span></div>
           <div id="kisah-list" class="kisah-list"><p class="muted">Memuat kisah…</p></div>
         </div>
@@ -127,7 +129,7 @@
       </section>
 
       <section id="bookmark-page" class="page">
-        <div class="page-heading"><div><p class="eyebrow">KOLEKSI PRIBADI</p><h1>Bookmark</h1><p class="muted">Ayat Al-Qur'an dan Kisah Nabi yang kamu simpan.</p></div></div>
+        <div class="page-heading"><div><p class="eyebrow">KOLEKSI PRIBADI</p><h1>Bookmark</h1><p class="muted">Ayat, kisah, dan kajian yang kamu simpan.</p></div></div>
         <div id="bookmark-list" class="bookmark-list" aria-live="polite"><p class="muted">Memuat bookmark…</p></div>
       </section>
 
@@ -158,8 +160,19 @@
           <nav class="tafsir-sticky-nav" aria-label="Navigasi kelompok tafsir"><button id="tafsir-prev" type="button">‹ Sebelumnya</button><button id="tafsir-next" type="button">Berikutnya ›</button></nav>
         </div>
       </section>
+      <section id="sains-page" class="page">
+        <div class="page-heading"><div><p class="eyebrow">SAINS</p><h1>Sains</h1><p class="muted">Kajian Al-Qur'an dan sains.</p></div></div>
+        <label class="tafsir-search-wrap"><span aria-hidden="true">⌕</span><input id="sains-search" type="search" placeholder="Cari judul kajian…" autocomplete="off" aria-label="Cari judul kajian"></label>
+        <div id="sains-list" class="sains-list" aria-live="polite"><p class="muted">Memuat kajian…</p></div>
+      </section>
+      <section id="artikel-page" class="page">
+        <div class="tafsir-reader-toolbar"><button id="artikel-back" class="reader-back" type="button">‹ Kembali</button><div class="tafsir-font-controls"><button id="artikel-down" type="button" aria-label="Perkecil teks">A−</button><button id="artikel-up" type="button" aria-label="Perbesar teks">A+</button></div></div>
+        <div class="tafsir-reader-title"><h2 id="artikel-title"></h2><p id="artikel-meta" class="muted"></p></div>
+        <button id="artikel-bookmark" class="quran-bookmark-toggle" type="button">☆ Simpan ke Bookmark</button>
+        <article id="artikel-content" class="tafsir-content sains-content card"></article>
+      </section>
       <section id="coming-page" class="page" hidden><div class="coming-card card"><span class="coming-icon"><svg aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg></span><p class="eyebrow">RUANG ILMU</p><h1 id="coming-title">Segera hadir</h1><p>Bagian ini sedang disiapkan untuk versi web Ruang Ilmu.</p><button class="primary-button" data-page="home">Kembali ke Beranda</button></div></section>
-      <section id="more-page" class="page"><div class="page-heading"><div><p class="eyebrow">MENU</p><h1>Lainnya</h1><p class="muted">Fitur dan informasi Ruang Ilmu.</p></div></div><div class="more-list card"><button data-page="tafsir">☷ <span>Tafsir</span><small>As-Sa'di</small></button><button data-page="story"><svg class="nav-icon" aria-hidden="true"><use href="#ri-spark"></use></svg> <span>Ruang Cerita</span><small>Kisah Nabi</small></button><button class="unavailable" data-page="science"><svg class="nav-icon" aria-hidden="true"><use href="#ri-flask"></use></svg> <span>Sains</span><small>Segera hadir</small></button><button data-page="bookmark"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-bookmark"></use></svg> <span>Bookmark</span></button><button data-page="sbs">✧ <span>Sehari Bersama Sunnah</span><small>Segera hadir</small></button><button id="more-backup">⇧ <span>Backup data lokal</span></button><button id="more-restore">↧ <span>Restore data lokal</span></button></div><p class="more-version" data-app-version></p></section>
+      <section id="more-page" class="page"><div class="page-heading"><div><p class="eyebrow">MENU</p><h1>Lainnya</h1><p class="muted">Fitur dan informasi Ruang Ilmu.</p></div></div><div class="more-list card"><button data-page="tafsir">☷ <span>Tafsir</span><small>As-Sa'di</small></button><button data-page="story"><svg class="nav-icon" aria-hidden="true"><use href="#ri-spark"></use></svg> <span>Ruang Cerita</span><small>Kisah Nabi</small></button><button data-page="science"><svg class="nav-icon" aria-hidden="true"><use href="#ri-flask"></use></svg> <span>Sains</span><small>Kajian</small></button><button data-page="bookmark"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-bookmark"></use></svg> <span>Bookmark</span></button><button data-page="sbs">✧ <span>Sehari Bersama Sunnah</span><small>Segera hadir</small></button><button id="more-backup">⇧ <span>Backup data lokal</span></button><button id="more-restore">↧ <span>Restore data lokal</span></button></div><p class="more-version" data-app-version></p></section>
     </main>
   </div>
   <nav class="bottom-nav" aria-label="Navigasi bawah">
@@ -175,5 +188,6 @@
   <script src="./app.js" defer></script>
   <script src="./quran.js" defer></script>
   <script src="./tafsir.js" defer></script>
+  <script src="./sains.js" defer></script>
 </body>
 </html>

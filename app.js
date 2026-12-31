@@ -2,11 +2,12 @@
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const state = { page: 'home', absMode: 'latin', absFiles: {}, hafalanCover: 'arti', hafalanOpen: new Set(), verseIndex: 0, kisahIndex:null, kisahSearchText:{}, kisahQuery:'', kisahListScroll:0, kisahFolder:null, kisahOpeningId:null, kisahCurrent:null, kisahFontSize:17, kisahAlign:'left', kisahReadSession:null, kisahTimer:null, kisahLastTick:0, kisahSegmentMs:Array(20).fill(0), kisahReadMask:0, kisahActiveMs:0, kisahQualifiedAt:-1 };
-  const pageIds = {home:'home-page', abs:'abs-page', more:'more-page', bookmark:'bookmark-page', story:'kisah-page', tafsir:'tafsir-page'};
-  const comingNames = {quran:"Al-Qur'an",hadith:'Hadits',science:'Sains',bookmark:'Bookmark',sbs:'Sehari Bersama Sunnah'};
+  const pageIds = {home:'home-page', abs:'abs-page', more:'more-page', bookmark:'bookmark-page', story:'kisah-page', tafsir:'tafsir-page', science:'sains-page', artikel:'artikel-page'};
+  const comingNames = {quran:"Al-Qur'an",hadith:'Hadits',bookmark:'Bookmark',sbs:'Sehari Bersama Sunnah'};
   let toastTimer;
   function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
-  function navigate(page, fromHistory=false){if(page!=='tafsir')window.leaveTafsirReader?.();if(state.page==='story'&&page!=='story')pauseKisahTimer();state.page=page;$$('.page').forEach(p=>p.classList.remove('active'));const target=pageIds[page]||'coming-page';const comingPage=$('#coming-page');if(comingPage)comingPage.hidden=(page==='tafsir');if(page==='tafsir'&&comingPage)comingPage.classList.remove('active');$('#'+target).classList.add('active');if(target==='coming-page')$('#coming-title').textContent=comingNames[page]||'Segera hadir';$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(!fromHistory)history.pushState({riPage:page},'',page==='home'?'#home':'#'+page);window.scrollTo({top:0,behavior:'instant'});if(page==='abs')renderAbs();if(page==='bookmark')renderBookmarks();if(page==='story'&&!state.kisahOpeningId)renderKisahList();if(page==='tafsir')window.initTafsirReader?.();}
+  function navigate(page, fromHistory=false){if(page!=='tafsir')window.leaveTafsirReader?.();if(state.page==='story'&&page!=='story')pauseKisahTimer();state.page=page;$$('.page').forEach(p=>p.classList.remove('active'));const target=pageIds[page]||'coming-page';const comingPage=$('#coming-page');if(comingPage)comingPage.hidden=(page==='tafsir');if(page==='tafsir'&&comingPage)comingPage.classList.remove('active');$('#'+target).classList.add('active');if(target==='coming-page')$('#coming-title').textContent=comingNames[page]||'Segera hadir';$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(!fromHistory)history.pushState({riPage:page},'',page==='home'?'#home':'#'+page);window.scrollTo({top:0,behavior:'instant'});if(page==='abs')renderAbs();if(page==='bookmark')renderBookmarks();if(page==='story'&&!state.kisahOpeningId)renderKisahList();if(page==='tafsir')window.initTafsirReader?.();if(page==='science')window.RISains?.list();if(page==='story')window.RISains?.cerita();}
+  window.RINavigate=page=>navigate(page,true);
   document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){e.preventDefault();navigate(b.dataset.page)}});
   async function loadText(file){if(state.absFiles[file])return state.absFiles[file];const response=await fetch('./assets/abs/'+file+'.md');if(!response.ok)throw new Error('Gagal memuat '+file);const text=await response.text();state.absFiles[file]=text.replace(/^\uFEFF/,'');return state.absFiles[file]}
   function parseArabic(source){const map=new Map();let key=null;source.replace(/\uFEFF/g,'').split(/\r?\n/).forEach(raw=>{const line=raw.trim();if(!line||line.startsWith('#'))return;if(line.startsWith('@'))key=line.slice(1).trim();else if(key)map.set(key,(map.get(key)||'')+(map.has(key)?'\n':'')+line)});return map}
@@ -93,14 +94,14 @@
   async function renderBookmarks(){
     const box=$('#bookmark-list');if(!box)return;box.innerHTML='<p class="muted">Memuat bookmark…</p>';
     try{
-      const rows=(await listBookmarks()).filter(x=>x.kind==='quran'||x.kind==='kisah').sort((a,b)=>String(b.savedAt||'').localeCompare(String(a.savedAt||'')));
-      if(!rows.length){box.innerHTML='<article class="bookmark-empty card"><svg aria-hidden="true"><use href="#ri-bookmark"></use></svg><h2>Belum ada bookmark</h2><p class="muted">Simpan ayat Al-Qur’an atau Kisah Nabi melalui tombol Bookmark saat membaca.</p></article>';return;}
-      box.innerHTML=rows.map(x=>`<article class="bookmark-item card"><div class="bookmark-item-copy"><strong>${safeText(x.label)}</strong><small>${x.kind==='kisah'?'Kisah Nabi':'Ayat Al-Qur’an'} · ${safeText(x.ref)}</small></div><div class="bookmark-actions"><button type="button" data-bookmark-open="${safeText(x.ref)}" data-bookmark-kind="${safeText(x.kind)}">Buka</button><button type="button" class="remove" data-bookmark-remove="${safeText(x.ref)}" data-bookmark-kind="${safeText(x.kind)}">Hapus</button></div></article>`).join('');
+      const rows=(await listBookmarks()).filter(x=>x.kind==='quran'||x.kind==='kisah'||x.kind==='sains').sort((a,b)=>String(b.savedAt||'').localeCompare(String(a.savedAt||'')));
+      if(!rows.length){box.innerHTML='<article class="bookmark-empty card"><svg aria-hidden="true"><use href="#ri-bookmark"></use></svg><h2>Belum ada bookmark</h2><p class="muted">Simpan ayat, kisah, atau kajian melalui tombol Bookmark saat membaca.</p></article>';return;}
+      box.innerHTML=rows.map(x=>`<article class="bookmark-item card"><div class="bookmark-item-copy"><strong>${safeText(x.label)}</strong><small>${x.kind==='kisah'?'Kisah Nabi · '+safeText(x.ref):x.kind==='sains'?'Artikel':'Ayat Al-Qur’an · '+safeText(x.ref)}</small></div><div class="bookmark-actions"><button type="button" data-bookmark-open="${safeText(x.ref)}" data-bookmark-kind="${safeText(x.kind)}">Buka</button><button type="button" class="remove" data-bookmark-remove="${safeText(x.ref)}" data-bookmark-kind="${safeText(x.kind)}">Hapus</button></div></article>`).join('');
     }catch(e){box.innerHTML='<p class="muted">Bookmark belum dapat dimuat. Coba muat ulang halaman.</p>';console.error(e)}
   }
   $('#bookmark-list').addEventListener('click',async e=>{
     const open=e.target.closest('[data-bookmark-open]');const remove=e.target.closest('[data-bookmark-remove]');
-    if(open){if(open.dataset.bookmarkKind==='kisah'){state.kisahFolder=null;state.kisahOpeningId=open.dataset.bookmarkOpen;navigate('story');openKisahArticle(open.dataset.bookmarkOpen).finally(()=>{state.kisahOpeningId=null});return;}if(window.RIQuran)window.RIQuran.openBookmark(open.dataset.bookmarkOpen);return;}
+    if(open){if(open.dataset.bookmarkKind==='sains'){window.RISains?.open(open.dataset.bookmarkOpen);return;}if(open.dataset.bookmarkKind==='kisah'){state.kisahFolder=null;state.kisahOpeningId=open.dataset.bookmarkOpen;navigate('story');openKisahArticle(open.dataset.bookmarkOpen).finally(()=>{state.kisahOpeningId=null});return;}if(window.RIQuran)window.RIQuran.openBookmark(open.dataset.bookmarkOpen);return;}
     if(remove){await deleteBookmark(remove.dataset.bookmarkKind||'quran',remove.dataset.bookmarkRemove);await renderBookmarks();toast('Bookmark dihapus.');}
   });
   // ===== Backup / Restore =====
@@ -150,6 +151,7 @@
       ['Tanggal backup',isNaN(date)?'Tidak tercatat':date.toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'})],
       ['Bookmark ayat',marks('quran')],
       ['Bookmark kisah',marks('kisah')],
+      ['Bookmark kajian & cerita',marks('sains')],
       ['Kisah sudah dibaca',data.kisahRead.filter(x=>x.read&&!x.id.startsWith('progress:')).length],
       ['Posisi baca Al-Qur’an',data.settings.some(x=>x.key==='quranLastRead')?'Ada':'Tidak ada'],
       ['Pengaturan tampilan',data.settings.filter(x=>x.key!=='quranLastRead').length]

@@ -16,7 +16,7 @@
   }
   function leaveShell(target='home') {
     page.classList.remove('active');
-    const targetEl = $('#'+({home:'home-page',abs:'abs-page',more:'more-page',bookmark:'bookmark-page',science:'kisah-page',story:'kisah-page',kisah:'kisah-page',tafsir:'tafsir-page'}[target] || 'coming-page'));
+    const targetEl = $('#'+({home:'home-page',abs:'abs-page',more:'more-page',bookmark:'bookmark-page',science:'sains-page',artikel:'artikel-page',story:'kisah-page',kisah:'kisah-page',tafsir:'tafsir-page'}[target] || 'coming-page'));
     if (targetEl) targetEl.classList.add('active');
     $$('.bottom-link').forEach(b => b.classList.toggle('active', b.dataset.page === target));
     $$('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.page === target));
@@ -109,6 +109,8 @@
   }
   async function renderVerse() {
     const box=$('#quran-verse-content');
+    const peek=q.fromBookmark; // dikunci di awal: Back saat memuat tidak boleh mengubah Lanjut baca
+    $('#quran-back-list').textContent=peek?'← Kembali':'← Daftar surah';
     box.innerHTML='<p class="muted">Memuat terjemahan…</p>';
     try {
       const data=await loadSurah(q.currentSurah);
@@ -127,7 +129,7 @@
       $('#quran-prev').disabled=q.currentVerse<=1;
       $('#quran-next').disabled=q.currentVerse>=meta.verseCount;
       applyReaderPrefs();
-      if(!q.fromBookmark){
+      if(!peek){
         writeSetting('quranLastRead',{surah:q.currentSurah,verse:q.currentVerse});
         q.lastRead={surah:q.currentSurah,verse:q.currentVerse};
         syncHomeResume();

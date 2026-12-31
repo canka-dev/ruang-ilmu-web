@@ -12,6 +12,8 @@ const CORE = [
   './app.js',
   './quran.js',
   './tafsir.js',
+  './sains.js',
+  './assets/sains/kajian.json',
   './assets/quran/index.json',
   './assets/quran/surah-002.json',
   './assets/quran/surah-003.json',
@@ -90,6 +92,23 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Gambar kajian: nama file mengikuti isinya, jadi aman diambil dari simpanan.
+  // Cache ini tidak ikut terhapus saat versi aplikasi naik.
+  if (url.pathname.includes('/assets/sains/img/')) {
+    event.respondWith(caches.open('ruang-ilmu-sains-media').then(async media => {
+      const saved = await media.match(request);
+      if (saved) return saved;
+      try {
+        const response = await fetch(request);
+        if (response.ok) await media.put(request, response.clone());
+        return response;
+      } catch (_) {
+        return new Response('', { status: 503 });
+      }
+    }));
+    return;
+  }
 
   event.respondWith((async () => {
     try {
