@@ -1,7 +1,7 @@
 // Splash "Malam Lentera" dan intro, meniru IntroScreen.java. Hanya layar HP.
 (() => {
   'use strict';
-  const LINES = ["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ", "Ruang Ilmu", "Perpustakaan Islam untuk memahami, bukan sekadar membaca.", "Gratis · Offline · Tanpa iklan · Tanpa login", "Arti Al-Qur'an, hadits, dan tafsir, ditambah kajian sains, sunnah harian, dan arti bacaan sholat.", "Aplikasi ini bukan untuk murotal atau tilawah, dan bukan pengganti guru atau ulama."];
+  const LINES = ["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ", "Ruang Ilmu", "Perpustakaan Islam untuk memahami, bukan sekadar membaca.", "Gratis · Tanpa iklan · Tanpa login<br>Bisa dibaca offline setelah pernah dibuka", "Arti Al-Qur'an, hadits, dan tafsir, ditambah kajian sains, sunnah harian, dan arti bacaan sholat.", "Aplikasi ini bukan untuk murotal atau tilawah, dan bukan pengganti guru atau ulama."];
   const DELAYS = [300, 1800, 3300, 4800, 6300, 8000], TOTAL = 12000;
   const store = (s, k, v) => { try { return v === undefined ? s().getItem(k) : s().setItem(k, v); } catch (_) { return null; } };
   const local = () => localStorage, session = () => sessionStorage;

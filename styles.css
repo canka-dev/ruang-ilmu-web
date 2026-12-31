@@ -300,3 +300,7 @@ body:has(#more-page.active) .bottom-link[data-page=home]{background:#086d3e;colo
 body:has(#more-page.about.active) .main-content{padding-bottom:24px}
 #about-view article{padding:15px 18px 16px;margin-bottom:10px;line-height:1.55;font-size:.88rem;overflow-wrap:anywhere;user-select:text}
 #about-view h2{margin:0;font-size:.75rem;color:#ffe08a}#about-view p{margin:9px 0 0}#about-view a{color:#6ff0ae}}
+
+.transcript summary{cursor:pointer;list-style:none;font-weight:700;color:#6ff0ae;padding:8px 0;min-height:36px}.transcript summary::-webkit-details-marker{display:none}
+.transcript .t-close,.transcript[open] .t-open{display:none}.transcript[open] .t-close{display:inline}
+.transcript div{white-space:pre-wrap;font-size:.75rem;line-height:1.5}

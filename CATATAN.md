@@ -1,8 +1,14 @@
+# v16
+
+- Baris intro "Offline" diganti "Bisa dibaca offline setelah pernah dibuka" (keputusan pemilik proyek).
+- Nomor versi tidak lagi tampil di halaman Option; tetap ada di About.
+- Halaman privasi khusus web: menunggu persetujuan draf.
+
 # Splash, intro, dan About — v15
 
 - Hanya layar HP. `intro.js` meniru `IntroScreen.java`: splash 2 detik (bisa diketuk), sekali per sesi tab; intro 12 detik untuk yang belum pernah melihat (`localStorage ri-intro-seen`), bisa diulang dari Option.
 - About: teks dari `AboutScreen.java`; kartu Kiblat dan font dibuang. Keterangan sumber ada di `index.html`; perbarui bila data berganti.
-- **Belum ada:** keterangan transkrip terjemahan (disyaratkan QuranEnc, APK membacanya dari database).
+- Keterangan transkrip (v16) disalin persis dari `text_edition.transcript_info`. Perbarui bila versi terjemahan berganti. **Jangan menyalin `content.db` ke repo.**
 
 # Halaman Option layar HP — v14
 

@@ -96,3 +96,8 @@
 - [ ] Lihat intro lagi memutar ulang lalu kembali ke Option.
 - [ ] About tampil lengkap; tautan terbuka; Back kembali ke Option.
 - [ ] Desktop tidak berubah.
+
+# Checklist v16
+- [ ] About: "Baca keterangan transkrip" membuka dan menutup untuk dua terjemahan.
+- [ ] Intro menampilkan kalimat offline yang baru, tidak terpotong.
+- [ ] Option tanpa nomor versi; About menampilkan 1f-v16.
