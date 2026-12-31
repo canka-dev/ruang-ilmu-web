@@ -1,3 +1,11 @@
+# Halaman Option layar HP — v14
+
+- Hanya layar ≤700px; desktop tetap memakai daftar Lainnya.
+- Tombol Backup di Beranda HP membuka pilihan Backup atau Restore. Versi ada di bawah Option.
+- Skin dan gembok: "Segera hadir". Share app memakai menu bagikan bawaan, cadangan "Salin link".
+- **Tertunda:** About, splash, dan intro (menunggu `AboutScreen.java`, `IntroScreen.java`, dan gambarnya). Teks dan gambar tidak boleh dikarang.
+- Daftar "Apa yang baru" ada di `app.js` (`NEWS`); tambahkan satu baris tiap versi.
+
 # Beranda layar HP meniru APK — v13
 
 - Hanya untuk lebar ≤700px (`styles.css`, bagian paling bawah); desktop tidak berubah. `.d-only`/`.m-only` memisahkan teks.

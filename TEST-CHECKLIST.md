@@ -80,3 +80,11 @@
 - [ ] Cari, Lanjutkan Baca, Acak, Backup, Traktir Kopi berfungsi.
 - [ ] Centang SBS lalu kembali ke Beranda: bar bertambah.
 - [ ] Desktop tidak berubah.
+
+# Checklist Option (v14)
+- [ ] Gear membuka Option; "Kembali ke Home" dan Back berfungsi.
+- [ ] Apa yang baru tampil; About, intro, Skin, dan gembok berkata "Segera hadir".
+- [ ] Share app membuka menu bagikan iPhone.
+- [ ] Backup di Beranda memberi pilihan Backup dan Restore; keduanya berfungsi.
+- [ ] Nomor versi 1f-v14 di bawah Option.
+- [ ] Desktop: Lainnya, Backup, dan Restore seperti sebelumnya.

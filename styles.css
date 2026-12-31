@@ -255,3 +255,19 @@ body:has(#home-page.active) .main-content{padding-bottom:8px}
 /* Ikon pengganti khusus HP harus menang atas aturan .feature-icon. */
 @media(min-width:701px){svg.m-only{display:none!important}}
 @media(max-width:700px){svg.d-only{display:none!important}}
+
+/* Halaman Option (layar HP) */
+@media(min-width:701px){#more-page .option-view{display:none}}
+@media(max-width:700px){
+#more-page .d-only{display:none}
+body:has(#more-page.active) .mobile-topbar{display:none}
+body:has(#more-page.active) .bottom-link[data-page=home]{background:#086d3e;color:#fff}
+#more-page .option-view{display:block;padding-top:calc(12px + env(safe-area-inset-top))}
+.option-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.option-head h1{margin:0;font-size:1.9rem}.option-head span{color:#a6d0b5;font-size:.85rem}
+.option-back{border:0;background:none;color:#e1f7e8;font-weight:700;min-height:44px;padding:0;margin:6px 0;cursor:pointer}
+.option-row{display:flex;align-items:center;gap:13px;width:100%;margin:0 0 6px;padding:7px 16px 7px 14px;text-align:left;border:1px solid #4d7d66;border-radius:30px;background:#ffffff12;color:#eafff1;cursor:pointer}
+.option-row i{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:50%;background:#35cf7e26;color:#6ff0ae}
+.option-row svg{width:22px;height:22px}.option-row span{flex:1;min-width:0}.option-row strong,.option-row small{display:block}.option-row small{color:#a6d0b5;font-size:.75rem}
+.option-lock{display:block;margin:4px 0 0 auto;width:44px;height:44px;border:0;background:none;color:#5f8a74;cursor:pointer}.option-lock svg{width:18px;height:18px}
+}
+@media(max-width:700px){body:has(#more-page.active),body:has(#more-page.active) .app-shell{min-height:0}body:has(#more-page.active) .main-content{padding-bottom:8px}}

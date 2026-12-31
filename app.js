@@ -182,7 +182,25 @@
       'Bookmark yang pernah kamu hapus, tetapi ada di file, akan muncul lagi.'
     ]}],[{label:'Batal'},{label:'Restore',primary:true,run:()=>applyRestore(data)}]);
   }
-  $('#backup-button').addEventListener('click',backup);$('#more-backup').addEventListener('click',backup);$('#restore-button').addEventListener('click',askRestoreFile);$('#more-restore').addEventListener('click',askRestoreFile);$('#restore-file').addEventListener('change',e=>{if(e.target.files[0])restore(e.target.files[0]);e.target.value=''})
+  $('#backup-button').addEventListener('click',()=>{
+    // Layar HP: Restore ikut dipilih dari tombol Backup di Beranda.
+    if(!matchMedia('(max-width:700px)').matches){backup();return;}
+    openDialog('Backup & Restore',['Simpan data ke file, atau pulihkan dari file backup.'],[{label:'Batal'},{label:'Restore',run:askRestoreFile},{label:'Backup',primary:true,run:backup}]);
+  });
+  // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
+  const NEWS=['v14 — Halaman Option baru dan tombol bagikan.','v13 — Beranda di HP dibuat seperti aplikasi Android.','v12 — Sehari Bersama Sunnah: checklist, poin, dan backup progres.','v11 — Tombol Traktir Kopi.','v10 — Pencarian dari Beranda.','v8–v9 — Hadits Bukhari dan Muslim.','v7 — Ruang Sains, Kisah Lainnya, dan Renungan.','v6 — Backup dan Restore lebih jelas.'];
+  async function shareApp(){
+    const url=location.origin+location.pathname;
+    if(navigator.share){try{await navigator.share({title:'Ruang Ilmu',url});return;}catch(e){if(e.name==='AbortError')return;}}
+    openDialog('Salin link',[url],[{label:'Tutup'},{label:'Salin link',primary:true,run:()=>{(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link disalin.'),()=>toast('Link tidak dapat disalin.'))}}]);
+  }
+  $$('[data-option]').forEach(b=>b.addEventListener('click',()=>{
+    const act=b.dataset.option;
+    if(act==='news')openDialog('Apa yang baru',[{list:NEWS}],[{label:'Tutup',primary:true}]);
+    else if(act==='share')shareApp();
+    else toast('Segera hadir');
+  }));
+$('#more-backup').addEventListener('click',backup);$('#restore-button').addEventListener('click',askRestoreFile);$('#more-restore').addEventListener('click',askRestoreFile);$('#restore-file').addEventListener('change',e=>{if(e.target.files[0])restore(e.target.files[0]);e.target.value=''})
   window.addEventListener('popstate',e=>{if(e.state?.riPage&&!e.state?.riQuran){if(state.page==='story')pauseKisahTimer();navigate(e.state.riPage,true)}});
   $('#home-search').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())toast('Pencarian akan tersedia setelah fitur konten diaktifkan.')});
   loadVerses();loadPrefs();
