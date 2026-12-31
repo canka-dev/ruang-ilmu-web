@@ -128,3 +128,8 @@
 - [ ] Desktop: Akses Cepat berisi Skin; Alur Belajar tidak ada.
 - [ ] Acak kajian tidak menampilkan Teori Penulis.
 - [ ] HP: Beranda tidak berubah.
+
+# Checklist v18b
+- [ ] Desktop: motif tampil di kartu kajian; Acak bisa diklik.
+- [ ] Gambar tanpa pita gelap dan tidak terpotong.
+- [ ] HP: Beranda tidak berubah.

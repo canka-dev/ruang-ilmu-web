@@ -1,3 +1,7 @@
+# Kartu kajian desktop — v18b
+
+- Motif memakai aturan `.featured:after` yang sama. Gambar mengikuti rasionya, maksimal 280×220 px. Versi `1f-v18b`.
+
 # Koreksi Beranda desktop — v18a
 
 - Kanan: Akses Cepat (dropdown Skin, baru ada Dark Emerald; belum menyimpan apa pun), lalu Backup/Restore/Traktir Kopi. Alur Belajar disembunyikan di desktop.
