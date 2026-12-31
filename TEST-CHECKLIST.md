@@ -143,3 +143,7 @@
 - [ ] Ketuk Ayat Pilihan membuka ayat; Back ke Beranda, ayat sama.
 - [ ] Jelajah Acak online dan offline.
 - [ ] Lanjut baca tidak berubah.
+
+# Checklist v18e
+- [ ] Versi 1f-v18e.
+- [ ] Satu putaran Acak: 29 ayat, tanpa 13:28, ada 16:128.

@@ -1,3 +1,7 @@
+# Daftar Ayat Pilihan — v18e
+
+- 13:28 dikeluarkan, 16:128 ditambahkan (teks dari data terjemahan). Total 29. Versi `1f-v18e`.
+
 # Ayat Pilihan dan Jelajah Acak — v18d
 
 - `home-verses.json`: 29 ayat, teks disalin dari `assets/quran/`.
