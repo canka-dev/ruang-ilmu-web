@@ -123,3 +123,10 @@ Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/
 - Mengetuk penanda yang sama kembali menutup catatan tersebut. Tombol Acak memuat ayat berikutnya dan menutup seluruh catatan yang terbuka.
 - Isi catatan tetap diambil dari field `footnotes` pada JSON surah; tidak ada teks ayat atau catatan sumber yang diedit.
 - Cache service worker dinaikkan ke `ruang-ilmu-web-1e-v15`.
+
+
+## Perbaikan ukuran teks versi — v18a
+
+- Ukuran teks versi pada sidebar desktop dan menu Lainnya di iPhone dinaikkan dari 10px menjadi 11px.
+- Sumber versi tunggal diperbarui menjadi `1e-v18a`; service worker mengambil nilai cache dari sumber versi yang sama.
+- Tidak ada perubahan pada data Al-Qur'an maupun fitur lainnya.

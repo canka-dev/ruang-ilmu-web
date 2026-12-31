@@ -1,5 +1,5 @@
 // Single source of truth for the app version (shared by the page and service worker).
-globalThis.RI_VERSION = '1e-v18';
+globalThis.RI_VERSION = '1e-v18a';
 
 if (typeof document !== 'undefined') {
   document.querySelectorAll('[data-app-version]').forEach((element) => {
