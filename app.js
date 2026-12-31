@@ -122,6 +122,16 @@
     if(!dialog.open)dialog.showModal();
   }
   window.addEventListener('popstate',()=>{if(dialog.open)dialog.close()});
+  // Traktir Kopi: teks dan tautan sama dengan APK. Hanya tautan biasa, tanpa script Saweria.
+  const SUPPORT_TEXT='Ruang Ilmu gratis, tanpa iklan, dan semua fitur serta skin terbuka untuk semua pengguna. Jika bermanfaat, kamu boleh traktir kopi pengembangnya secara sukarela, tanpa imbalan apa pun.';
+  const OFFLINE_TEXT='Perlu koneksi internet untuk membuka Saweria.';
+  function openSupport(){
+    openDialog('Traktir Kopi ☕',[SUPPORT_TEXT,'Kamu akan diarahkan ke browser.',...(navigator.onLine?[]:[OFFLINE_TEXT])],[
+      {label:'Nanti saja'},
+      {label:'Buka Saweria',primary:true,run:()=>{if(!navigator.onLine){toast(OFFLINE_TEXT);return;}window.open('https://saweria.co/canka','_blank','noopener,noreferrer');}}
+    ]);
+  }
+  $$('[data-kopi]').forEach(b=>b.addEventListener('click',openSupport));
   function backupFileName(d){const p=n=>String(n).padStart(2,'0');return `RuangIlmu-Backup-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`}
   async function backup(){try{const [settings,bookmarks,kisahRead]=await Promise.all([getSettings(),listBookmarks(),listKisahRead()]);const now=new Date();const payload={app:'Ruang Ilmu Web',formatVersion:1,createdAt:now.toISOString(),settings,bookmarks,kisahRead};const name=backupFileName(now);const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
     openDialog('File backup dibuat',['Nama file:',{file:name},'Biasanya ada di aplikasi File > Unduhan (iPhone) atau folder Downloads (PC).','Cek di sana untuk memastikan filenya sudah tersimpan.'],[{label:'Mengerti',primary:true}]);

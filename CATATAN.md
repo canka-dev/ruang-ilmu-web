@@ -1,3 +1,9 @@
+# Traktir Kopi — v11
+
+- Tautan `https://saweria.co/canka` dan teks popup disalin persis dari APK (`MainActivity.java`, `openSupportLink`).
+- Tombol: kartu bawah sidebar Beranda (desktop), dasar Beranda (iPhone), dan menu Lainnya. Popup hanya muncul saat diketuk.
+- Hanya tautan yang dibuka di tab baru; tanpa script, gambar, atau tracking dari Saweria. Saat offline muncul keterangan perlu internet.
+
 # Pencarian Beranda — v10
 
 - `search.js`: Al-Qur'an (terjemahan Indonesia tanpa catatan kaki, nama surah, `2:152`), Tafsir, Hadits (aturan sama dengan halaman Hadits, ID+EN), Sains, Ruang Cerita. Minimal 3 huruf, semua kata harus ada, dijalankan lewat tombol Cari.

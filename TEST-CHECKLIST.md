@@ -51,3 +51,12 @@
 - [ ] Mode pesawat setelah unduhan selesai: hasil lengkap.
 - [ ] Mode pesawat sebelum unduhan selesai: ada keterangan hasil belum lengkap.
 - [ ] iPhone: cari kata umum (`nabi`) dengan semua jenis; aplikasi tidak memuat ulang sendiri.
+
+# Checklist Traktir Kopi (v11)
+- [ ] Versi menampilkan 1f-v11.
+- [ ] Popup tidak muncul sendiri saat aplikasi dibuka.
+- [ ] Tombol ada di Beranda desktop, dasar Beranda iPhone, dan menu Lainnya.
+- [ ] Popup menampilkan teks yang sama dengan APK; "Nanti saja" menutupnya.
+- [ ] "Buka Saweria" membuka saweria.co/canka di tab atau browser baru (cek juga aplikasi dari Layar Utama iPhone).
+- [ ] Mode pesawat: muncul keterangan perlu internet dan tidak ada tab baru.
+- [ ] Backup dan Restore tetap berfungsi.
