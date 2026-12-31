@@ -36,7 +36,7 @@
       <nav class="side-nav">
         <button class="nav-link active" data-page="home"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-home"></use></svg>Home</button>
         <button class="nav-link" data-page="quran"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg>Al-Qur'an</button>
-        <button class="nav-link" data-page="hadith"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg>Hadits <em>Segera hadir</em></button>
+        <button class="nav-link" data-page="hadith"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg>Hadits</button>
         <button class="nav-link" data-page="tafsir"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg>Tafsir</button>
         <button class="nav-link" data-page="story"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg>Ruang Cerita</button>
         <button class="nav-link" data-page="science"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg>Sains</button>
@@ -75,7 +75,7 @@
             </button>
             <div class="feature-grid">
               <button class="feature-card" type="button" data-page="quran"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg><span><strong>Al-Qur'an</strong><small>114 surah · ID & EN</small></span><span class="chevron">›</span></button>
-              <button class="feature-card unavailable" type="button" disabled aria-label="Hadits, segera hadir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg><span><strong>Hadits</strong><small>Segera hadir</small></span></button>
+              <button class="feature-card" type="button" data-page="hadith"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg><span><strong>Hadits</strong><small>Bukhari &amp; Muslim</small></span><span class="chevron">›</span></button>
               <button class="feature-card" type="button" data-page="tafsir"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg><span><strong>Tafsir</strong><small>Tafsir As-Sa'di</small></span><span class="chevron">›</span></button>
               <button class="feature-card" type="button" data-page="story"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg><span><strong>Ruang Cerita</strong><small>Kisah Nabi</small></span><span class="chevron">›</span></button>
               <button class="feature-card" type="button" data-page="science"><svg class="feature-icon ui-icon" aria-hidden="true" focusable="false"><use href="#ri-flask"></use></svg><span><strong>Sains</strong><small>Kajian Al-Qur'an &amp; sains</small></span><span class="chevron">›</span></button>
@@ -171,6 +171,23 @@
         <button id="artikel-bookmark" class="quran-bookmark-toggle" type="button">☆ Simpan ke Bookmark</button>
         <article id="artikel-content" class="tafsir-content sains-content card"></article>
       </section>
+      <section id="hadits-page" class="page">
+        <div class="page-heading"><div><p class="eyebrow">HADITS</p><h1>Hadits</h1><p class="muted">Sahih al-Bukhari &amp; Sahih Muslim.</p></div></div>
+        <div class="quran-align-controls"><button type="button" data-koleksi="bukhari" class="active">Bukhari</button><button type="button" data-koleksi="muslim">Muslim</button></div>
+        <p class="muted hadits-info">Penomoran hadis bisa berbeda antar sumber atau cetakan. Jika nomor tanpa akhiran belum ditemukan, coba versi a, b, c, atau d; contoh: 1157a, 1157b.</p>
+        <form id="hadits-form" class="hadits-form"><input id="hadits-search" type="search" placeholder="Cari nomor atau kata kunci (coba a/b/c/d)…" autocomplete="off" enterkeyhint="search" aria-label="Cari hadis"><button class="primary-button" type="submit">Cari</button></form>
+        <select id="hadits-book" class="hadits-book" aria-label="Kitab"></select>
+        <div id="hadits-progress" class="hadits-progress" hidden><span id="hadits-progress-text" role="status"></span><button id="hadits-cancel" type="button" class="quran-back">Batal</button></div>
+        <p id="hadits-status" class="muted" aria-live="polite">Memuat…</p>
+        <div id="hadits-list" class="sains-list"></div>
+        <button id="hadits-more" type="button" class="primary-button" hidden>Muat 30 hadis berikutnya</button>
+      </section>
+      <section id="hadis-page" class="page">
+        <div class="tafsir-reader-toolbar"><button id="hadis-back" class="reader-back" type="button">‹ Kembali</button><div class="tafsir-font-controls"><button id="hadis-justify" type="button">Justify</button><button id="hadis-down" type="button" aria-label="Perkecil teks">A−</button><button id="hadis-up" type="button" aria-label="Perbesar teks">A+</button></div></div>
+        <div class="tafsir-reader-title"><h2 id="hadis-title"></h2><p id="hadis-meta" class="muted"></p></div>
+        <div id="hadis-content" class="sains-list"></div>
+        <div class="hadits-nav"><button id="hadis-prev" type="button" class="quran-back">‹ Sebelumnya</button><button id="hadis-copy" type="button" class="quran-back">Salin</button><button id="hadis-next" type="button" class="quran-back">Berikutnya ›</button></div>
+      </section>
       <section id="coming-page" class="page" hidden><div class="coming-card card"><span class="coming-icon"><svg aria-hidden="true" focusable="false"><use href="#ri-spark"></use></svg></span><p class="eyebrow">RUANG ILMU</p><h1 id="coming-title">Segera hadir</h1><p>Bagian ini sedang disiapkan untuk versi web Ruang Ilmu.</p><button class="primary-button" data-page="home">Kembali ke Beranda</button></div></section>
       <section id="more-page" class="page"><div class="page-heading"><div><p class="eyebrow">MENU</p><h1>Lainnya</h1><p class="muted">Fitur dan informasi Ruang Ilmu.</p></div></div><div class="more-list card"><button data-page="tafsir">☷ <span>Tafsir</span><small>As-Sa'di</small></button><button data-page="story"><svg class="nav-icon" aria-hidden="true"><use href="#ri-spark"></use></svg> <span>Ruang Cerita</span><small>Kisah Nabi</small></button><button data-page="science"><svg class="nav-icon" aria-hidden="true"><use href="#ri-flask"></use></svg> <span>Sains</span><small>Kajian</small></button><button data-page="bookmark"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#ri-bookmark"></use></svg> <span>Bookmark</span></button><button data-page="sbs">✧ <span>Sehari Bersama Sunnah</span><small>Segera hadir</small></button><button id="more-backup">⇧ <span>Backup data lokal</span></button><button id="more-restore">↧ <span>Restore data lokal</span></button></div><p class="more-version" data-app-version></p></section>
     </main>
@@ -178,7 +195,7 @@
   <nav class="bottom-nav" aria-label="Navigasi bawah">
     <button class="bottom-link active" data-page="home"><span><svg aria-hidden="true" focusable="false"><use href="#ri-home"></use></svg></span><small>Home</small></button>
     <button class="bottom-link" data-page="quran"><span><svg aria-hidden="true" focusable="false"><use href="#ri-quran"></use></svg></span><small>Al-Qur'an</small></button>
-    <button class="bottom-link unavailable" type="button" disabled aria-label="Hadits, segera hadir" title="Segera hadir"><span><svg aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg></span><small>Hadits</small></button>
+    <button class="bottom-link" data-page="hadith"><span><svg aria-hidden="true" focusable="false"><use href="#ri-hadith"></use></svg></span><small>Hadits</small></button>
     <button class="bottom-link" data-page="abs"><span><svg aria-hidden="true" focusable="false"><use href="#ri-moon"></use></svg></span><small>ABS</small></button>
     <button class="bottom-link" data-page="more"><span><svg aria-hidden="true" focusable="false"><use href="#ri-more"></use></svg></span><small>Lainnya</small></button>
   </nav>
@@ -188,6 +205,7 @@
   <script src="./app.js" defer></script>
   <script src="./quran.js" defer></script>
   <script src="./tafsir.js" defer></script>
+  <script src="./hadits.js" defer></script>
   <script src="./sains.js" defer></script>
 </body>
 </html>

@@ -1,3 +1,14 @@
+# Hadits tahap 1 (hanya baca) — v8
+
+- Koleksi: Sahih al-Bukhari (7.589) dan Sahih Muslim (7.563), Indonesia dan English, tanpa teks Arab. Sumber: `fawazahmed0/hadith-api@1`. Penerjemah: Muhsin Khan (Bukhari English), Abdul Hamid Siddiqui (Muslim English); Indonesia tidak disebutkan di metadata.
+- **Keputusan pemilik proyek:** Bukhari dan Muslim beserta terjemahannya ditayangkan (diputuskan sejak build APK).
+- Data: `tools/convert_hadits.py content.db` membuat `assets/hadits/` (index + satu file per kitab). Hanya tabel hadits yang diekspor. **Jangan menyalin `content.db` ke repo.**
+- Teks kosong atau terpotong di sumber ditampilkan apa adanya dengan penanda; tidak ditambal.
+- Pencarian kata kunci memuat seluruh koleksi (atau kitab terpilih) hanya saat mencari, dengan progres dan Batal. Data yang pernah dimuat disimpan di cache `ruang-ilmu-hadits`.
+- Nomor ditampilkan seperti APK (279.04 = 279d); referensi kajian dicocokkan lewat `arabic_number`. Hadits pembukaan Muslim tanpa `arabic_number` memakai nomor internal, seperti APK.
+- v9: nama kitab dari `HadithBooks.java` (`tools/hadith_books.json`); urutan (`hadith_id`) dan aturan pencarian mengikuti `ContentDatabase.java`. Pencarian jalan lewat tombol Cari, bukan saat mengetik.
+- Belum ada: Bookmark hadits (tahap 2), Share as Image. Versi `1f-v9`.
+
 # Sains, Kisah Lainnya, Renungan (hanya baca) — v7
 
 - Sumber: `ruang_ilmu_science_seed.zip` dari APK, diubah oleh `tools/convert_sains.py` (Windows: `tools/konversi-sains.bat`) menjadi `assets/sains/kajian.json` dan `assets/sains/img/`.
@@ -157,9 +168,9 @@ Dokumen ini mencatat keadaan implementasi web sampai pembaruan identitas visual/
 
 ## Belum dikerjakan
 
-- **Hadits** — belum diimplementasikan.
+- **Bookmark Hadits** — tahap 2.
 - **Bookmark Tafsir** — belum diimplementasikan (pembaca Tafsir sudah tersedia).
-- **Decipher Quran** — sengaja tidak disalin ke web. Teks hadits pada referensi kajian juga belum tersedia.
+- **Decipher Quran** — sengaja tidak disalin ke web.
 - **SBS (Sehari Bersama Sunnah)** — belum diimplementasikan.
 - **Pencarian global** — kolom pencarian Beranda belum berfungsi; pencarian lintas Al-Qur'an, Hadits, Tafsir, dan kisah belum tersedia.
 
