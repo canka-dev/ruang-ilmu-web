@@ -1,3 +1,7 @@
+# Pencarian Ruang Cerita — v28h
+
+- Kisah nabi dicari dari judul dan isi berkas saja; `sumber` dan `id` tidak ikut.
+
 # Pencarian Ruang Sains — v28g
 
 - Kotak di Ruang Sains mencari judul dan isi Indonesia (`title` + `body`), aturannya sama dengan Ruang Cerita (frasa utuh).
