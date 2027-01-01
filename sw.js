@@ -27,6 +27,7 @@ const CORE = [
   './assets/hadits/index.json',
   './assets/sains/kajian.json',
   './assets/quran/index.json',
+  './assets/tafsir/groups.json',
   './assets/quran/surah-002.json',
   './assets/quran/surah-003.json',
   './assets/quran/surah-004.json',

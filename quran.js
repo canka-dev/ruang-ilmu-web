@@ -117,11 +117,41 @@
       ? `<div class="quran-footnotes">Catatan penerjemah:\n${esc(translation.footnotes)}</div>` : '';
     return `<article class="quran-verse-panel"><h3>${esc(edition.title)}</h3><div class="quran-translation-text">${esc(translation.text)}</div>${foot}</article>`;
   }
+  // Tombol Tafsir dan kajian sains untuk ayat yang tampil. Dimuat terpisah agar terjemahan tidak menunggu.
+  let groupIndex=null, links={ref:'',range:null,studies:[]};
+  async function loadGroups(){
+    if(!groupIndex){const r=await fetch('./assets/tafsir/groups.json');if(!r.ok)throw new Error('Indeks tafsir belum dapat dimuat.');groupIndex=await r.json();}
+    return groupIndex;
+  }
+  function updateLinks(){
+    const surah=q.currentSurah, verse=q.currentVerse, ref=surah+':'+verse, tafsir=$('#quran-tafsir-link'), sains=$('#quran-sains-link');
+    const current=links={ref,range:null,studies:[]};
+    tafsir.hidden=true; sains.hidden=true;
+    loadGroups().then(index=>{
+      const range=(index[surah]||[]).find(([a,b])=>verse>=a&&verse<=b);
+      if(links!==current||!range)return;
+      current.range=range;tafsir.textContent=`Tafsir ${range[0]===range[1]?range[0]:range[0]+'–'+range[1]} ›`;tafsir.hidden=false;
+    }).catch(console.error);
+    // Saat muat ulang di alamat ayat, sains.js (defer) bisa belum jalan.
+    const ready=window.RISains?Promise.resolve():new Promise(done=>document.addEventListener('DOMContentLoaded',done,{once:true}));
+    ready.then(()=>window.RISains.byVerse(surah,verse)).then(studies=>{
+      if(links!==current||!studies.length)return;
+      current.studies=studies;sains.textContent=`Ada kajian sains (${studies.length}) ›`;sains.hidden=false;
+    }).catch(console.error);
+  }
+  // Pastikan Back kembali ke ayat ini dengan mode baca yang sama.
+  function keepVerse(){history.replaceState({...history.state,riQuran:'detail',number:q.currentSurah,verse:q.currentVerse,fromBookmark:q.fromBookmark},'',`#quran/${q.currentSurah}/${q.currentVerse}`);}
+  $('#quran-tafsir-link').addEventListener('click',()=>{keepVerse();window.RITafsir.open(q.currentSurah,q.currentVerse,'ayat');});
+  $('#quran-sains-link').addEventListener('click',()=>{
+    const open=study=>{keepVerse();window.RISains.open(study.id);};
+    if(links.studies.length===1)open(links.studies[0]);else window.RIChoose('Kajian sains',links.studies,open);
+  });
   async function renderVerse() {
     const box=$('#quran-verse-content');
     const peek=q.fromBookmark; // dikunci di awal: Back saat memuat tidak boleh mengubah Lanjut baca
     $('#quran-back-list').textContent=peek?'← Kembali':'← Daftar surah';
     box.innerHTML='<p class="muted">Memuat terjemahan…</p>';
+    updateLinks();
     try {
       const data=await loadSurah(q.currentSurah);
       const meta=data.surah;

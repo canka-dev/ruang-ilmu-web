@@ -261,6 +261,7 @@ window.RIModal=(()=>{
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['fp','v27 — Tombol Tafsir dan kajian sains di halaman ayat; susunan kontrol baca dirapikan.'],
     ['p','v26b — Back pada popup hanya menutup popup dan tetap di halaman yang sama.'],
     ['p','v26a — Tombol Tutup di Apa yang baru dipindah ke atas dan selalu terlihat.'],
     ['p','v26 — Halaman Option di desktop dirapikan: kartu dua kolom dengan ikon tiap menu.'],
@@ -307,6 +308,13 @@ window.RIModal=(()=>{
     $('[data-about-version]').textContent=version;window.scrollTo(0,0);
   }
   $('#about-back').addEventListener('click',()=>history.back());
+  // Daftar pilihan dalam popup; pilihan dijalankan sesudah popup tertutup.
+  window.RIChoose=(title,items,pick)=>{
+    openDialog(title,[],[{label:'Batal'}]);
+    const dialog=$('#ri-dialog'),list=document.createElement('div');list.className='ri-choices';
+    items.forEach(item=>{const b=document.createElement('button');b.type='button';b.className='ri-dialog-secondary';b.textContent=item.title;b.addEventListener('click',()=>window.RIModal.closeThen(dialog,()=>pick(item)));list.append(b);});
+    dialog.querySelector('.ri-dialog-actions').before(list);
+  };
   window.addEventListener('popstate',e=>showAbout(!!e.state?.riAbout));
   document.addEventListener('click',e=>{if(e.target.closest('[data-page]'))showAbout(false)});
   // Kembali dari halaman privasi: buka About lagi, dengan Option sebagai halaman sebelumnya.

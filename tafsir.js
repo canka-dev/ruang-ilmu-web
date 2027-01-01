@@ -89,7 +89,7 @@
     $('#tafsir-list-view').hidden=true; $('#tafsir-reader-view').hidden=false;
   }
   async function openSurah(number, {pushHistory=true, ayah=0}={}){
-    $('#tafsir-back').textContent=history.state?.riFrom==='search'?'‹ Hasil pencarian':'‹ Daftar surah';
+    $('#tafsir-back').textContent=({search:'‹ Hasil pencarian',ayat:'‹ Kembali ke ayat'})[history.state?.riFrom]||'‹ Daftar surah';
     const surah=state.index?.find(s=>s.number===number); if(!surah) return;
     const requestId=++state.requestId;
     state.active=true;
@@ -133,9 +133,9 @@
     if(history.state?.riTafsir==='reader'){history.back();return;}
     leave(); showList();
   }
-  window.RITafsir={open:async(number,ayah)=>{
+  window.RITafsir={open:async(number,ayah,from='search')=>{
     try{await loadIndex();}catch(error){console.error(error);return;}
-    history.pushState({riPage:'tafsir',riTafsir:'reader',riSurah:number,riAyah:ayah,riFrom:'search'},'',`#tafsir/${number}`);
+    history.pushState({riPage:'tafsir',riTafsir:'reader',riSurah:number,riAyah:ayah,riFrom:from},'',`#tafsir/${number}`);
     window.RINavigate('tafsir');
     openSurah(number,{pushHistory:false,ayah});
   }};

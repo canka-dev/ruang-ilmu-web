@@ -627,3 +627,8 @@ input:placeholder-shown+.ri-clear{display:none}
 .ri-dialog.ri-dialog-news[open]{display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - 48px);max-height:calc(100dvh - max(48px,2 * env(safe-area-inset-top,0px) + 24px,2 * env(safe-area-inset-bottom,0px) + 24px))}
 .ri-dialog-head{display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:var(--bd-x8)}.ri-dialog-head h2{margin:0}.ri-dialog-head .ri-dialog-actions{flex:none;margin:0}.ri-dialog-head button{min-width:72px;min-height:44px}
 .ri-dialog-news .ri-news{flex:1;min-height:0;margin:0;overflow-y:auto;overscroll-behavior:contain}
+
+/* v27: halaman baca ayat. */
+.quran-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;min-height:62px;margin-bottom:6px}.quran-links button{min-height:44px;padding:8px 12px;font-size:13px}.quran-links #quran-sains-link{margin-left:auto}.quran-links button[hidden]{display:none}
+.quran-reader-toolbar>.quran-back{min-height:44px}#quran-page:has(#quran-reader-view:not([hidden])) .quran-heading .muted{display:none}
+.ri-choices{display:grid;gap:8px;margin-top:8px}.ri-choices button{min-height:44px;padding:10px 12px;text-align:left}

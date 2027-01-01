@@ -230,6 +230,11 @@
   showPick();
 
   window.RISains = {
+    // Kajian sains yang mereferensikan satu ayat.
+    byVerse: async (surah, verse) => {
+      if (!state.data) await load();
+      return state.data.sains.filter(a => a.verses.some(([s, from, to = from]) => s === surah && verse >= from && verse <= to)).map(a => ({ id: a.id, title: a.title }));
+    },
     open,
     title: id => find(id)?.title,
     async list() { await showList(renderSains, $('#sains-list')); },

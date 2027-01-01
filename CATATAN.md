@@ -1,3 +1,9 @@
+# Halaman baca ayat — v27
+
+- `assets/tafsir/groups.json` berisi rentang kelompok tafsir tiap surah (dibuat dari `assets/tafsir/*.json`). **Buat ulang bila data tafsir berganti.**
+- Tombol kajian memakai `RISains.byVerse` (hanya kelompok Sains).
+- Sebelum pindah, entri ayat disimpan di riwayat, sehingga Back kembali ke ayat dengan mode baca yang sama.
+
 # Back pada popup — v26b
 
 - `window.RIModal` (awal `app.js`) mengatur `#ri-dialog` dan `#quran-jump`. Popup `<dialog>` baru wajib memanggil `RIModal.opened(dialog)` sesudah `showModal()`.
