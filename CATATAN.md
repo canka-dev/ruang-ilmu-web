@@ -1,3 +1,9 @@
+# Cari surah:ayat — v22a
+
+- Kotak pencarian Al-Qur'an menerima `2:255` / `2 : 255`; Enter atau ketuk hasil membuka ayat. Lanjut baca diperbarui, sama seperti "Pilih ayat" saat membaca dari daftar surah.
+- Kotak pencarian kisah: tombol × bawaan browser disembunyikan.
+- Arti Bacaan Sholat tidak diubah.
+
 # Kontrol baca dan folder Ruang Cerita — v22
 
 - `reader.js`: satu komponen (perataan, A-, A+) di `[data-reader-tools]`; nilai `readSize`/`readAlign` (bawaan 17, kiri) berlaku di Al-Qur'an, Hadits, Tafsir, Kisah, dan kajian/tulisan Sains; ikut Backup. Pilihan lama `quranFontSize`/`quranAlign` dipakai bila belum ada. **Halaman baca baru wajib memakai komponen ini.**

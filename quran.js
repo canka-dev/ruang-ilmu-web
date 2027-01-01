@@ -82,8 +82,27 @@
     renderList();
     requestAnimationFrame(()=>{ $('#quran-surah-list').scrollTop=0; window.scrollTo(0,q.listScroll); });
   }
+  // "2:282" atau "2 : 282"; selain itu null (pencarian nama/arti biasa).
+  function parseRef(text) {
+    const m=String(text).match(/^\s*(\d+)\s*:\s*(\d+)\s*$/);
+    if(!m||!q.index)return null;
+    const number=Number(m[1]), verse=Number(m[2]);
+    const meta=q.index.find(s=>s.number===number);
+    if(!meta)return {error:`Surah ${number} tidak ada. Nomor surah 1–${q.index.length}.`};
+    if(verse<1||verse>meta.verseCount)return {error:`${meta.name} ayat ${verse} tidak ada. Surah ini berisi ayat 1–${meta.verseCount}.`};
+    return {number,verse,meta};
+  }
+  // Sama seperti "Pilih ayat" saat membaca dari daftar surah: Lanjut baca ikut diperbarui.
+  function openRef(ref) { $('#quran-search').blur(); showDetail(ref.number,ref.verse,true); }
   function renderList() {
     if (!q.index) return;
+    const ref=parseRef(q.query);
+    if(ref){
+      $('#quran-count').textContent=ref.error?'Tidak ditemukan':'1 hasil';
+      $('#quran-resume').hidden=!q.lastRead;
+      $('#quran-surah-list').innerHTML=ref.error?`<p class="muted" role="status">${esc(ref.error)}</p>`:`<button class="quran-surah-item" type="button" data-quran-ref><span class="quran-surah-number">${ref.number}</span><span class="quran-surah-info"><strong>Buka ${esc(ref.meta.name)} ayat ${ref.verse}</strong></span><span class="quran-chevron" aria-hidden="true">›</span></button>`;
+      return;
+    }
     const term=q.query.trim().toLocaleLowerCase('id');
     const items=q.index.filter(s=>!term || (s.number+' '+s.name+' '+s.meaningId+' '+s.meaningEn).toLocaleLowerCase('id').includes(term));
     $('#quran-count').textContent=items.length+' dari 114 surah';
@@ -236,10 +255,12 @@
       if(ref) (async()=>{const list=await loadIndex();const meta=list.find(s=>s.name.toLowerCase()===ref[1].trim().toLowerCase());if(meta)peekVerse(meta.number,Number(ref[2]),'home');})();
       return;
     }
+    if(e.target.closest('[data-quran-ref]')){const ref=parseRef(q.query);if(ref&&!ref.error)openRef(ref);return;}
     const surah=e.target.closest('[data-quran-surah]');
     if(surah){showDetail(Number(surah.dataset.quranSurah),1,true);return;}
   },true);
   $('#quran-search').addEventListener('input',e=>{q.query=e.target.value;$('#quran-search-clear').hidden=!q.query;renderList();});
+  $('#quran-search').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const ref=parseRef(q.query);if(ref&&!ref.error){e.preventDefault();openRef(ref);}});
   $('#quran-search-clear').addEventListener('click',()=>{q.query='';$('#quran-search').value='';$('#quran-search-clear').hidden=true;renderList();$('#quran-search').focus();});
   $('#quran-resume').addEventListener('click',()=>{if(q.lastRead)showDetail(q.lastRead.surah,q.lastRead.verse,true);});
   $('#home-quran-resume').addEventListener('click',()=>{if(q.lastRead)showDetail(q.lastRead.surah,q.lastRead.verse,true);});

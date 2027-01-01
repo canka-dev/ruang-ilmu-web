@@ -147,3 +147,10 @@
 # Checklist v18e
 - [ ] Versi 1f-v18e.
 - [ ] Satu putaran Acak: 29 ayat, tanpa 13:28, ada 16:128.
+
+# Checklist v22a
+- [ ] Versi 1f-v22a.
+- [ ] 2:282 dan 2 : 282 membuka Al-Baqarah 282 (Enter dan ketuk).
+- [ ] 115:1 dan 2:300 menampilkan pesan.
+- [ ] Pencarian nama/arti tetap.
+- [ ] Pencarian kisah hanya satu ×.
