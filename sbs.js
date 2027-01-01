@@ -160,6 +160,8 @@
   const isDate = k => /^\d{8}$/.test(k);
   const isLevel = l => l === 0 || l === 1 || l === 2;
   const first = (a, b) => [a, b].filter(Boolean).sort()[0] || '';
+  // Level di Beranda: hari yang sudah dicentang memakai level terkuncinya, bukan level yang sedang dilihat.
+  const shownLevel = () => { const record = S.days[key(today())]; return record?.c.length ? record.l : S.level; };
   // Panel Akses Cepat (desktop). Hanya membaca data tersimpan.
   function homePanel() {
     const panel = $('#home-sbs'), started = !!S.gender && S.intro;
@@ -167,8 +169,7 @@
     $('#home-sbs-today').hidden = !started;
     panel.hidden = false;
     if (!started) return;
-    // Hari yang sudah dicentang memakai level terkuncinya, bukan level yang sedang dilihat.
-    const day = today(), record = S.days[key(day)], level = record?.c.length ? record.l : S.level;
+    const day = today(), level = shownLevel();
     const { tasks, count, percent } = progress(day, level);
     $('#home-sbs-progress').value = percent;
     $('#home-sbs-count').textContent = `${count} / ${tasks.length} • ${percent}%`;
@@ -186,7 +187,7 @@
       const saved = { ...blank(), ...await window.RIStore.read('sbs') };
       S = saved;
       const day = today(), done = new Set(S.days[key(day)]?.c), weekly = Object.values(data.weekly);
-      const list = tasksFor(S.level, day).filter(t => S.gender || !weekly.includes(t.id));
+      const list = tasksFor(shownLevel(), day).filter(t => S.gender || !weekly.includes(t.id));
       bar.innerHTML = list.map(t => done.has(t.id) ? '<i class="on"></i>' : '<i></i>').join('');
       homePanel();
     } catch (e) { console.error(e); bar.innerHTML = ''; }

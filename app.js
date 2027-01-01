@@ -237,6 +237,7 @@
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['p','v23g — Panel SBS diperjelas; bar SBS di Beranda HP mengikuti level terkunci.'],
     ['p','v23f — Panel SBS dan tombol Share app dirapikan; Back dari Beranda diperbaiki.'],
     ['f','v23e — Progress SBS dan Share app di Akses Cepat (desktop).'],
     ['f','v23d — Penanda sudah dibaca untuk Kisah Lainnya dan Renungan.'],

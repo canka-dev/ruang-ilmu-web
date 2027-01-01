@@ -602,3 +602,5 @@ input:placeholder-shown+.ri-clear{display:none}
 /* Akses Cepat: Progress SBS dan Share app (desktop; kartunya disembunyikan di HP) */
 .quick-card .quick-button{display:block;width:100%;min-height:44px;margin-top:10px;padding:10px 12px;border:var(--bd-x21);border-radius:var(--r-12);background:var(--bg-082b20);color:var(--tx-effff3);font:inherit;font-weight:700;text-align:center}.quick-card .quick-button[hidden]{display:none}
 .quick-card .quick-button span{color:inherit}.quick-card .quick-sbs{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.quick-card .quick-sbs[hidden],#home-sbs-start[hidden]{display:none}.quick-sbs progress{width:100%;margin:0;accent-color:var(--ac-35cf7e)}.quick-card .quick-sbs>span{display:flex;justify-content:center;gap:10px}
+.quick-card .skin-label{font-weight:800}
+.quick-card .quick-sbs{gap:12px;min-height:112px;align-content:center}.quick-sbs progress{height:14px}.quick-sbs-title{display:block;padding:8px 10px;border-radius:var(--r-12);background:var(--bg-087b45);color:var(--tx-effff3);text-align:center}

@@ -1,3 +1,8 @@
+# Panel SBS dan bar HP — v23g
+
+- Bar SBS Beranda HP dan panel desktop memakai `shownLevel()` di `sbs.js` (level terkunci bila hari ini sudah ada centang).
+- Judul "SBS hari ini" berlatar warna (hijau; kuning di Neo), panel lebih tinggi, label "Skin" ditebalkan.
+
 # Akses Cepat dan Back — v23f
 
 - Panel SBS: bila hari ini sudah ada centang, memakai level terkunci; bila belum, level yang dipilih. Halaman SBS, aturan kunci, dan poin tidak berubah.
