@@ -1,8 +1,13 @@
+# Lompat ke ayat — v23a
+
+- Lembar bawah (`#quran-jump`) dengan teks dan validasi mengikuti `QuranScreen.java`; ayat kosong = 1.
+- **Keputusan pemilik:** memakai mode intip, Lanjut baca tidak berubah (berbeda dari APK).
+
 # Halaman Al-Qur'an — v23
 
 - Jelajah Acak dihapus seluruhnya (Acak di Beranda tetap). Tombol Lanjut baca di halaman Al-Qur'an dihapus; kartu di Beranda dan `quranLastRead` tetap.
 - Filter Semua/Makkiyah/Madaniyah bekerja bersama pencarian; disimpan di memori sesi (`q.filter`). Hasil `surah:ayat` tidak terkena filter.
-- **Belum dikerjakan, menunggu keputusan pemilik:** "Lompat ke ayat". Di APK lompatan ikut mengubah Lanjut baca.
+- "Lompat ke ayat": lihat v23a.
 
 # Tombol ×, label "Apa yang baru", intip dari pencarian — v22b
 

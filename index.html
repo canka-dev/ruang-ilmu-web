@@ -100,11 +100,24 @@
         </div>
       </section>
 
+      <dialog id="quran-jump" class="ri-sheet" aria-labelledby="quran-jump-title">
+        <form id="quran-jump-form" novalidate>
+          <div class="ri-sheet-handle" aria-hidden="true"></div>
+          <h2 id="quran-jump-title">Lompat ke ayat</h2>
+          <div class="ri-sheet-fields">
+            <label>Nomor surat<input id="jump-surah" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="1–114"><small id="jump-surah-info" aria-live="polite"></small></label>
+            <label>Nomor ayat<input id="jump-verse" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" placeholder="Opsional"><small id="jump-verse-info" aria-live="polite"></small></label>
+          </div>
+          <p id="jump-error" role="alert"></p>
+          <button class="primary-button" type="submit">Buka</button>
+        </form>
+      </dialog>
+
       <section id="quran-page" class="page">
         <div class="page-heading quran-heading"><div><p class="eyebrow">AL-QUR'AN</p><h1>Al-Qur'an</h1><p class="muted">Terjemahan Indonesia dan Inggris.</p></div></div>
         <div id="quran-list-view">
           <div class="quran-search-wrap"><input id="quran-search" type="search" placeholder="Cari surah, atau ketik 2:255" autocomplete="off" enterkeyhint="go" aria-label="Cari surah, atau ketik surah:ayat"><button class="ri-clear" type="button" aria-label="Hapus pencarian">×</button></div>
-          <div class="quran-filter" role="group" aria-label="Filter tempat turun"><button type="button" data-quran-filter="Semua" aria-pressed="true">Semua</button><button type="button" data-quran-filter="Makkiyah" aria-pressed="false">Makkiyah</button><button type="button" data-quran-filter="Madaniyah" aria-pressed="false">Madaniyah</button></div>
+          <div class="quran-filter" role="group" aria-label="Filter tempat turun"><button type="button" data-quran-filter="Semua" aria-pressed="true">Semua</button><button type="button" data-quran-filter="Makkiyah" aria-pressed="false">Makkiyah</button><button type="button" data-quran-filter="Madaniyah" aria-pressed="false">Madaniyah</button><button type="button" id="quran-jump-open" aria-haspopup="dialog">↳ Lompat ke ayat</button></div>
           <div class="quran-list-actions"><span id="quran-count" class="muted">114 surah</span></div>
           <div id="quran-surah-list" class="quran-surah-list"><p class="muted">Memuat daftar surah…</p></div>
         </div>

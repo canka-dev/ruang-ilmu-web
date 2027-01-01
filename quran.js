@@ -225,6 +225,38 @@
     if(surah){showDetail(Number(surah.dataset.quranSurah),1,true);return;}
   },true);
   $$('[data-quran-filter]').forEach(b=>b.addEventListener('click',()=>{q.filter=b.dataset.quranFilter;$$('[data-quran-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderList();}));
+  // Lompat ke ayat: perilaku dan teks mengikuti QuranScreen.java, tetapi mode intip (Lanjut baca tetap).
+  const jump=$('#quran-jump'), jumpSurah=$('#jump-surah'), jumpVerse=$('#jump-verse');
+  const jumpMeta=()=>/^\d+$/.test(jumpSurah.value.trim())?q.index?.find(s=>s.number===Number(jumpSurah.value)):null;
+  function jumpInfo(){
+    const meta=jumpMeta();
+    $('#jump-surah-info').textContent=meta?`${meta.name} • ${meta.verseCount} ayat`:'Nomor surat 1-114';
+    $('#jump-verse-info').textContent=meta?`Ayat 1-${meta.verseCount}`:'';
+    $('#jump-error').textContent='';
+  }
+  // Keyboard HP (terutama iOS) bisa menutupi lembar; naikkan setinggi bagian yang tertutup.
+  const liftSheet=()=>{const v=window.visualViewport;jump.style.marginBottom=v&&jump.open?Math.max(0,window.innerHeight-v.height-v.offsetTop)+'px':'';};
+  window.visualViewport?.addEventListener('resize',liftSheet);
+  window.visualViewport?.addEventListener('scroll',liftSheet);
+  $('#quran-jump-open').addEventListener('click',async()=>{try{await loadIndex();}catch(_){toastBookmark('Daftar surah belum dapat dimuat.');return;}$('#quran-jump-form').reset();jumpInfo();jump.showModal();liftSheet();jumpSurah.focus();});
+  jumpSurah.addEventListener('input',jumpInfo);
+  jumpVerse.addEventListener('input',()=>{$('#jump-error').textContent='';});
+  jumpSurah.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();jumpVerse.focus();}});
+  $('#quran-jump-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const s=jumpSurah.value.trim(), v=jumpVerse.value.trim();
+    const fail=(text,input)=>{$('#jump-error').textContent=text;input.focus();};
+    if(!s)return fail('Isi nomor surat 1-114.',jumpSurah);
+    if(!/^\d+$/.test(s)||(v&&!/^\d+$/.test(v)))return fail('Nomor surat dan ayat harus berupa angka.',/^\d+$/.test(s)?jumpVerse:jumpSurah);
+    const meta=jumpMeta();
+    if(!meta)return fail('Nomor surat 1-114.',jumpSurah);
+    const verse=v?Number(v):1;
+    if(verse<1||verse>meta.verseCount)return fail(`Surat ${meta.name} memiliki ayat 1-${meta.verseCount}.`,jumpVerse);
+    jump.close();
+    showDetail(meta.number,verse,true,true);
+  });
+  jump.addEventListener('click',e=>{if(e.target===jump)jump.close();}); // ketuk di luar lembar
+  window.addEventListener('popstate',()=>{if(jump.open)jump.close();});
   $('#quran-search').addEventListener('input',e=>{q.query=e.target.value;renderList();});
   $('#quran-search').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const ref=parseRef(q.query);if(ref&&!ref.error){e.preventDefault();openRef(ref);}});
   $('#home-quran-resume').addEventListener('click',()=>{if(q.lastRead)showDetail(q.lastRead.surah,q.lastRead.verse,true);});

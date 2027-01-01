@@ -165,3 +165,8 @@
 - [ ] Versi 1f-v23.
 - [ ] Tidak ada Jelajah Acak dan tombol Lanjut baca di Al-Qur'an; keduanya di Beranda tetap.
 - [ ] Filter + pencarian, jumlah ikut berubah, tetap setelah Back.
+
+# Checklist v23a
+- [ ] Versi 1f-v23a.
+- [ ] Lompat ke ayat: info surah saat mengetik, ayat kosong = 1, pesan nomor salah, Lanjut baca tetap.
+- [ ] Baris filter muat di 375 px.
