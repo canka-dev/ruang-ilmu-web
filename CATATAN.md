@@ -1,3 +1,10 @@
+# Copy Text dan Share as Image — v28
+
+- `share.js` (`RIShare.actions(data)`) dipakai ayat dan hadits. Copy Text mengikuti format APK (tanpa catatan kaki); gambar memuat catatan kaki dan sumber terjemahan.
+- Gambar 1080 px, tinggi 1080–1920; teks panjang dibagi per baris menjadi beberapa gambar, huruf tidak dikecilkan.
+- **Warna gambar ditulis di `share.js`** (canvas tidak membaca variabel CSS); skin baru harus ditambahkan di `background()` dan `draw()`.
+- Tombol Salin lama di navigasi hadits diganti Copy Text. Sumber gambar ayat mengambil penulis dan versi dari data surah.
+
 # Halaman baca ayat — v27
 
 - `assets/tafsir/groups.json` berisi rentang kelompok tafsir tiap surah (dibuat dari `assets/tafsir/*.json`). **Buat ulang bila data tafsir berganti.**

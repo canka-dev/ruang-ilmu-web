@@ -166,6 +166,11 @@
       const editions=new Map(data.editions.map(e=>[e.id,e]));
       const panels=[...(verse.translations.id||[]),...(verse.translations.en||[])].map(t=>renderTranslation(t,editions.get(t.editionId))).join('');
       box.innerHTML=`<div class="quran-verse-number-label">QS ${meta.name} · ${meta.number}:${q.currentVerse} · Indeks ${verse.globalNumber}</div>${panels}`;
+      const shared=['id','en'].flatMap(lang=>(verse.translations[lang]||[]).map(t=>({lang,t,e:editions.get(t.editionId)})));
+      box.append(window.RIShare.actions({kind:"Ayat Al-Qur'an",name:`QS-${meta.number}-${q.currentVerse}`,
+        head:[`QS ${meta.name} (${meta.number}:${q.currentVerse})`],
+        blocks:shared.map(({lang,t})=>({label:lang==='id'?'Indonesia':'English',text:t.text,notes:t.footnotes==='[]'?'':t.footnotes})),
+        sources:shared.map(({lang,e})=>`Sumber terjemahan ${lang==='id'?'Indonesia':'English'}: ${e.author} · QuranEnc.com · versi ${e.version}`)}));
       $('#quran-prev').disabled=q.currentVerse<=1;
       $('#quran-next').disabled=q.currentVerse>=meta.verseCount;
       if(!peek){

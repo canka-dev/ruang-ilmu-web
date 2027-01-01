@@ -146,7 +146,7 @@
     const token = ++state.token;
     const box = $('#hadis-content');
     $('#hadis-title').textContent = 'Memuat hadis…'; $('#hadis-meta').textContent = ''; box.innerHTML = '';
-    $('#hadis-prev').disabled = $('#hadis-next').disabled = $('#hadis-copy').disabled = true;
+    $('#hadis-prev').disabled = $('#hadis-next').disabled = true;
     try {
       await loadIndex();
       const c = state.index.collections.find(x => x.key === key);
@@ -168,9 +168,16 @@
         return `<section class="tafsir-content card"><h3>${indo ? 'Teks hadis • Bahasa Indonesia' : 'Hadith text • English'}</h3><small class="muted">${indo ? 'Penerjemah' : 'Translator'}: ${esc(who)}</small>${indo && row[4] ? '<p class="hadits-note">Teks sumber terpotong. Ditampilkan apa adanya.</p>' : ''}<div class="hadits-text${text ? '' : ' muted'}">${text ? esc(text) : 'Terjemahan tidak tersedia pada edisi dataset ini.'}</div></section>`;
       }).join('') + `<p class="tafsir-attribution">Dataset dan teks terjemahan: fawazahmed0/hadith-api (API versi 1). Sumber: ${c.editions.map(e => `<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.url.split('/').pop())}</a>`).join(' · ')}</p>`;
 
+      const available = c.editions.filter(e => (e.lang === 'id' ? row[2] : row[3])?.trim());
+      if (available.length) box.insertBefore(window.RIShare.actions({
+        kind: 'Hadis', name: `${key}-${number(row[1])}`,
+        head: [`${c.name} No. ${number(row[1])}`, ...(state.current.book ? [`Kitab: ${state.current.book}`] : [])],
+        blocks: available.map(e => ({ label: e.lang === 'id' ? 'Terjemahan Indonesia' : 'English translation', text: e.lang === 'id' ? row[2] : row[3], notes: '' })),
+        sources: [...available.map(e => `Penerjemah ${e.lang === 'id' ? 'Indonesia' : 'English'}: ${e.translator && e.translator !== 'Unknown' ? e.translator : 'tidak disebutkan di metadata'}`),
+          'Sumber terjemahan: fawazahmed0/hadith-api', ...(row[4] && row[2]?.trim() ? ['Teks Indonesia di sumber terpotong. Ditampilkan apa adanya.'] : [])]
+      }), box.querySelector('.tafsir-attribution'));
       $('#hadis-prev').disabled = id <= first;
       $('#hadis-next').disabled = id >= last;
-      $('#hadis-copy').disabled = false;
       window.scrollTo({ top: scroll, behavior: 'instant' });
     } catch (e) {
       if (token !== state.token) return;
@@ -230,11 +237,6 @@
   $('#hadis-back').addEventListener('click', () => history.back());
   $('#hadis-prev').addEventListener('click', () => move(-1));
   $('#hadis-next').addEventListener('click', () => move(1));
-  $('#hadis-copy').addEventListener('click', async () => {
-    const { title, book, row } = state.current;
-    const text = [title.replace(' •', ''), book && 'Kitab: ' + book, row[2] && '\nTerjemahan Indonesia:\n' + row[2].trim(), row[3] && '\nEnglish translation:\n' + row[3].trim(), '\n— Ruang Ilmu'].filter(Boolean).join('\n');
-    try { await navigator.clipboard.writeText(text); toast('Hadis disalin.'); } catch (_) { toast('Tidak dapat menyalin.'); }
-  });
   window.addEventListener('popstate', e => {
     if (e.state?.riQuran) return;
     if (e.state?.riPage === 'hadis') render(e.state.riKey, e.state.riId, e.state.riScroll || 0);

@@ -13,6 +13,7 @@ const CORE = [
   './skin-neo.css',
   './app.js',
   './quran.js',
+  './share.js',
   './tafsir.js',
   './sains.js',
   './reader.js',
