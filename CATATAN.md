@@ -1,3 +1,8 @@
+# Ikon dan nama menu — v28b
+
+- Ruang Cerita memakai `ri-scroll`, SBS memakai `ri-target` di HP dan desktop.
+- Sidebar dan judul halaman: "Ruang Sains". Bar bawah HP tetap "Sains" (tempat sempit).
+
 # Unduh, halaman seimbang, Copy Text — v28a
 
 - **Keputusan pemilik:** Copy Text memuat catatan penerjemah (berbeda dari APK).

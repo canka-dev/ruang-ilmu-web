@@ -261,6 +261,7 @@ window.RIModal=(()=>{
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['p','v28b — Ikon versi komputer disamakan dengan HP; menu Sains menjadi Ruang Sains.'],
     ['p','v28a — Tombol Unduh selalu ada, gambar lebih seimbang, Copy Text memuat catatan penerjemah.'],
     ['f','v28 — Copy Text dan Share as Image untuk ayat dan hadits.'],
     ['fp','v27 — Tombol Tafsir dan kajian sains di halaman ayat; susunan kontrol baca dirapikan.'],
