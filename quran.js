@@ -2,7 +2,7 @@
   'use strict';
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-  const q = { index:null, data:null, currentSurah:1, currentVerse:1, query:'', listScroll:0,
+  const q = { index:null, data:null, currentSurah:1, currentVerse:1, query:'', filter:'Semua', listScroll:0,
     previousPage:'home', lastRead:null, loading:false, fromBookmark:false };
   const page = $('#quran-page');
   if (!page) return;
@@ -98,14 +98,12 @@
     const ref=parseRef(q.query);
     if(ref){
       $('#quran-count').textContent=ref.error?'Tidak ditemukan':'1 hasil';
-      $('#quran-resume').hidden=!q.lastRead;
       $('#quran-surah-list').innerHTML=ref.error?`<p class="muted" role="status">${esc(ref.error)}</p>`:`<button class="quran-surah-item" type="button" data-quran-ref><span class="quran-surah-number">${ref.number}</span><span class="quran-surah-info"><strong>Buka ${esc(ref.meta.name)} ayat ${ref.verse}</strong></span><span class="quran-chevron" aria-hidden="true">›</span></button>`;
       return;
     }
     const term=q.query.trim().toLocaleLowerCase('id');
-    const items=q.index.filter(s=>!term || (s.number+' '+s.name+' '+s.meaningId+' '+s.meaningEn).toLocaleLowerCase('id').includes(term));
+    const items=q.index.filter(s=>(q.filter==='Semua'||s.revelation===q.filter) && (!term || (s.number+' '+s.name+' '+s.meaningId+' '+s.meaningEn).toLocaleLowerCase('id').includes(term)));
     $('#quran-count').textContent=items.length+' dari 114 surah';
-    $('#quran-resume').hidden=!q.lastRead;
     $('#quran-surah-list').innerHTML=items.length?items.map(s=>`<button class="quran-surah-item" type="button" data-quran-surah="${s.number}"><span class="quran-surah-number">${s.number}</span><span class="quran-surah-info"><strong>${esc(s.name)}</strong><small>${esc(s.meaningId)} · ${esc(s.revelation)} · ${s.verseCount} ayat</small></span><span class="quran-chevron" aria-hidden="true">›</span></button>`).join(''):'<p class="muted">Surah tidak ditemukan.</p>';
   }
   async function loadSurah(number) {
@@ -204,44 +202,12 @@
     history.pushState({riQuran:'detail',number,verse,fromBookmark:true,previousPage:'search'},'',`#quran/${number}/${verse}`);
     showDetail(number,verse,false,true);
   }
-  // Ayat Pilihan dan Jelajah Acak: mode intip, Lanjut baca tidak berubah.
-  function peekVerse(number,verse,from,random=false,replace=false) {
+  // Ayat Pilihan: mode intip, Lanjut baca tidak berubah.
+  function peekVerse(number,verse,from) {
     q.previousPage=from;q.fromBookmark=true;
-    history[replace?'replaceState':'pushState']({riQuran:'detail',number,verse,fromBookmark:true,random,previousPage:from},'',`#quran/${number}/${verse}`);
+    history.pushState({riQuran:'detail',number,verse,fromBookmark:true,previousPage:from},'',`#quran/${number}/${verse}`);
     return showDetail(number,verse,false,true);
   }
-  // Setiap ayat dalam daftar surah yang diberikan berpeluang sama.
-  function randomVerse(list) {
-    let n=Math.floor(Math.random()*list.reduce((sum,s)=>sum+s.verseCount,0));
-    for(const s of list){if(n<s.verseCount)return {surah:s.number,verse:n+1};n-=s.verseCount;}
-  }
-  async function savedSurahs(list) {
-    if(!('caches' in window))return [];
-    const found=await Promise.all(list.map(s=>caches.match(base+'surah-'+String(s.number).padStart(3,'0')+'.json',{ignoreSearch:true})));
-    return list.filter((_,i)=>found[i]?.ok);
-  }
-  let exploring=false;
-  async function explore() {
-    if(exploring)return;
-    exploring=true;
-    try {
-      const list=await loadIndex();
-      let pick=navigator.onLine?randomVerse(list):null;
-      if(pick) { try{await loadSurah(pick.surah);}catch(_){pick=null;} }
-      if(!pick) {
-        const saved=await savedSurahs(list);
-        if(!saved.length){toastBookmark('Sedang offline dan belum ada surah tersimpan.');return;}
-        pick=randomVerse(saved);
-        toastBookmark(`Sedang offline: ayat dipilih dari ${saved.length} surah tersimpan.`);
-      }
-      const reading=page.classList.contains('active') && !$('#quran-reader-view').hidden;
-      if(!page.classList.contains('active'))q.previousPage='home';
-      else if(!reading)q.listScroll=window.scrollY;
-      await peekVerse(pick.surah,pick.verse,q.previousPage,true,reading && !!history.state?.random);
-    } catch(err) {console.error(err);toastBookmark('Ayat acak belum dapat dimuat.');}
-    finally {exploring=false;}
-  }
-  $$('.quran-random').forEach(b=>b.addEventListener('click',explore));
   window.RIQuran={openBookmark,openSearch,reloadPrefs:loadPrefs};
   // Capture only Quran navigation so the existing ABS and other app routes remain untouched.
   document.addEventListener('click',e=>{
@@ -258,9 +224,9 @@
     const surah=e.target.closest('[data-quran-surah]');
     if(surah){showDetail(Number(surah.dataset.quranSurah),1,true);return;}
   },true);
+  $$('[data-quran-filter]').forEach(b=>b.addEventListener('click',()=>{q.filter=b.dataset.quranFilter;$$('[data-quran-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderList();}));
   $('#quran-search').addEventListener('input',e=>{q.query=e.target.value;renderList();});
   $('#quran-search').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const ref=parseRef(q.query);if(ref&&!ref.error){e.preventDefault();openRef(ref);}});
-  $('#quran-resume').addEventListener('click',()=>{if(q.lastRead)showDetail(q.lastRead.surah,q.lastRead.verse,true);});
   $('#home-quran-resume').addEventListener('click',()=>{if(q.lastRead)showDetail(q.lastRead.surah,q.lastRead.verse,true);});
   $('#quran-back-list').addEventListener('click',()=>history.back());
   $('#quran-bookmark-toggle').addEventListener('click',async()=>{

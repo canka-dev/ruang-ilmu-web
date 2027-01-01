@@ -1,3 +1,9 @@
+# Halaman Al-Qur'an — v23
+
+- Jelajah Acak dihapus seluruhnya (Acak di Beranda tetap). Tombol Lanjut baca di halaman Al-Qur'an dihapus; kartu di Beranda dan `quranLastRead` tetap.
+- Filter Semua/Makkiyah/Madaniyah bekerja bersama pencarian; disimpan di memori sesi (`q.filter`). Hasil `surah:ayat` tidak terkena filter.
+- **Belum dikerjakan, menunggu keputusan pemilik:** "Lompat ke ayat". Di APK lompatan ikut mengubah Lanjut baca.
+
 # Tombol ×, label "Apa yang baru", intip dari pencarian — v22b
 
 - Buka ayat lewat `2:255` memakai mode intip (`fromBookmark`): Lanjut baca tidak berubah. Menggantikan catatan v22a.

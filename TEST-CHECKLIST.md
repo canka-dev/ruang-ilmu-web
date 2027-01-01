@@ -160,3 +160,8 @@
 - [ ] Buka ayat lewat 2:282, Berikutnya, muat ulang: Lanjut baca tetap.
 - [ ] Tujuh kotak pencarian: satu ×, hanya saat ada teks, mengosongkan, kursor tetap.
 - [ ] Apa yang baru: label terbaca di kedua skin.
+
+# Checklist v23
+- [ ] Versi 1f-v23.
+- [ ] Tidak ada Jelajah Acak dan tombol Lanjut baca di Al-Qur'an; keduanya di Beranda tetap.
+- [ ] Filter + pencarian, jumlah ikut berubah, tetap setelah Back.
