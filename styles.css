@@ -622,3 +622,8 @@ input:placeholder-shown+.ri-clear{display:none}
 #more-page [data-option=intro]{order:1}#more-page [data-option=share]{order:2}#more-page [data-option=privacy]{order:3}
 }
 @media(min-width:1000px){#more-page:not(.about) .option-view{grid-template-columns:1fr 1fr}}
+
+/* v26a: popup Apa yang baru. Tinggi dibatasi agar kepala popup tidak masuk area notch (dialog berada di tengah). */
+.ri-dialog.ri-dialog-news[open]{display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - 48px);max-height:calc(100dvh - max(48px,2 * env(safe-area-inset-top,0px) + 24px,2 * env(safe-area-inset-bottom,0px) + 24px))}
+.ri-dialog-head{display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:var(--bd-x8)}.ri-dialog-head h2{margin:0}.ri-dialog-head .ri-dialog-actions{flex:none;margin:0}.ri-dialog-head button{min-width:72px;min-height:44px}
+.ri-dialog-news .ri-news{flex:1;min-height:0;margin:0;overflow-y:auto;overscroll-behavior:contain}

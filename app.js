@@ -152,6 +152,9 @@
       if(c.list){const ul=make('ul');c.list.forEach(x=>ul.append(make('li',x)));return ul}
       const dl=make('dl');c.facts.forEach(([k,v])=>dl.append(make('dt',k),make('dd',String(v))));return dl;
     }),row);
+    // Apa yang baru: judul dan Tutup tetap di atas, hanya daftar versi yang digulir.
+    const news=content.some(c=>c.news);dialog.classList.toggle('ri-dialog-news',news);
+    if(news){const head=make('div','','ri-dialog-head');head.append(heading,row);dialog.prepend(head);}
     if(!dialog.open)dialog.showModal();
   }
   window.addEventListener('popstate',()=>{if(dialog.open)dialog.close()});
@@ -237,6 +240,7 @@
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['p','v26a — Tombol Tutup di Apa yang baru dipindah ke atas dan selalu terlihat.'],
     ['p','v26 — Halaman Option di desktop dirapikan: kartu dua kolom dengan ikon tiap menu.'],
     ['f','v25a — Blok Pandangan Penulis di halaman Sains, bisa disembunyikan.'],
     ['fp','v25 — Kategori Sains menjadi halaman tersendiri; label Hipotesis di daftar dihapus; tombol gulir tidak menimpa ○/✓.'],
@@ -308,7 +312,7 @@
   }
   $$('[data-option]').forEach(b=>b.addEventListener('click',e=>{
     const act=b.dataset.option;
-    if(act==='news'){openDialog('Apa yang baru',[{news:NEWS}],[{label:'Tutup',primary:true}]);$('#ri-dialog').scrollTop=0;}
+    if(act==='news'){openDialog('Apa yang baru',[{news:NEWS}],[{label:'Tutup',primary:true}]);$('#ri-dialog .ri-news').scrollTop=0;}
     else if(act==='share')shareApp();
     else if(act==='skin')chooseSkin();
     else if(act==='intro')window.RIIntro.replay();

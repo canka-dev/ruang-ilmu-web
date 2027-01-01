@@ -1,3 +1,7 @@
+# Popup Apa yang baru — v26a
+
+- Judul dan tombol Tutup di `.ri-dialog-head`; hanya `.ri-news` yang digulir. Popup lain tidak berubah.
+
 # Option desktop — v26
 
 - Mengikuti mockup pemilik proyek untuk area konten; sidebar dan font tidak diubah. HP tidak berubah.
