@@ -1,3 +1,7 @@
+# Ikon kopi Neo — v28c
+
+- Desktop Neo: `i` berisi emoji tanpa padding supaya berada di tengah kotak. HP tidak berubah.
+
 # Ikon dan nama menu — v28b
 
 - Ruang Cerita memakai `ri-scroll`, SBS memakai `ri-target` di HP dan desktop.

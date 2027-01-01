@@ -77,3 +77,6 @@
 @media(min-width:701px){:root[data-skin=neo]{--bg-opt-share:#f4776b}
 :root[data-skin=neo] #more-page .option-row i{color:#111}
 :root[data-skin=neo] #more-page [data-option=news] i{background:var(--bg-clear)}:root[data-skin=neo] #more-page [data-option=skin] i{background:var(--bg-tag-s)}:root[data-skin=neo] #more-page [data-option=intro] i{background:var(--bg-tag-f)}:root[data-skin=neo] #more-page [data-option=share] i{background:var(--bg-opt-share)}}
+
+/* v28c: emoji kopi di desktop berada tepat di tengah kotaknya */
+@media (min-width:701px){:root[data-skin=neo] .utility-card button i{padding:0;place-content:center;font-size:18px;line-height:1}}
