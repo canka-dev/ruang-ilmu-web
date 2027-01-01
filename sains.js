@@ -47,20 +47,26 @@
     box.innerHTML = [...folders].map(([name, items]) => `<details class="sains-folder" data-folder="${esc(name)}" ${state.open.has(name) ? 'open' : ''}><summary><strong>${esc(name)}</strong><small>${items.length} kajian</small></summary><div>${items.map(a => item(a, a.status)).join('')}</div></details>`).join('');
     box.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => state.open[d.open ? 'add' : 'delete'](d.dataset.folder)));
   }
-  function renderCerita() {
+  async function renderCerita() {
     const box = $('#cerita-lain');
     if (!state.data) return;
     const term = $('#kisah-search').value.trim().toLocaleLowerCase('id');
+    let read = new Set();
+    try { read = await window.RIBaca.ids(); } catch (e) { console.error(e); }
     const folder = history.state?.riCerita;
+    const row = a => {
+      const done = read.has(String(a.id)), label = done ? 'Tandai belum dibaca' : 'Tandai sudah dibaca';
+      return `<div class="kisah-row">${item(a, a.status)}<button type="button" class="kisah-status-button ${done ? 'is-read' : ''}" data-artikel-toggle="${a.id}" aria-label="${label}" title="${label}">${done ? '✓' : '○'}</button></div>`;
+    };
     box.innerHTML = ['kisahLainnya', 'renungan'].filter(g => term || folder === g).map(g => {
       const rows = (state.data[g] || []).filter(a => !term || (a.title + ' ' + a.body).toLocaleLowerCase('id').includes(term));
-      return rows.length ? `<h2>${LABEL[g]}</h2><div class="tafsir-surah-list">${rows.map(a => item(a, a.status)).join('')}</div>` : '';
+      return rows.length ? `<h2>${LABEL[g]}</h2><div class="tafsir-surah-list">${rows.map(row).join('')}</div>` : '';
     }).join('');
-    document.querySelectorAll('[data-cerita-count]').forEach(el => { el.textContent = (state.data[el.dataset.ceritaCount] || []).length + ' tulisan'; });
+    document.querySelectorAll('[data-cerita-count]').forEach(el => { const rows = state.data[el.dataset.ceritaCount] || []; el.textContent = `${rows.filter(a => read.has(String(a.id))).length}/${rows.length}`; });
   }
   async function showList(render, box) {
-    render();
-    try { await load(); render(); }
+    await render();
+    try { await load(); await render(); }
     catch (_) { box.innerHTML = '<p class="muted" role="alert">Kajian belum dapat dimuat. Buka sekali saat online, lalu coba lagi.</p>'; }
   }
 
@@ -120,6 +126,7 @@
   async function render(id, scroll = 0) {
     const token = ++state.token;
     window.RICerita?.stop();
+    window.RIBaca?.stop();
     if (!state.data) { try { await load(); } catch (_) {} }
     if (token !== state.token) return;
     const a = find(id);
@@ -142,7 +149,10 @@
     }
     document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.page === (a.group === 'sains' ? 'science' : 'story')));
     window.scrollTo({ top: scroll, behavior: 'instant' });
-    if (a.group !== 'sains') window.RICerita?.track('artikel', a.id, a.title, box);
+    if (a.group !== 'sains') {
+      window.RICerita?.track('artikel', a.id, a.title, box);
+      window.RIBaca?.start(a.id, box, a.group === 'renungan' ? 'Renungan' : 'Kisah');
+    }
     refreshBookmark().catch(console.error);
   }
   async function open(id) {
@@ -206,7 +216,12 @@
     async cerita() { await showList(renderCerita, $('#cerita-lain')); }
   };
   $('#sains-list').addEventListener('click', fromList);
-  $('#cerita-lain').addEventListener('click', fromList);
+  $('#cerita-lain').addEventListener('click', async e => {
+    const toggle = e.target.closest('[data-artikel-toggle]');
+    if (!toggle) return fromList(e);
+    try { await window.RIBaca.toggle(toggle.dataset.artikelToggle); await renderCerita(); }
+    catch (err) { console.error(err); toast('Penanda tidak dapat disimpan.'); }
+  });
   $('#sains-search').addEventListener('input', renderSains);
   $('#artikel-back').addEventListener('click', () => history.back());
   $('#artikel-content').addEventListener('click', e => {

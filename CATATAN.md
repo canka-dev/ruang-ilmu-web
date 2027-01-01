@@ -1,9 +1,15 @@
+# Penanda baca Kisah Lainnya dan Renungan — v23d
+
+- Disimpan di store `kisahRead` dengan id `artikel:<id kajian>`, sehingga ikut Backup; `formatVersion` tetap 1, skema database tidak berubah.
+- Otomatis memakai timer dan aturan waktu Kisah Nabi (`window.RIBaca` di `app.js`); tombol ○/✓ ada di daftar (`sains.js`).
+- Folder menampilkan dibaca/total. "X dari 25 nabi" tetap hanya menghitung nabi. Kajian Sains tidak ditandai.
+
 # Ruang Cerita — v23c
 
 - Kartu "Lanjutkan membaca" dan "X dari 25 nabi sudah dibaca" di tingkat atas Ruang Cerita. Satu nabi terhitung bila semua bagiannya ditandai.
 - `settings` key `ceritaLast` = `{kind:'nabi'|'artikel', id, title, at}` (`at` = bagian naskah yang tergulir, 0..1). Ikut Backup; `formatVersion` tetap 1. Tidak menyentuh `quranLastRead`.
 - `privacy.html` mencantumkan posisi cerita terakhir.
-- **Menunggu keputusan pemilik:** angka dibaca/total Kisah Lainnya dan Renungan. Tulisan itu belum punya penanda "sudah dibaca".
+- Angka dibaca/total Kisah Lainnya dan Renungan: lihat v23d.
 
 # Istilah — v23b
 
