@@ -65,3 +65,5 @@
 :root[data-skin=neo]{--bg-clear:#ffe600;--tx-clear:#111;--bd-clear:2px solid #111;--r-clear:8px;--bg-tag-f:#7ee081;--bg-tag-p:#ffa94d;--bg-tag-s:#c9a6ff;--tx-tag:#111;--bd-tag:2px solid #111;--r-tag:4px}
 :root[data-skin=neo]{--bg-filter:#fff;--bg-filter-on:#ffe600;--tx-filter:#111;--tx-filter-on:#111;--bd-filter:2px solid #111;--sh-filter:2px 2px 0 #111}
 :root[data-skin=neo]{--bg-jump:#1257f5;--tx-jump:#fff;--bg-sheet:#fff;--tx-sheet:#111;--tx-sheet-soft:#555;--tx-sheet-error:#a32015;--bg-sheet-field:#fff;--bd-sheet:2px solid #111}
+:root[data-skin=neo]{--bg-progress:#fff;--bg-progress-fill:#38b24d;--bd-progress:2px solid #111;--r-progress:4px}
+:root[data-skin=neo] #cerita-progress{height:12px}

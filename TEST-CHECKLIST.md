@@ -174,3 +174,8 @@
 # Checklist v23b
 - [ ] Versi 1f-v23b.
 - [ ] Lembar Lompat ke ayat dan pesannya memakai "surah".
+
+# Checklist v23c
+- [ ] Versi 1f-v23c.
+- [ ] Kartu Lanjutkan membaca: kisah nabi, Kisah Lainnya, Renungan; posisi gulir.
+- [ ] Progres nabi mengikuti penanda. Backup/Restore membawa posisi; backup lama diterima.

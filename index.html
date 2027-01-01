@@ -137,6 +137,11 @@
         <div id="kisah-list-view">
           <div class="kisah-search-wrap"><span class="ri-field"><input id="kisah-search" type="search" placeholder="Cari kisah..." autocomplete="off" aria-label="Cari kisah"><button class="ri-clear" type="button" aria-label="Hapus pencarian">×</button></span></div>
           <button id="cerita-back" type="button" class="quran-back" hidden>← Ruang Cerita</button>
+          <div id="cerita-top" hidden>
+            <button id="cerita-last" type="button" class="kisah-item" hidden><span class="kisah-item-copy"><small>Lanjutkan membaca</small><strong id="cerita-last-title"></strong></span></button>
+            <p id="cerita-progress-text"></p>
+            <div id="cerita-progress" role="progressbar" aria-labelledby="cerita-progress-text" aria-valuemin="0"><span></span></div>
+          </div>
           <div id="cerita-folders" class="kisah-list" hidden></div>
           <h2 class="cerita-nabi-title">Kisah 25 Nabi</h2>
           <div class="kisah-list-meta"><span id="kisah-count" class="muted">Memuat kisah…</span><span id="kisah-read-count" class="muted"></span></div>

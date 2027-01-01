@@ -217,6 +217,11 @@
 .quran-search-wrap{display:flex;align-items:center;gap:8px;padding:5px 7px 5px 15px;border:var(--bd-x9);border-radius:var(--r-15);background:var(--bg-092f22);margin:0 0 13px}
 .quran-search-wrap input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--tx-eaffef);padding:9px 0;font:inherit}
 .quran-search-wrap input::placeholder{color:var(--tx-91bba1)}
+/* v23c: lanjutkan membaca dan progres Ruang Cerita */
+:root{--bg-progress:#17422f;--bg-progress-fill:#35cf7e;--bd-progress:0;--r-progress:6px}
+#cerita-top[hidden],#cerita-last[hidden]{display:none}#cerita-top{margin:0 0 14px}#cerita-last{width:100%}#cerita-last strong{overflow-wrap:anywhere}
+#cerita-progress-text{margin:12px 2px 6px;font-size:13px;font-weight:700}
+#cerita-progress{height:8px;overflow:hidden;border:var(--bd-progress);border-radius:var(--r-progress);background:var(--bg-progress)}#cerita-progress span{display:block;height:100%;background:var(--bg-progress-fill)}
 /* v23: filter daftar surah */
 :root{--bg-filter:#092f22;--bg-filter-on:#0b9653;--tx-filter:#eaffef;--tx-filter-on:#fff;--bd-filter:1px solid #15533b;--sh-filter:none;--r-filter:12px}
 .quran-filter{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}.quran-filter button{min-height:40px;min-width:0;padding:0 12px;border:var(--bd-filter);border-radius:var(--r-filter);background:var(--bg-filter);box-shadow:var(--sh-filter);color:var(--tx-filter);font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}.quran-filter button[aria-pressed=true]{background:var(--bg-filter-on);color:var(--tx-filter-on)}

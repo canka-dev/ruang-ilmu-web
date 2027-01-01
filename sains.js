@@ -119,6 +119,7 @@
   }
   async function render(id, scroll = 0) {
     const token = ++state.token;
+    window.RICerita?.stop();
     if (!state.data) { try { await load(); } catch (_) {} }
     if (token !== state.token) return;
     const a = find(id);
@@ -141,6 +142,7 @@
     }
     document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.page === (a.group === 'sains' ? 'science' : 'story')));
     window.scrollTo({ top: scroll, behavior: 'instant' });
+    if (a.group !== 'sains') window.RICerita?.track('artikel', a.id, a.title, box);
     refreshBookmark().catch(console.error);
   }
   async function open(id) {
@@ -148,7 +150,7 @@
     if (!find(id)) { toast('Kajian ini sudah tidak tersedia.'); return; }
     history.pushState({ riPage: 'artikel', riId: String(id) }, '', '#artikel/' + encodeURIComponent(id));
     window.RINavigate('artikel');
-    render(id);
+    await render(id);
   }
   function fromList(e) {
     const button = e.target.closest('[data-artikel]');
