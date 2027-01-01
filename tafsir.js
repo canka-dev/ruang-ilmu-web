@@ -67,6 +67,7 @@
     $('#tafsir-ayah-picker').replaceChildren();
     $('#tafsir-prev').disabled=true;
     $('#tafsir-next').disabled=true;
+    $('#tafsir-position').textContent='';
     $('#tafsir-retry').hidden=true;
   }
   function showLoadError(surah, message){
@@ -76,6 +77,7 @@
     $('#tafsir-retry').hidden=false;
     $('#tafsir-prev').disabled=true;
     $('#tafsir-next').disabled=true;
+    $('#tafsir-position').textContent='';
   }
   function renderGroup(){
     const group=state.groups[state.currentGroup]; if(!group) return;
@@ -85,6 +87,7 @@
     $('#tafsir-ayah-picker').innerHTML=state.groups.map((g,i)=>`<button type="button" data-tafsir-group="${i}" class="${i===state.currentGroup?'active':''}" aria-pressed="${i===state.currentGroup}">${groupLabel(g)}</button>`).join('');
     $('#tafsir-prev').disabled=state.currentGroup===0;
     $('#tafsir-next').disabled=state.currentGroup===state.groups.length-1;
+    $('#tafsir-position').textContent=`Kelompok ${state.currentGroup+1} / ${state.groups.length}`;
     $('#tafsir-retry').hidden=true;
     $('#tafsir-list-view').hidden=true; $('#tafsir-reader-view').hidden=false;
   }

@@ -261,6 +261,7 @@ window.RIModal=(()=>{
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['p','v28e — Tombol Sebelumnya dan Berikutnya di Hadits dan Tafsir disamakan dengan halaman ayat.'],
     ['f','v28d — Tombol gulir ke paling bawah atau atas kini ada di komputer.'],
     ['p','v28c — Gambar kopi di tombol Traktir Kopi (skin Neo, komputer) dipusatkan.'],
     ['p','v28b — Ikon versi komputer disamakan dengan HP; menu Sains menjadi Ruang Sains.'],
@@ -464,7 +465,7 @@ $('#more-backup').addEventListener('click',backup);$('#restore-button').addEvent
       const up=atBottom();fab.classList.toggle('up',up);fab.setAttribute('aria-label',up?'Ke paling atas':'Ke paling bawah');
       // Naik di atas navigasi bawah dan tombol sticky yang sedang tampil.
       let gap=14;
-      [...document.querySelectorAll('.bottom-nav,.quran-verse-nav,.tafsir-sticky-nav')].map(el=>el.getBoundingClientRect()).filter(r=>r.height&&r.top<window.innerHeight&&r.bottom>0).sort((a,b)=>b.top-a.top).forEach(r=>{if(r.bottom>window.innerHeight-gap-48&&r.top<window.innerHeight-gap)gap=window.innerHeight-r.top+12;});
+      [...document.querySelectorAll('.bottom-nav,.quran-verse-nav')].map(el=>el.getBoundingClientRect()).filter(r=>r.height&&r.top<window.innerHeight&&r.bottom>0).sort((a,b)=>b.top-a.top).forEach(r=>{if(r.bottom>window.innerHeight-gap-48&&r.top<window.innerHeight-gap)gap=window.innerHeight-r.top+12;});
       fab.style.bottom=gap+'px';
     };
     const queue=()=>{if(!queued){queued=true;requestAnimationFrame(update);}};

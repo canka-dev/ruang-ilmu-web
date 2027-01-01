@@ -1,3 +1,8 @@
+# Bar Sebelumnya/Berikutnya — v28e
+
+- Ayat, Tafsir, dan Hadits memakai `.quran-verse-nav` yang sama. Halaman baca yang memakainya perlu ruang bawah (lihat selector `#quran-reader-view`).
+- Teks tengah: `Ayat x / n`, `Kelompok x / n`, `Hadis x / n` (urutan dalam koleksi, bukan nomor hadits).
+
 # Tombol gulir di komputer — v28d
 
 - `#scroll-fab` tampil di semua lebar layar (menggantikan "HP saja" di v24), untuk halaman lebih dari 1,5 tinggi layar.

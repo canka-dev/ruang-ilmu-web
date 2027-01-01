@@ -147,6 +147,7 @@
     const box = $('#hadis-content');
     $('#hadis-title').textContent = 'Memuat hadis…'; $('#hadis-meta').textContent = ''; box.innerHTML = '';
     $('#hadis-prev').disabled = $('#hadis-next').disabled = true;
+    $('#hadis-position').textContent = '';
     try {
       await loadIndex();
       const c = state.index.collections.find(x => x.key === key);
@@ -176,6 +177,7 @@
         sources: [...available.map(e => `Penerjemah ${e.lang === 'id' ? 'Indonesia' : 'English'}: ${e.translator && e.translator !== 'Unknown' ? e.translator : 'tidak disebutkan di metadata'}`),
           'Sumber terjemahan: fawazahmed0/hadith-api', ...(row[4] && row[2]?.trim() ? ['Teks Indonesia di sumber terpotong. Ditampilkan apa adanya.'] : [])]
       }), box.querySelector('.tafsir-attribution'));
+      $('#hadis-position').textContent = `Hadis ${id - first + 1} / ${last - first + 1}`;
       $('#hadis-prev').disabled = id <= first;
       $('#hadis-next').disabled = id >= last;
       window.scrollTo({ top: scroll, behavior: 'instant' });
