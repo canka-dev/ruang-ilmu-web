@@ -115,9 +115,7 @@
   function renderTranslation(translation, edition) {
     const foot=translation.footnotes && translation.footnotes!=='[]'
       ? `<div class="quran-footnotes">Catatan penerjemah:\n${esc(translation.footnotes)}</div>` : '';
-    const attribution=[edition.author,edition.publisher,edition.attribution].filter(Boolean).join(' · ');
-    const source=`${edition.title} · Versi ${edition.version} · ${attribution} · ${edition.source_url}`;
-    return `<article class="quran-verse-panel"><h3>${esc(edition.title)}</h3><div class="quran-translation-text">${esc(translation.text)}</div>${foot}<div class="quran-source">${esc(source)}<br>Lisensi: ${esc(edition.license)} · <a href="${esc(edition.license_url)}" target="_blank" rel="noopener">Ketentuan sumber</a></div></article>`;
+    return `<article class="quran-verse-panel"><h3>${esc(edition.title)}</h3><div class="quran-translation-text">${esc(translation.text)}</div>${foot}</article>`;
   }
   async function renderVerse() {
     const box=$('#quran-verse-content');

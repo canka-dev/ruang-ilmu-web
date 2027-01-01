@@ -192,7 +192,7 @@
     }catch(e){console.error(e);openDialog('Restore gagal',['Data tidak bisa disimpan. Data di perangkat ini tidak berubah.'],[{label:'Tutup',primary:true}]);return}
     const skin=data.settings.find(x=>x.key==='skin');if(skin)applySkin(skin.value);
     if(data.settings.some(x=>x.key==='ceritaLast')){tracked=null;lastDirty=false;lastStory=undefined;}
-    await loadPrefs();await window.RIQuran?.reloadPrefs?.();await window.RIReader.load();if(state.page==='bookmark')await renderBookmarks();if(state.page==='story')await renderKisahList();await window.RISBS.show();await window.RISBS.homeBar();toast('Restore selesai.');
+    await loadPrefs();await window.RIQuran?.reloadPrefs?.();await window.RIReader.load();if(state.page==='bookmark')await renderBookmarks();if(state.page==='story')await renderKisahList();if(state.page==='science')await window.RISains?.list();await window.RISBS.show();await window.RISBS.homeBar();toast('Restore selesai.');
   }
   async function restore(file){
     let data;
@@ -204,13 +204,13 @@
       ['Bookmark ayat',marks('quran')],
       ['Bookmark kisah',marks('kisah')],
       ['Bookmark kajian & cerita',marks('sains')],
-      ['Kisah & renungan sudah dibaca',data.kisahRead.filter(x=>x.read&&!x.id.startsWith('progress:')).length],
+      ['Cerita & kajian sudah dibaca',data.kisahRead.filter(x=>x.read&&!x.id.startsWith('progress:')).length],
       ['Posisi baca Al-Qur’an',data.settings.some(x=>x.key==='quranLastRead')?'Ada':'Tidak ada'],
       ['Hari SBS tercatat',data.sbs?Object.values(data.sbs.days).filter(x=>x.c.length).length:'Tidak ada di file'],
       ['Pengaturan tampilan',data.settings.filter(x=>!['quranLastRead','ceritaLast'].includes(x.key)).length]
     ]},'Jika kamu melanjutkan:',{list:[
       'Data di perangkat ini yang tidak ada di file tetap disimpan.',
-      'Data yang sama (bookmark, posisi baca, pengaturan, status dan progres baca kisah, progres SBS per tanggal) diganti dengan isi file. Kisah yang sudah dibaca bisa kembali menjadi belum dibaca.',
+      'Data yang sama (bookmark, posisi baca, pengaturan, status dan progres baca kisah dan kajian, progres SBS per tanggal) diganti dengan isi file. Kisah yang sudah dibaca bisa kembali menjadi belum dibaca.',
       'Bookmark yang pernah kamu hapus, tetapi ada di file, akan muncul lagi.'
     ]}],[{label:'Batal'},{label:'Restore',primary:true,run:()=>applyRestore(data)}]);
   }
@@ -237,6 +237,7 @@
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['fp','v24 — Tombol gulir cepat di HP dan penanda baca Sains; halaman ayat dan Beranda Neo dirapikan.'],
     ['p','v23g — Panel SBS diperjelas; bar SBS di Beranda HP mengikuti level terkunci.'],
     ['p','v23f — Panel SBS dan tombol Share app dirapikan; Back dari Beranda diperbaiki.'],
     ['f','v23e — Progress SBS dan Share app di Akses Cepat (desktop).'],
@@ -403,6 +404,27 @@ $('#more-backup').addEventListener('click',backup);$('#restore-button').addEvent
   // Beranda yang baru dimuat harus tercatat di riwayat, supaya Back dari kartu/menu kembali ke sini.
   // Hash yang dipulihkan sendiri saat muat (Al-Qur'an, Bookmark, About) dibiarkan.
   if(!history.state?.riAbout&&!/^#(quran|bookmark|about)\b/.test(location.hash))history.replaceState({riPage:'home'},'',location.pathname+location.search);
+
+  // Tombol gulir cepat (HP), seperti APK: ke paling bawah, lalu berubah menjadi ke atas.
+  {
+    const fab=$('#scroll-fab'),phone=matchMedia('(max-width:700px)');let queued=false;
+    const atBottom=()=>window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-80;
+    const update=()=>{
+      queued=false;
+      const long=phone.matches&&document.documentElement.scrollHeight>window.innerHeight*1.5;
+      fab.hidden=!long;if(!long)return;
+      const up=atBottom();fab.classList.toggle('up',up);fab.setAttribute('aria-label',up?'Ke paling atas':'Ke paling bawah');
+      // Naik di atas navigasi bawah dan tombol sticky yang sedang tampil.
+      let gap=14;
+      [...document.querySelectorAll('.bottom-nav,.quran-verse-nav,.tafsir-sticky-nav')].map(el=>el.getBoundingClientRect()).filter(r=>r.height&&r.top<window.innerHeight&&r.bottom>0).sort((a,b)=>b.top-a.top).forEach(r=>{if(r.bottom>window.innerHeight-gap-48&&r.top<window.innerHeight-gap)gap=window.innerHeight-r.top+12;});
+      fab.style.bottom=gap+'px';
+    };
+    const queue=()=>{if(!queued){queued=true;requestAnimationFrame(update);}};
+    fab.addEventListener('click',()=>window.scrollTo({top:atBottom()?0:document.documentElement.scrollHeight,behavior:'smooth'}));
+    window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);
+    new ResizeObserver(queue).observe(document.body);
+    new MutationObserver(queue).observe($('.main-content'),{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
+  }
 
   if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err)))}
 })();

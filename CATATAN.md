@@ -1,3 +1,9 @@
+# HP: tombol gulir, penanda Sains, kredit ayat — v24
+
+- **Perubahan aturan (keputusan pemilik):** halaman ayat dan kartu Ayat Pilihan tidak lagi menampilkan kredit per ayat. Penerbit, sumber, versi, transkrip, lisensi, dan tautan ketentuan ada di About; perbarui About bila data terjemahan berganti. Judul edisi dan catatan penerjemah tetap.
+- `#scroll-fab` (HP saja) di `app.js`; elemen sticky bawah baru harus ditambahkan ke selektornya.
+- Kajian Sains memakai penanda `artikel:<id>` yang sama dengan v23d. Kalimat di `privacy.html` disesuaikan.
+
 # Panel SBS dan bar HP — v23g
 
 - Bar SBS Beranda HP dan panel desktop memakai `shownLevel()` di `sbs.js` (level terkunci bila hari ini sudah ada centang).
