@@ -237,6 +237,7 @@
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['f','v23e — Progress SBS dan Share app di Akses Cepat (desktop).'],
     ['f','v23d — Penanda sudah dibaca untuk Kisah Lainnya dan Renungan.'],
     ['f','v23c — Lanjutkan membaca dan progres kisah nabi di Ruang Cerita.'],
     ['p','v23b — Lembar Lompat ke ayat memakai kata "surah".'],
@@ -293,6 +294,7 @@
   $('#about-view a[href="./privacy.html"]').addEventListener('click',e=>{if(!matchMedia('(max-width:700px)').matches)openPrivacy(e)});
   // Capture: menutup lapisan tanpa memicu navigasi halaman di bawahnya.
   window.addEventListener('popstate',e=>{const layer=$('#privacy-layer');if(layer){layer.remove();e.stopImmediatePropagation();}},true);
+  $('#home-share').addEventListener('click',()=>shareApp());
   async function shareApp(){
     const url=location.origin+location.pathname;
     if(navigator.share){try{await navigator.share({title:'Ruang Ilmu',url});return;}catch(e){if(e.name==='AbortError')return;}}

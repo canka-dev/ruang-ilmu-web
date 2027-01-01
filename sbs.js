@@ -33,6 +33,12 @@
     const weight = task.id === w.jumat ? 1 : task.id === w.puasa ? 0.3 : task.id === w.selawat || task.id === w.doa ? 0.2 : 0;
     return weight ? Math.round(weight * base * 10) : base;
   }
+  // Angka hari ini, dipakai halaman SBS dan panel Akses Cepat.
+  function progress(day) {
+    const done = new Set(S.days[key(day)]?.c), tasks = tasksFor(S.level, day);
+    const count = tasks.filter(t => done.has(t.id)).length, percent = tasks.length ? Math.floor(count * 100 / tasks.length) : 0;
+    return { done, tasks, count, percent };
+  }
   function monthPoints() {
     const now = today();
     let earned = 0, max = 0;
@@ -58,8 +64,7 @@
 
     const day = today(), date = key(day), record = S.days[date];
     const locked = !!record?.c.length && record.l !== S.level;
-    const done = new Set(record?.c), tasks = tasksFor(S.level, day);
-    const count = tasks.filter(t => done.has(t.id)).length, percent = tasks.length ? Math.floor(count * 100 / tasks.length) : 0;
+    const { done, tasks, count, percent } = progress(day);
     const [earned, max] = monthPoints();
     box().innerHTML = `<p class="muted">${esc(data.text.note)}</p>
       <p><strong>Hari ke-${day.getDate()} • ${day.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</strong></p>
@@ -71,13 +76,13 @@
       ${button('ask-reset', 'Reset progres SBS', 'quran-back')}`;
   }
 
-  function schedule() {
-    clearTimeout(timer);
+  function untilNextDay() {
     const now = new Date(), next = new Date(now);
     next.setHours(4, 0, 0, 0);
     if (next <= now) next.setDate(next.getDate() + 1);
-    timer = setTimeout(show, next - now + 500);
+    return next - now + 500;
   }
+  function schedule() { clearTimeout(timer); timer = setTimeout(show, untilNextDay()); }
   async function show() {
     if (!$('#sbs-page').classList.contains('active')) return;
     try {
@@ -155,22 +160,45 @@
   const isDate = k => /^\d{8}$/.test(k);
   const isLevel = l => l === 0 || l === 1 || l === 2;
   const first = (a, b) => [a, b].filter(Boolean).sort()[0] || '';
+  // Panel Akses Cepat (desktop). Hanya membaca data tersimpan.
+  function homePanel() {
+    const panel = $('#home-sbs'), started = !!S.gender && S.intro;
+    $('#home-sbs-start').hidden = started;
+    $('#home-sbs-today').hidden = !started;
+    panel.hidden = false;
+    if (!started) return;
+    const { tasks, count, percent } = progress(today());
+    $('#home-sbs-progress').value = percent;
+    $('#home-sbs-count').textContent = `${count} / ${tasks.length} • ${percent}%`;
+    $('#home-sbs-level').textContent = `Level ${NAMES[S.level]}`;
+  }
   // Bar di kartu Beranda: satu ruas per tugas hari ini.
+  let homeTimer;
   async function homeBar() {
+    clearTimeout(homeTimer);
+    homeTimer = setTimeout(homeBar, untilNextDay());
     const bar = $('#home-sbs-bar');
     try {
       if (!data) data = await (await fetch('./assets/sbs/tasks.json')).json();
+      await queue; // centang terakhir selesai disimpan dulu
       const saved = { ...blank(), ...await window.RIStore.read('sbs') };
       S = saved;
       const day = today(), done = new Set(S.days[key(day)]?.c), weekly = Object.values(data.weekly);
       const list = tasksFor(S.level, day).filter(t => S.gender || !weekly.includes(t.id));
       bar.innerHTML = list.map(t => done.has(t.id) ? '<i class="on"></i>' : '<i></i>').join('');
+      homePanel();
     } catch (e) { console.error(e); bar.innerHTML = ''; }
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) homeBar(); });
   document.addEventListener('click', e => { if (e.target.closest('[data-page="home"]')) homeBar(); });
   window.addEventListener('popstate', () => homeBar());
   window.addEventListener('load', () => homeBar());
+
+  $('#home-sbs').addEventListener('click', () => {
+    // Beranda pertama belum punya state; tanpa ini Back tidak kembali ke Beranda.
+    if (!history.state?.riPage) history.replaceState({ ...history.state, riPage: 'home' }, '');
+    window.RINavigate('sbs');
+  });
 
   window.RISBS = {
     homeBar,

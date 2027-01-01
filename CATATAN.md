@@ -1,3 +1,10 @@
+# Akses Cepat desktop — v23e
+
+- Urutan: Skin, Progress SBS, Share app. HP tidak berubah.
+- Angka SBS berasal dari `progress()` di `sbs.js`, yang juga dipakai halaman SBS (mengikuti level yang dipilih). Panel hanya membaca; tidak membuat data SBS.
+- Belum pilih gender atau belum melewati layar awal: tombol "Mulai SBS".
+- Share app memakai `shareApp()` yang sama dengan Option.
+
 # Penanda baca Kisah Lainnya dan Renungan — v23d
 
 - Disimpan di store `kisahRead` dengan id `artikel:<id kajian>`, sehingga ikut Backup; `formatVersion` tetap 1, skema database tidak berubah.

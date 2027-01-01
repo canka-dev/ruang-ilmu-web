@@ -598,3 +598,7 @@ input:placeholder-shown+.ri-clear{display:none}
 .ri-tag-p{background:var(--bg-tag-p)}.ri-tag-s{background:var(--bg-tag-s)}
 .ri-tag+span:not(.ri-tag){display:block}
 .tafsir-search-wrap,#home-page .search-box{padding-right:7px}
+
+/* Akses Cepat: Progress SBS dan Share app (desktop; kartunya disembunyikan di HP) */
+.quick-button{display:block;width:100%;min-height:44px;margin-top:10px;padding:10px 12px;border:var(--bd-x21);border-radius:var(--r-12);background:var(--bg-082b20);color:var(--tx-effff3);font:inherit;font-weight:700;text-align:center;cursor:pointer}.quick-button[hidden]{display:none}
+.quick-sbs{display:grid;gap:6px;text-align:left}.quick-sbs[hidden],#home-sbs-start[hidden]{display:none}.quick-sbs progress{width:100%;accent-color:var(--ac-35cf7e)}.quick-sbs>span{display:flex;justify-content:space-between;gap:8px;font-size:13px}
