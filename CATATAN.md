@@ -1,3 +1,7 @@
+# Pencarian Ruang Sains — v28g
+
+- Kotak di Ruang Sains mencari judul dan isi Indonesia (`title` + `body`), aturannya sama dengan Ruang Cerita (frasa utuh).
+
 # Daftar Kisah 25 Nabi — v28f
 
 - **Keputusan pemilik:** teks sumber tidak tampil di kartu daftar. Atribusi tetap ada di halaman baca (`.kisah-attribution`) dan **wajib dipertahankan**.

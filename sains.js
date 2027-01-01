@@ -62,7 +62,7 @@
       const items = rows.filter(a => categoryOf(a) === category);
       box.innerHTML = `<button type="button" class="quran-back" data-sains-back>← Sains</button><h2 class="sains-category-title">${esc(category)}</h2>` + items.map(a => row(a, listStatus(a), read)).join('');
     } else if (term) {
-      const hits = rows.filter(a => a.title.toLocaleLowerCase('id').includes(term));
+      const hits = rows.filter(a => (a.title + ' ' + a.body).toLocaleLowerCase('id').includes(term));
       box.innerHTML = hits.length ? hits.map(a => row(a, a.category, read)).join('') : '<p class="muted">Judul tidak ditemukan.</p>';
     } else {
       const folders = new Map();

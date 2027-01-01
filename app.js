@@ -261,6 +261,7 @@ window.RIModal=(()=>{
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['p','v28g — Pencarian di Ruang Sains kini mencakup isi kajian, bukan judul saja.'],
     ['p','v28f — Daftar Kisah 25 Nabi dirapikan: lebih ringkas, di komputer tiga kolom.'],
     ['p','v28e — Tombol Sebelumnya dan Berikutnya di Hadits dan Tafsir disamakan dengan halaman ayat.'],
     ['f','v28d — Tombol gulir ke paling bawah atau atas kini ada di komputer.'],
