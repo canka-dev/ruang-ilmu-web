@@ -261,6 +261,7 @@ window.RIModal=(()=>{
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['f','v28d — Tombol gulir ke paling bawah atau atas kini ada di komputer.'],
     ['p','v28c — Gambar kopi di tombol Traktir Kopi (skin Neo, komputer) dipusatkan.'],
     ['p','v28b — Ikon versi komputer disamakan dengan HP; menu Sains menjadi Ruang Sains.'],
     ['p','v28a — Tombol Unduh selalu ada, gambar lebih seimbang, Copy Text memuat catatan penerjemah.'],
@@ -446,17 +447,20 @@ $('#more-backup').addEventListener('click',backup);$('#restore-button').addEvent
   // Hash yang dipulihkan sendiri saat muat (Al-Qur'an, Bookmark, About) dibiarkan.
   if(!history.state?.riAbout&&!/^#(quran|bookmark|about)\b/.test(location.hash))history.replaceState({riPage:'home'},'',location.pathname+location.search);
 
-  // Tombol gulir cepat (HP), seperti APK: ke paling bawah, lalu berubah menjadi ke atas.
+  // Tombol gulir cepat (HP dan komputer), seperti APK: ke paling bawah, lalu berubah menjadi ke atas.
   {
-    const fab=$('#scroll-fab'),phone=matchMedia('(max-width:700px)');let queued=false;
+    const fab=$('#scroll-fab');let queued=false;
     const atBottom=()=>window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-80;
     const update=()=>{
       queued=false;
-      const long=phone.matches&&document.documentElement.scrollHeight>window.innerHeight*1.5;
+      const long=document.documentElement.scrollHeight>window.innerHeight*1.5;
       // Di daftar yang punya ○/✓ tombol diletakkan di tengah, dengan ruang kosong di akhir daftar.
       const center=long&&[...document.querySelectorAll('.page.active .kisah-status-button')].some(el=>el.offsetParent);
       fab.classList.toggle('center',center);document.body.classList.toggle('fab-center',center);
       fab.hidden=!long;if(!long)return;
+      // Posisi tengah mengikuti area konten (di komputer ada sidebar di kiri).
+      const area=$('.main-content').getBoundingClientRect();
+      fab.style.left=center?area.left+area.width/2+'px':'';
       const up=atBottom();fab.classList.toggle('up',up);fab.setAttribute('aria-label',up?'Ke paling atas':'Ke paling bawah');
       // Naik di atas navigasi bawah dan tombol sticky yang sedang tampil.
       let gap=14;

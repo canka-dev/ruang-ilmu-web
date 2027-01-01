@@ -1,3 +1,8 @@
+# Tombol gulir di komputer — v28d
+
+- `#scroll-fab` tampil di semua lebar layar (menggantikan "HP saja" di v24), untuk halaman lebih dari 1,5 tinggi layar.
+- Posisi tengah (daftar ber-○/✓) dihitung dari `.main-content`.
+
 # Ikon kopi Neo — v28c
 
 - Desktop Neo: `i` berisi emoji tanpa padding supaya berada di tengah kotak. HP tidak berubah.
