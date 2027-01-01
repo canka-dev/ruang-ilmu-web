@@ -237,6 +237,7 @@
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['p','v26 — Halaman Option di desktop dirapikan: kartu dua kolom dengan ikon tiap menu.'],
     ['f','v25a — Blok Pandangan Penulis di halaman Sains, bisa disembunyikan.'],
     ['fp','v25 — Kategori Sains menjadi halaman tersendiri; label Hipotesis di daftar dihapus; tombol gulir tidak menimpa ○/✓.'],
     ['fp','v24 — Tombol gulir cepat di HP dan penanda baca Sains; halaman ayat dan Beranda Neo dirapikan.'],

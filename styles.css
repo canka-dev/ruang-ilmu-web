@@ -608,3 +608,17 @@ input:placeholder-shown+.ri-clear{display:none}
 .sains-search-wrap[hidden]{display:none}.sains-category-title{font-size:18px;margin:4px 0}#sains-list>.quran-back{justify-self:start}
 #scroll-fab.center{left:50%;right:auto;transform:translateX(-50%)}@media(max-width:700px){body.fab-center .main-content{padding-bottom:90px}}
 #sains-intro[hidden],#sains-intro-panels[hidden]{display:none}#sains-intro{margin:0 0 14px}.sains-intro-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.sains-intro-head h2{margin:0;font-size:22px}.sains-intro-head button{min-height:40px}#sains-intro-panels{display:grid;gap:10px}.sains-intro-card{padding:16px;line-height:1.6}.sains-intro-card p{margin:0}.sains-intro-card p+p{margin-top:10px}.sains-intro-card h3{margin:0 0 8px;font-size:13px;color:var(--tx-6ff0ae)}.sains-intro-card hr{margin:14px 0;border:0;border-top:var(--bd-x8)}
+
+/* v26: halaman Option di desktop (HP tidak berubah). */
+.option-title,.option-row .ico-d{display:none}
+@media(min-width:701px){
+#more-page:not(.about) .option-view{display:grid;grid-template-columns:1fr;gap:20px 22px;max-width:880px;margin:0}
+#more-page .option-title{display:flex;grid-column:1/-1;order:-1;margin-bottom:4px}
+#more-page .option-view :is(.option-head,.option-back,.option-lock){display:none}
+#more-page .option-row{gap:16px;min-height:100px;margin:0;padding:18px 22px 18px 20px}
+#more-page .option-row i{flex-basis:56px;height:56px}#more-page .option-row svg{width:24px;height:24px}
+#more-page .option-row .ico-m{display:none}#more-page .option-row .ico-d{display:block}
+#more-page .option-row strong{font-size:1.05rem}#more-page .option-row b{font-size:20px}
+#more-page [data-option=intro]{order:1}#more-page [data-option=share]{order:2}#more-page [data-option=privacy]{order:3}
+}
+@media(min-width:1000px){#more-page:not(.about) .option-view{grid-template-columns:1fr 1fr}}

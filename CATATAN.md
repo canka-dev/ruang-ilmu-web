@@ -1,3 +1,9 @@
+# Option desktop — v26
+
+- Mengikuti mockup pemilik proyek untuk area konten; sidebar dan font tidak diubah. HP tidak berubah.
+- Urutan desktop diatur dengan `order`; ikon desktop memakai `.ico-d`, HP `.ico-m`.
+- Neo memakai `--bg-clear`, `--bg-tag-s`, `--bg-tag-f` dan `--bg-opt-share`; Dark Emerald tetap hijau bawaan.
+
 # Pandangan Penulis di Sains — v25a
 
 - Teks di `index.html` disalin dari `ScienceScreen.java`; perbarui bila teks APK berubah. **Jangan menyalin file Java ke repo.**
