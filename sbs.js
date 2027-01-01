@@ -34,8 +34,8 @@
     return weight ? Math.round(weight * base * 10) : base;
   }
   // Angka hari ini, dipakai halaman SBS dan panel Akses Cepat.
-  function progress(day) {
-    const done = new Set(S.days[key(day)]?.c), tasks = tasksFor(S.level, day);
+  function progress(day, level = S.level) {
+    const done = new Set(S.days[key(day)]?.c), tasks = tasksFor(level, day);
     const count = tasks.filter(t => done.has(t.id)).length, percent = tasks.length ? Math.floor(count * 100 / tasks.length) : 0;
     return { done, tasks, count, percent };
   }
@@ -167,10 +167,12 @@
     $('#home-sbs-today').hidden = !started;
     panel.hidden = false;
     if (!started) return;
-    const { tasks, count, percent } = progress(today());
+    // Hari yang sudah dicentang memakai level terkuncinya, bukan level yang sedang dilihat.
+    const day = today(), record = S.days[key(day)], level = record?.c.length ? record.l : S.level;
+    const { tasks, count, percent } = progress(day, level);
     $('#home-sbs-progress').value = percent;
     $('#home-sbs-count').textContent = `${count} / ${tasks.length} • ${percent}%`;
-    $('#home-sbs-level').textContent = `Level ${NAMES[S.level]}`;
+    $('#home-sbs-level').textContent = `Level ${NAMES[level]}`;
   }
   // Bar di kartu Beranda: satu ruas per tugas hari ini.
   let homeTimer;

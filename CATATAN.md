@@ -1,3 +1,9 @@
+# Akses Cepat dan Back — v23f
+
+- Panel SBS: bila hari ini sudah ada centang, memakai level terkunci; bila belum, level yang dipilih. Halaman SBS, aturan kunci, dan poin tidak berubah.
+- Tombol di `.quick-card` terkena aturan umum `.quick-card button`; gaya khusus wajib memakai `.quick-card .kelas`.
+- `app.js` menandai entri awal sebagai `riPage:'home'` agar Back kembali ke Beranda.
+
 # Akses Cepat desktop — v23e
 
 - Urutan: Skin, Progress SBS, Share app. HP tidak berubah.

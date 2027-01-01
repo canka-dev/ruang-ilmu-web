@@ -237,6 +237,7 @@
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['p','v23f — Panel SBS dan tombol Share app dirapikan; Back dari Beranda diperbaiki.'],
     ['f','v23e — Progress SBS dan Share app di Akses Cepat (desktop).'],
     ['f','v23d — Penanda sudah dibaca untuk Kisah Lainnya dan Renungan.'],
     ['f','v23c — Lanjutkan membaca dan progres kisah nabi di Ruang Cerita.'],
@@ -397,6 +398,10 @@ $('#more-backup').addEventListener('click',backup);$('#restore-button').addEvent
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseKisahTimer();else if(state.kisahReadSession&&state.kisahReadEl.offsetParent){clearInterval(state.kisahTimer);state.kisahLastTick=performance.now();state.kisahTimer=setInterval(tickKisahRead,250);}});
   window.addEventListener('pagehide',pauseKisahTimer);
   window.addEventListener('popstate',e=>{if(e.state?.riKisah==='reader'){pauseKisahTimer();$('#kisah-reader-view').hidden=true;$('#kisah-list-view').hidden=false;state.kisahCurrent=null;renderKisahList(true);}else if(e.state?.riPage==='story'){pauseKisahTimer();state.kisahCurrent=null;renderKisahList(true);}});
+
+  // Beranda yang baru dimuat harus tercatat di riwayat, supaya Back dari kartu/menu kembali ke sini.
+  // Hash yang dipulihkan sendiri saat muat (Al-Qur'an, Bookmark, About) dibiarkan.
+  if(!history.state?.riAbout&&!/^#(quran|bookmark|about)\b/.test(location.hash))history.replaceState({riPage:'home'},'',location.pathname+location.search);
 
   if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err)))}
 })();
