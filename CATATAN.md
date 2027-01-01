@@ -1,3 +1,8 @@
+# Daftar Kisah 25 Nabi — v28f
+
+- **Keputusan pemilik:** teks sumber tidak tampil di kartu daftar. Atribusi tetap ada di halaman baca (`.kisah-attribution`) dan **wajib dipertahankan**.
+- `#kisah-list` memakai CSS columns (urutan ke bawah), maksimal 3 kolom; HP satu kolom.
+
 # Bar Sebelumnya/Berikutnya — v28e
 
 - Ayat, Tafsir, dan Hadits memakai `.quran-verse-nav` yang sama. Halaman baca yang memakainya perlu ruang bawah (lihat selector `#quran-reader-view`).

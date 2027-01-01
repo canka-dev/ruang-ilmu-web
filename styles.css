@@ -639,3 +639,9 @@ input:placeholder-shown+.ri-clear{display:none}
 .ri-share-list{display:grid;gap:12px}
 .ri-share-list img{display:block;width:100%;height:auto;border:var(--bd-x9);border-radius:var(--r-10)}
 .ri-share .ri-dialog-actions{position:sticky;bottom:-22px;margin:10px -22px -22px;padding:12px 22px;background:var(--bg-sheet)}
+
+/* v28f: daftar nabi berurutan dari atas ke bawah, lalu pindah kolom */
+#kisah-list{display:block;columns:250px 3;column-gap:16px}
+#kisah-list>.kisah-row{break-inside:avoid;margin-bottom:9px}
+#kisah-list>:not(.kisah-row){column-span:all;margin-bottom:9px}
+#kisah-list .kisah-item{min-height:62px}
