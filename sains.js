@@ -4,7 +4,7 @@
   const $ = s => document.querySelector(s);
   const DATA_URL = './assets/sains/kajian.json', IMG = './assets/sains/img/', MEDIA = 'ruang-ilmu-sains-media';
   const LABEL = { sains: 'Sains', kisahLainnya: 'Kisah Lainnya', renungan: 'Renungan' };
-  const state = { data: null, surahs: [], open: new Set(), current: null, listScroll: {}, token: 0 };
+  const state = { data: null, surahs: [], restore: null, current: null, token: 0 };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const all = () => !state.data ? [] : Object.keys(LABEL).flatMap(g => (state.data[g] || []).map(a => ({...a, group: g})));
   const find = id => all().find(a => String(a.id) === String(id));
@@ -31,28 +31,39 @@
     for (const req of await cache.keys()) if (!used.has(req.url.split('/').pop())) await cache.delete(req);
   }
 
+  const listStatus = a => /^\s*hipotesis\s*$/i.test(a.status || '') ? '' : a.status || '';
   const item = (a, note) => `<button type="button" class="tafsir-surah-item" data-artikel="${a.id}"><span><strong>${esc(a.title)}</strong>${note ? `<small>${esc(note)}</small>` : ''}</span></button>`;
   const readIds = async () => { try { return await window.RIBaca.ids(); } catch (e) { console.error(e); return new Set(); } };
   const row = (a, note, read) => {
     const done = read.has(String(a.id)), label = done ? 'Tandai belum dibaca' : 'Tandai sudah dibaca';
     return `<div class="kisah-row">${item(a, note)}<button type="button" class="kisah-status-button ${done ? 'is-read' : ''}" data-artikel-toggle="${a.id}" aria-label="${label}" title="${label}">${done ? '✓' : '○'}</button></div>`;
   };
+  const categoryOf = a => a.category || 'Belum dikategorikan';
   async function renderSains() {
     const box = $('#sains-list');
     if (!state.data) return;
     const read = await readIds();
-    const term = $('#sains-search').value.trim().toLocaleLowerCase('id');
     const rows = state.data.sains;
-    if (term) {
+    const category = history.state?.riPage === 'science' ? history.state.riKategori : null;
+    const term = category ? '' : $('#sains-search').value.trim().toLocaleLowerCase('id');
+    $('.sains-search-wrap').hidden = !!category;
+    const count = items => `${items.filter(a => read.has(String(a.id))).length}/${items.length}`;
+    if (category) {
+      const items = rows.filter(a => categoryOf(a) === category);
+      box.innerHTML = `<button type="button" class="quran-back" data-sains-back>← Sains</button><h2 class="sains-category-title">${esc(category)}</h2>` + items.map(a => row(a, listStatus(a), read)).join('');
+    } else if (term) {
       const hits = rows.filter(a => a.title.toLocaleLowerCase('id').includes(term));
       box.innerHTML = hits.length ? hits.map(a => row(a, a.category, read)).join('') : '<p class="muted">Judul tidak ditemukan.</p>';
-      return;
+    } else {
+      const folders = new Map();
+      rows.forEach(a => { const k = categoryOf(a); if (!folders.has(k)) folders.set(k, []); folders.get(k).push(a); });
+      box.innerHTML = [...folders].map(([name, items], i) => `<button type="button" class="kisah-item" data-kategori="${esc(name)}"><span class="kisah-item-number">${i + 1}</span><span class="kisah-item-copy"><strong>${esc(name)}</strong><small>${count(items)}</small></span><span class="kisah-folder-chevron" aria-hidden="true">›</span></button>`).join('');
     }
-    const folders = new Map();
-    rows.forEach(a => { const k = a.category || 'Belum dikategorikan'; if (!folders.has(k)) folders.set(k, []); folders.get(k).push(a); });
-    box.innerHTML = [...folders].map(([name, items]) => `<details class="sains-folder" data-folder="${esc(name)}" ${state.open.has(name) ? 'open' : ''}><summary><strong>${esc(name)}</strong><small>${items.filter(a => read.has(String(a.id))).length}/${items.length}</small></summary><div>${items.map(a => row(a, a.status, read)).join('')}</div></details>`).join('');
-    box.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => state.open[d.open ? 'add' : 'delete'](d.dataset.folder)));
+    // Back: kembali ke posisi gulir semula setelah daftar digambar.
+    if (state.restore !== null && $('#sains-page').classList.contains('active')) { window.scrollTo({ top: state.restore, behavior: 'instant' }); state.restore = null; }
   }
+  // Posisi gulir disimpan di entri riwayat sebelum pindah dari daftar Sains.
+  const keepScroll = () => { if (history.state?.riPage === 'science') history.replaceState({ ...history.state, riScroll: window.scrollY }, ''); };
   async function renderCerita() {
     const box = $('#cerita-lain');
     if (!state.data) return;
@@ -61,7 +72,7 @@
     const folder = history.state?.riCerita;
     box.innerHTML = ['kisahLainnya', 'renungan'].filter(g => term || folder === g).map(g => {
       const rows = (state.data[g] || []).filter(a => !term || (a.title + ' ' + a.body).toLocaleLowerCase('id').includes(term));
-      return rows.length ? `<h2>${LABEL[g]}</h2><div class="tafsir-surah-list">${rows.map(a => row(a, a.status, read)).join('')}</div>` : '';
+      return rows.length ? `<h2>${LABEL[g]}</h2><div class="tafsir-surah-list">${rows.map(a => row(a, listStatus(a), read)).join('')}</div>` : '';
     }).join('');
     document.querySelectorAll('[data-cerita-count]').forEach(el => { const rows = state.data[el.dataset.ceritaCount] || []; el.textContent = `${rows.filter(a => read.has(String(a.id))).length}/${rows.length}`; });
   }
@@ -164,7 +175,7 @@
   function fromList(e) {
     const button = e.target.closest('[data-artikel]');
     if (!button) return;
-    state.listScroll[e.currentTarget.id] = window.scrollY;
+    keepScroll();
     open(button.dataset.artikel);
   }
 
@@ -189,8 +200,8 @@
     img.src = IMG + picture(pick);
     $('#home-kajian-title').textContent = pick.title;
     $('#home-kajian-category').textContent = pick.category || '';
-    $('#home-kajian-status').textContent = pick.status || '';
-    $('#home-kajian-status').hidden = !pick.status;
+    $('#home-kajian-status').textContent = listStatus(pick);
+    $('#home-kajian-status').hidden = !listStatus(pick);
     $('#home-kajian-text').textContent = excerpt(pick.body);
     $('#home-kajian').hidden = false;
   }
@@ -220,7 +231,14 @@
     try { await window.RIBaca.toggle(toggle.dataset.artikelToggle); await render(); }
     catch (err) { console.error(err); toast('Penanda tidak dapat disimpan.'); }
   }
-  $('#sains-list').addEventListener('click', e => listClick(e, renderSains));
+  $('#sains-list').addEventListener('click', e => {
+    if (e.target.closest('[data-sains-back]')) { history.back(); return; }
+    const folder = e.target.closest('[data-kategori]');
+    if (!folder) return listClick(e, renderSains);
+    keepScroll();
+    history.pushState({ riPage: 'science', riKategori: folder.dataset.kategori }, '', '#science');
+    renderSains().then(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  });
   $('#cerita-lain').addEventListener('click', e => listClick(e, renderCerita));
   $('#sains-search').addEventListener('input', renderSains);
   $('#artikel-back').addEventListener('click', () => history.back());
@@ -244,6 +262,6 @@
   window.addEventListener('popstate', e => {
     if (e.state?.riQuran) return;
     if (e.state?.riPage === 'artikel') render(e.state.riId, e.state.riScroll || 0);
-    else if (e.state?.riPage === 'science') requestAnimationFrame(() => window.scrollTo({ top: state.listScroll['sains-list'] || 0, behavior: 'instant' }));
+    else if (e.state?.riPage === 'science') state.restore = e.state.riScroll || 0;
   });
 })();

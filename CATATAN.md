@@ -1,3 +1,10 @@
+# Sains: halaman kategori — v25
+
+- Kategori dibuka sebagai halaman (`history.state.riKategori`), seperti folder Ruang Cerita. Posisi gulir daftar disimpan di `riScroll`.
+- Label "Hipotesis" tidak ditampilkan di luar artikel (`listStatus` di `sains.js`).
+- Tombol gulir berada di tengah pada daftar ber-○/✓.
+- **Belum dikerjakan:** blok "Pandangan Penulis"; menunggu `ScienceScreen.java` (teks harus disalin persis, jangan diketik dari gambar).
+
 # HP: tombol gulir, penanda Sains, kredit ayat — v24
 
 - **Perubahan aturan (keputusan pemilik):** halaman ayat dan kartu Ayat Pilihan tidak lagi menampilkan kredit per ayat. Penerbit, sumber, versi, transkrip, lisensi, dan tautan ketentuan ada di About; perbarui About bila data terjemahan berganti. Judul edisi dan catatan penerjemah tetap.

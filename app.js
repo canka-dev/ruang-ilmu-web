@@ -237,6 +237,7 @@
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['fp','v25 — Kategori Sains menjadi halaman tersendiri; label Hipotesis di daftar dihapus; tombol gulir tidak menimpa ○/✓.'],
     ['fp','v24 — Tombol gulir cepat di HP dan penanda baca Sains; halaman ayat dan Beranda Neo dirapikan.'],
     ['p','v23g — Panel SBS diperjelas; bar SBS di Beranda HP mengikuti level terkunci.'],
     ['p','v23f — Panel SBS dan tombol Share app dirapikan; Back dari Beranda diperbaiki.'],
@@ -412,6 +413,9 @@ $('#more-backup').addEventListener('click',backup);$('#restore-button').addEvent
     const update=()=>{
       queued=false;
       const long=phone.matches&&document.documentElement.scrollHeight>window.innerHeight*1.5;
+      // Di daftar yang punya ○/✓ tombol diletakkan di tengah, dengan ruang kosong di akhir daftar.
+      const center=long&&[...document.querySelectorAll('.page.active .kisah-status-button')].some(el=>el.offsetParent);
+      fab.classList.toggle('center',center);document.body.classList.toggle('fab-center',center);
       fab.hidden=!long;if(!long)return;
       const up=atBottom();fab.classList.toggle('up',up);fab.setAttribute('aria-label',up?'Ke paling atas':'Ke paling bawah');
       // Naik di atas navigasi bawah dan tombol sticky yang sedang tampil.
