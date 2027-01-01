@@ -7,7 +7,7 @@ window.RIShare=(()=>{
   const clean=s=>String(s??'').replace(/\r\n?/g,'\n').trim();
   const font=k=>`${STYLE[k][1]} ${STYLE[k][0]}px ${FONT}`;
   const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);};
-  const text=d=>[d.head.join('\n'),...d.blocks.filter(b=>clean(b.text)).map(b=>`${b.label}:\n${clean(b.text)}`),'— Ruang Ilmu'].join('\n\n');
+  const text=d=>[d.head.join('\n'),...d.blocks.filter(b=>clean(b.text)).map(b=>`${b.label}:\n${clean(b.text)}`+(clean(b.notes)?`\n\nCatatan penerjemah:\n${clean(b.notes)}`:'')),'— Ruang Ilmu'].join('\n\n');
 
   async function copy(d){
     const value=text(d);
@@ -51,9 +51,10 @@ window.RIShare=(()=>{
     }
     const src=d.sources.flatMap(s=>wrap(ctx,s,'src'));
     const foot=170+src.length*STYLE.src[2];
-    const room=H-TOP-foot,pages=[];
-    let page=[],used=0;
     const height=l=>l.h??STYLE[l.style][2];
+    const split=room=>{
+    const pages=[];
+    let page=[],used=0;
     lines.forEach((line,i)=>{
       // Label tidak boleh tertinggal sendirian di dasar gambar.
       const need=height(line)+(line.keep&&lines[i+1]?height(lines[i+1]):0);
@@ -62,6 +63,16 @@ window.RIShare=(()=>{
       page.push(line);used+=height(line);
     });
     pages.push(page);
+    return pages;
+    };
+    // Jumlah gambar tetap seminimal mungkin, lalu isinya diratakan.
+    const max=H-TOP-foot;
+    let pages=split(max),low=STYLE.head[2],high=max;
+    const count=pages.length;
+    while(count>1&&low<high){
+      const mid=(low+high)>>1,trial=split(mid);
+      if(trial.length>count)low=mid+1;else{high=mid;pages=trial;}
+    }
     return {pages,src,foot};
   }
 
@@ -127,25 +138,22 @@ window.RIShare=(()=>{
     const el=(tag,cls,t)=>{const e=document.createElement(tag);e.className=cls;if(t)e.textContent=t;if(tag==='button')e.type='button';return e;};
     const list=el('div','ri-share-list');
     urls.forEach((u,i)=>{const img=el('img','');img.src=u;img.alt=`Gambar ${i+1} dari ${files.length}`;list.append(img);});
-    const close=el('button','ri-dialog-secondary','Tutup'),main=el('button','primary-button');
+    const close=el('button','ri-dialog-secondary','Tutup'),main=el('button','primary-button','Unduh'),share=el('button','primary-button','Bagikan');
     close.addEventListener('click',()=>dialog.close());
     let canShare=false;
     try{canShare=!!navigator.canShare?.({files});}catch{}
-    const label=()=>{main.textContent=canShare?'Bagikan':'Unduh';};
-    label();
+    share.addEventListener('click',async()=>{
+      // Hanya files: teks tambahan membuat iOS ikut mengirim berkas teks.
+      try{await navigator.share({files});}
+      catch(e){if(e.name!=='AbortError')toast('Tidak dapat dibagikan. Gunakan Unduh.');}
+    });
     main.addEventListener('click',async()=>{
-      if(canShare){
-        // Hanya files: teks tambahan membuat iOS ikut mengirim berkas teks.
-        try{await navigator.share({files});}
-        catch(e){if(e.name!=='AbortError'){canShare=false;label();toast('Tidak dapat dibagikan. Gunakan Unduh.');}}
-        return;
-      }
       for(let i=0;i<files.length;i++){
         const a=document.createElement('a');a.href=urls[i];a.download=files[i].name;dialog.append(a);a.click();a.remove();
         await new Promise(r=>setTimeout(r,400));
       }
     });
-    const row=el('div','ri-dialog-actions');row.append(close,main);
+    const row=el('div','ri-dialog-actions');row.append(close,main,...(canShare?[share]:[]));
     dialog.replaceChildren(list,row);
     dialog.showModal();window.RIModal.opened(dialog);
   }

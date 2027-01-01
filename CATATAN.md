@@ -1,3 +1,9 @@
+# Unduh, halaman seimbang, Copy Text — v28a
+
+- **Keputusan pemilik:** Copy Text memuat catatan penerjemah (berbeda dari APK).
+- Pratinjau: Unduh selalu ada; Bagikan hanya bila didukung. Di Windows, aplikasi tujuan menu bagikan tidak selalu menerima banyak gambar.
+- Jumlah gambar tetap minimum, isinya diratakan.
+
 # Copy Text dan Share as Image — v28
 
 - `share.js` (`RIShare.actions(data)`) dipakai ayat dan hadits. Copy Text mengikuti format APK (tanpa catatan kaki); gambar memuat catatan kaki dan sumber terjemahan.
