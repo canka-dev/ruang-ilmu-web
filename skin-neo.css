@@ -72,3 +72,4 @@
 :root[data-skin=neo] .quick-sbs-title{background:#ffe600;color:#111;border:2px solid #111}
 :root[data-skin=neo] #scroll-fab{background:#ffe600;color:#111;border:2px solid #111;box-shadow:3px 3px 0 #111}
 @media(max-width:700px){:root[data-skin=neo] #home-page .hero-copy>p:not(.eyebrow){justify-self:start;width:fit-content;max-width:calc(100% - 56px);padding-right:5px}}
+:root[data-skin=neo] :is(.sains-intro-head h2,.sains-intro-card h3){color:#1257f5}

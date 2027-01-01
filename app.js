@@ -176,7 +176,7 @@
     const p=JSON.parse(text.replace(/^\uFEFF/,''));
     if(!p||p.app!=='Ruang Ilmu Web'||p.formatVersion!==1||!Array.isArray(p.settings))throw new Error('Format backup tidak dikenali');
     for(const key of ['bookmarks','kisahRead'])if(p[key]!==undefined&&!Array.isArray(p[key]))throw new Error('Isi backup rusak: '+key);
-    const settings=p.settings.filter(x=>x&&['absMode','hafalanCover','quranLastRead','quranFontSize','quranAlign'].includes(x.key)||(x?.key==='skin'&&Object.hasOwn(SKINS,x.value))||(x?.key==='readSize'&&Number.isFinite(x.value))||(x?.key==='readAlign'&&['left','center','right','justify'].includes(x.value))||(x?.key==='ceritaLast'&&['nabi','artikel'].includes(x.value?.kind)&&typeof x.value.id==='string'&&typeof x.value.title==='string'&&Number.isFinite(x.value.at)));
+    const settings=p.settings.filter(x=>x&&['absMode','hafalanCover','quranLastRead','quranFontSize','quranAlign'].includes(x.key)||(x?.key==='sainsIntroHidden'&&typeof x.value==='boolean')||(x?.key==='skin'&&Object.hasOwn(SKINS,x.value))||(x?.key==='readSize'&&Number.isFinite(x.value))||(x?.key==='readAlign'&&['left','center','right','justify'].includes(x.value))||(x?.key==='ceritaLast'&&['nabi','artikel'].includes(x.value?.kind)&&typeof x.value.id==='string'&&typeof x.value.title==='string'&&Number.isFinite(x.value.at)));
     // Backup lama hanya punya pilihan Al-Qur'an: jadikan pilihan bersama.
     for(const [old,key] of [['quranFontSize','readSize'],['quranAlign','readAlign']]){const x=settings.find(s=>s.key===old);if(x&&!settings.some(s=>s.key===key))settings.push({key,value:x.value});}
     const bookmarks=(p.bookmarks||[]).filter(x=>x&&typeof x.kind==='string'&&typeof x.ref==='string').map(x=>({id:String(x.id||x.kind+':'+x.ref),kind:x.kind,ref:x.ref,label:String(x.label||''),note:String(x.note||''),savedAt:x.savedAt||new Date().toISOString()}));
@@ -237,6 +237,7 @@
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['f','v25a — Blok Pandangan Penulis di halaman Sains, bisa disembunyikan.'],
     ['fp','v25 — Kategori Sains menjadi halaman tersendiri; label Hipotesis di daftar dihapus; tombol gulir tidak menimpa ○/✓.'],
     ['fp','v24 — Tombol gulir cepat di HP dan penanda baca Sains; halaman ayat dan Beranda Neo dirapikan.'],
     ['p','v23g — Panel SBS diperjelas; bar SBS di Beranda HP mengikuti level terkunci.'],

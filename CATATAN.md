@@ -1,9 +1,15 @@
+# Pandangan Penulis di Sains — v25a
+
+- Teks di `index.html` disalin dari `ScienceScreen.java`; perbarui bila teks APK berubah. **Jangan menyalin file Java ke repo.**
+- `settings` key `sainsIntroHidden` (bawaan tampil), ikut Backup; `formatVersion` tetap 1.
+- Blok disembunyikan di halaman kategori dan saat mencari.
+
 # Sains: halaman kategori — v25
 
 - Kategori dibuka sebagai halaman (`history.state.riKategori`), seperti folder Ruang Cerita. Posisi gulir daftar disimpan di `riScroll`.
 - Label "Hipotesis" tidak ditampilkan di luar artikel (`listStatus` di `sains.js`).
 - Tombol gulir berada di tengah pada daftar ber-○/✓.
-- **Belum dikerjakan:** blok "Pandangan Penulis"; menunggu `ScienceScreen.java` (teks harus disalin persis, jangan diketik dari gambar).
+- Blok "Pandangan Penulis": lihat v25a.
 
 # HP: tombol gulir, penanda Sains, kredit ayat — v24
 

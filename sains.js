@@ -39,14 +39,24 @@
     return `<div class="kisah-row">${item(a, note)}<button type="button" class="kisah-status-button ${done ? 'is-read' : ''}" data-artikel-toggle="${a.id}" aria-label="${label}" title="${label}">${done ? '✓' : '○'}</button></div>`;
   };
   const categoryOf = a => a.category || 'Belum dikategorikan';
+  // Blok Pandangan Penulis (seperti APK): hanya di halaman utama; pilihan sembunyikan tersimpan di 'sainsIntroHidden'.
+  async function introHidden() { try { return !!await window.RIStore.read('sainsIntroHidden'); } catch (e) { console.error(e); return false; } }
+  function showIntro(hidden) {
+    $('#sains-intro-panels').hidden = hidden;
+    const button = $('#sains-intro-toggle');
+    button.textContent = hidden ? 'Tampilkan' : 'Sembunyikan';
+    button.setAttribute('aria-expanded', String(!hidden));
+  }
   async function renderSains() {
     const box = $('#sains-list');
     if (!state.data) return;
-    const read = await readIds();
+    const read = await readIds(), hidden = await introHidden();
     const rows = state.data.sains;
     const category = history.state?.riPage === 'science' ? history.state.riKategori : null;
     const term = category ? '' : $('#sains-search').value.trim().toLocaleLowerCase('id');
     $('.sains-search-wrap').hidden = !!category;
+    showIntro(hidden);
+    $('#sains-intro').hidden = !!category || !!term;
     const count = items => `${items.filter(a => read.has(String(a.id))).length}/${items.length}`;
     if (category) {
       const items = rows.filter(a => categoryOf(a) === category);
@@ -240,6 +250,12 @@
     renderSains().then(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   });
   $('#cerita-lain').addEventListener('click', e => listClick(e, renderCerita));
+  $('#sains-intro-toggle').addEventListener('click', async () => {
+    const hidden = !$('#sains-intro-panels').hidden;
+    showIntro(hidden);
+    try { await window.RIStore.write('sainsIntroHidden', hidden); }
+    catch (e) { console.error(e); toast('Pilihan tidak dapat disimpan.'); }
+  });
   $('#sains-search').addEventListener('input', renderSains);
   $('#artikel-back').addEventListener('click', () => history.back());
   $('#artikel-content').addEventListener('click', e => {
