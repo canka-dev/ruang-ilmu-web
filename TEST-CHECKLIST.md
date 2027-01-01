@@ -154,3 +154,9 @@
 - [ ] 115:1 dan 2:300 menampilkan pesan.
 - [ ] Pencarian nama/arti tetap.
 - [ ] Pencarian kisah hanya satu ×.
+
+# Checklist v22b
+- [ ] Versi 1f-v22b.
+- [ ] Buka ayat lewat 2:282, Berikutnya, muat ulang: Lanjut baca tetap.
+- [ ] Tujuh kotak pencarian: satu ×, hanya saat ada teks, mengosongkan, kursor tetap.
+- [ ] Apa yang baru: label terbaca di kedua skin.

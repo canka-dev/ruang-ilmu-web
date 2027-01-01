@@ -78,7 +78,6 @@
     $('#quran-list-view').hidden=false; $('#quran-reader-view').hidden=true;
     showShell();
     $('#quran-search').value=q.query;
-    $('#quran-search-clear').hidden=!q.query;
     renderList();
     requestAnimationFrame(()=>{ $('#quran-surah-list').scrollTop=0; window.scrollTo(0,q.listScroll); });
   }
@@ -92,8 +91,8 @@
     if(verse<1||verse>meta.verseCount)return {error:`${meta.name} ayat ${verse} tidak ada. Surah ini berisi ayat 1–${meta.verseCount}.`};
     return {number,verse,meta};
   }
-  // Sama seperti "Pilih ayat" saat membaca dari daftar surah: Lanjut baca ikut diperbarui.
-  function openRef(ref) { $('#quran-search').blur(); showDetail(ref.number,ref.verse,true); }
+  // Mode intip: Lanjut baca tidak berubah, juga setelah Berikutnya dan muat ulang.
+  function openRef(ref) { $('#quran-search').blur(); showDetail(ref.number,ref.verse,true,true); }
   function renderList() {
     if (!q.index) return;
     const ref=parseRef(q.query);
@@ -259,9 +258,8 @@
     const surah=e.target.closest('[data-quran-surah]');
     if(surah){showDetail(Number(surah.dataset.quranSurah),1,true);return;}
   },true);
-  $('#quran-search').addEventListener('input',e=>{q.query=e.target.value;$('#quran-search-clear').hidden=!q.query;renderList();});
+  $('#quran-search').addEventListener('input',e=>{q.query=e.target.value;renderList();});
   $('#quran-search').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const ref=parseRef(q.query);if(ref&&!ref.error){e.preventDefault();openRef(ref);}});
-  $('#quran-search-clear').addEventListener('click',()=>{q.query='';$('#quran-search').value='';$('#quran-search-clear').hidden=true;renderList();$('#quran-search').focus();});
   $('#quran-resume').addEventListener('click',()=>{if(q.lastRead)showDetail(q.lastRead.surah,q.lastRead.verse,true);});
   $('#home-quran-resume').addEventListener('click',()=>{if(q.lastRead)showDetail(q.lastRead.surah,q.lastRead.verse,true);});
   $('#quran-back-list').addEventListener('click',()=>history.back());

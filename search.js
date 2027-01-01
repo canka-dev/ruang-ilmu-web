@@ -219,14 +219,12 @@
     history.pushState({ riPage: 'search' }, '', '#search');
     window.RINavigate('search');
     $('#search-input').value = query;
-    $('#search-clear').hidden = !query;
     run();
   }
 
   $('#home-search-form').addEventListener('submit', e => { e.preventDefault(); const v = $('#home-search').value.trim(); $('#home-search').blur(); $('#home-search').value = ''; if (v) start(v); });
   $('#search-form').addEventListener('submit', e => { e.preventDefault(); $('#search-input').blur(); run(); });
-  $('#search-input').addEventListener('input', e => { $('#search-clear').hidden = !e.target.value; if (!e.target.value) reset(); });
-  $('#search-clear').addEventListener('click', () => { $('#search-input').value = ''; $('#search-clear').hidden = true; reset(); $('#search-input').focus(); });
+  $('#search-input').addEventListener('input', e => { if (!e.target.value) reset(); });
   $('#search-go').addEventListener('click', () => run(true));
   $('#search-cancel').addEventListener('click', () => { stop('Pencarian dibatalkan. Hasil belum lengkap.'); });
   $('#search-results').addEventListener('click', e => {

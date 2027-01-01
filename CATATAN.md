@@ -1,3 +1,9 @@
+# Tombol ×, label "Apa yang baru", intip dari pencarian — v22b
+
+- Buka ayat lewat `2:255` memakai mode intip (`fromBookmark`): Lanjut baca tidak berubah. Menggantikan catatan v22a.
+- **Kotak pencarian baru:** `type="search"` + `placeholder` (wajib) lalu langsung `<button class="ri-clear">`; input berbingkai sendiri dibungkus `.ri-field`. Input harus punya handler `input` yang memulihkan hasil saat kosong.
+- **Label "Apa yang baru"** (tiap baris `NEWS` di `app.js` wajib berlabel, maksimal dua): `f` Fitur baru = kemampuan atau halaman yang sebelumnya tidak ada; `p` Perbaikan = memperbaiki atau merapikan yang sudah ada; `s` Skin = tema tampilan. Warna dari `--bg-tag-*` dan `--tx-tag` di tiap skin, kontras minimal 4,5:1.
+
 # Cari surah:ayat — v22a
 
 - Kotak pencarian Al-Qur'an menerima `2:255` / `2 : 255`; Enter atau ketuk hasil membuka ayat. Lanjut baca diperbarui, sama seperti "Pilih ayat" saat membaca dari daftar surah.
