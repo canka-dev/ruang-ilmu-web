@@ -236,7 +236,7 @@
   const liftSheet=()=>{const v=window.visualViewport;jump.style.marginBottom=v&&jump.open?Math.max(0,window.innerHeight-v.height-v.offsetTop)+'px':'';};
   window.visualViewport?.addEventListener('resize',liftSheet);
   window.visualViewport?.addEventListener('scroll',liftSheet);
-  $('#quran-jump-open').addEventListener('click',async()=>{try{await loadIndex();}catch(_){toastBookmark('Daftar surah belum dapat dimuat.');return;}$('#quran-jump-form').reset();jumpInfo();jump.showModal();liftSheet();jumpSurah.focus();});
+  $('#quran-jump-open').addEventListener('click',async()=>{try{await loadIndex();}catch(_){toastBookmark('Daftar surah belum dapat dimuat.');return;}$('#quran-jump-form').reset();jumpInfo();jump.showModal();window.RIModal.opened(jump);liftSheet();jumpSurah.focus();});
   jumpSurah.addEventListener('input',jumpInfo);
   jumpVerse.addEventListener('input',()=>{$('#jump-error').textContent='';});
   jumpSurah.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();jumpVerse.focus();}});
@@ -250,11 +250,9 @@
     if(!meta)return fail('Nomor surah 1-114.',jumpSurah);
     const verse=v?Number(v):1;
     if(verse<1||verse>meta.verseCount)return fail(`Surah ${meta.name} memiliki ayat 1-${meta.verseCount}.`,jumpVerse);
-    jump.close();
-    showDetail(meta.number,verse,true,true);
+    window.RIModal.closeThen(jump,()=>showDetail(meta.number,verse,true,true));
   });
   jump.addEventListener('click',e=>{if(e.target===jump)jump.close();}); // ketuk di luar lembar
-  window.addEventListener('popstate',()=>{if(jump.open)jump.close();});
   $('#quran-search').addEventListener('input',e=>{q.query=e.target.value;renderList();});
   $('#quran-search').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const ref=parseRef(q.query);if(ref&&!ref.error){e.preventDefault();openRef(ref);}});
   $('#home-quran-resume').addEventListener('click',()=>{if(q.lastRead)showDetail(q.lastRead.surah,q.lastRead.verse,true);});

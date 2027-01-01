@@ -1,3 +1,8 @@
+# Back pada popup — v26b
+
+- `window.RIModal` (awal `app.js`) mengatur `#ri-dialog` dan `#quran-jump`. Popup `<dialog>` baru wajib memanggil `RIModal.opened(dialog)` sesudah `showModal()`.
+- Aksi popup yang berpindah halaman memakai `RIModal.closeThen(dialog, fn)`.
+
 # Popup Apa yang baru — v26a
 
 - Judul dan tombol Tutup di `.ri-dialog-head`; hanya `.ri-news` yang digulir. Popup lain tidak berubah.

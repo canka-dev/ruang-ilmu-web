@@ -1,3 +1,24 @@
+// Popup (dialog) dan Back: membuka popup menambah satu entri riwayat, sehingga Back hanya menutup popup.
+// Harus terdaftar paling awal, supaya penangan popstate halaman tidak ikut berjalan.
+window.RIModal=(()=>{
+  const dialogs=new Set();let leaving=false,after=null;
+  const anyOpen=()=>[...dialogs].some(d=>d.open);
+  const push=()=>{if(!history.state?.riDialog)history.pushState({...history.state,riDialog:true},'');};
+  // Popup ditutup lewat tombol, Esc, atau ketuk di luar: buang entri popup dari riwayat.
+  const drop=()=>{if(!leaving&&!anyOpen()&&history.state?.riDialog){leaving=true;history.back();}};
+  window.addEventListener('popstate',e=>{
+    if(leaving){leaving=false;e.stopImmediatePropagation();if(anyOpen())push();const run=after;after=null;run?.();return;}
+    if(anyOpen()){e.stopImmediatePropagation();dialogs.forEach(d=>{if(d.open)d.close();});return;}
+    if(e.state?.riDialog)e.stopImmediatePropagation();
+  },true);
+  if(history.state?.riDialog){const {riDialog,...rest}=history.state;history.replaceState(rest,'');}
+  return {
+    // Dipanggil sesudah showModal().
+    opened(d){if(!dialogs.has(d)){dialogs.add(d);d.addEventListener('close',drop);}if(!leaving)push();},
+    // Untuk aksi yang berpindah halaman: tutup dulu, jalankan setelah entri popup terbuang.
+    closeThen(d,run){d.close();if(history.state?.riDialog){after=run;drop();}else run();}
+  };
+})();
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
@@ -156,8 +177,8 @@
     const news=content.some(c=>c.news);dialog.classList.toggle('ri-dialog-news',news);
     if(news){const head=make('div','','ri-dialog-head');head.append(heading,row);dialog.prepend(head);}
     if(!dialog.open)dialog.showModal();
+    window.RIModal.opened(dialog);
   }
-  window.addEventListener('popstate',()=>{if(dialog.open)dialog.close()});
   // Traktir Kopi: teks dan tautan sama dengan APK. Hanya tautan biasa, tanpa script Saweria.
   const SUPPORT_TEXT='Ruang Ilmu gratis, tanpa iklan, dan semua fitur serta skin terbuka untuk semua pengguna. Jika bermanfaat, kamu boleh traktir kopi pengembangnya secara sukarela, tanpa imbalan apa pun.';
   const OFFLINE_TEXT='Perlu koneksi internet untuk membuka Saweria.';
@@ -240,6 +261,7 @@
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['p','v26b — Back pada popup hanya menutup popup dan tetap di halaman yang sama.'],
     ['p','v26a — Tombol Tutup di Apa yang baru dipindah ke atas dan selalu terlihat.'],
     ['p','v26 — Halaman Option di desktop dirapikan: kartu dua kolom dengan ikon tiap menu.'],
     ['f','v25a — Blok Pandangan Penulis di halaman Sains, bisa disembunyikan.'],
