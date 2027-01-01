@@ -230,7 +230,7 @@
   const jumpMeta=()=>/^\d+$/.test(jumpSurah.value.trim())?q.index?.find(s=>s.number===Number(jumpSurah.value)):null;
   function jumpInfo(){
     const meta=jumpMeta();
-    $('#jump-surah-info').textContent=meta?`${meta.name} • ${meta.verseCount} ayat`:'Nomor surat 1-114';
+    $('#jump-surah-info').textContent=meta?`${meta.name} • ${meta.verseCount} ayat`:'Nomor surah 1-114';
     $('#jump-verse-info').textContent=meta?`Ayat 1-${meta.verseCount}`:'';
     $('#jump-error').textContent='';
   }
@@ -246,12 +246,12 @@
     e.preventDefault();
     const s=jumpSurah.value.trim(), v=jumpVerse.value.trim();
     const fail=(text,input)=>{$('#jump-error').textContent=text;input.focus();};
-    if(!s)return fail('Isi nomor surat 1-114.',jumpSurah);
-    if(!/^\d+$/.test(s)||(v&&!/^\d+$/.test(v)))return fail('Nomor surat dan ayat harus berupa angka.',/^\d+$/.test(s)?jumpVerse:jumpSurah);
+    if(!s)return fail('Isi nomor surah 1-114.',jumpSurah);
+    if(!/^\d+$/.test(s)||(v&&!/^\d+$/.test(v)))return fail('Nomor surah dan ayat harus berupa angka.',/^\d+$/.test(s)?jumpVerse:jumpSurah);
     const meta=jumpMeta();
-    if(!meta)return fail('Nomor surat 1-114.',jumpSurah);
+    if(!meta)return fail('Nomor surah 1-114.',jumpSurah);
     const verse=v?Number(v):1;
-    if(verse<1||verse>meta.verseCount)return fail(`Surat ${meta.name} memiliki ayat 1-${meta.verseCount}.`,jumpVerse);
+    if(verse<1||verse>meta.verseCount)return fail(`Surah ${meta.name} memiliki ayat 1-${meta.verseCount}.`,jumpVerse);
     jump.close();
     showDetail(meta.number,verse,true,true);
   });

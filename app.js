@@ -236,6 +236,7 @@
   // Halaman Option (layar HP). Ringkasan "Apa yang baru" diambil dari CATATAN.md.
   // Label: f = Fitur baru, p = Perbaikan, s = Skin (maksimal dua). Aturan di CATATAN.md.
   const NEWS=[
+    ['p','v23b — Lembar Lompat ke ayat memakai kata "surah".'],
     ['f','v23a — Lompat ke ayat di halaman Al-Qur\'an.'],
     ['fp','v23 — Filter Makkiyah dan Madaniyah; halaman Al-Qur\'an dirapikan (Jelajah Acak dan tombol Lanjut baca dilepas).'],
     ['p','v22b — Buka ayat lewat 2:255 tidak mengubah Lanjut baca; tombol × pencarian diseragamkan.'],

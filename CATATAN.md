@@ -1,3 +1,7 @@
+# Istilah — v23b
+
+- Di web dipakai "surah", bukan "surat" (teks APK di lembar Lompat ke ayat disesuaikan).
+
 # Lompat ke ayat — v23a
 
 - Lembar bawah (`#quran-jump`) dengan teks dan validasi mengikuti `QuranScreen.java`; ayat kosong = 1.

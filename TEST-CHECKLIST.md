@@ -170,3 +170,7 @@
 - [ ] Versi 1f-v23a.
 - [ ] Lompat ke ayat: info surah saat mengetik, ayat kosong = 1, pesan nomor salah, Lanjut baca tetap.
 - [ ] Baris filter muat di 375 px.
+
+# Checklist v23b
+- [ ] Versi 1f-v23b.
+- [ ] Lembar Lompat ke ayat dan pesannya memakai "surah".
